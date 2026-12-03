@@ -31,9 +31,16 @@
    displayed, a chrome text outside the plate, overlapping chrome blocks, a name outside its
    label area, or an element whose style was not read at the click aborts the export with a brief
    reason; the control that started it says so for five seconds. Registered faces
-   and offscreen nodes never outlive a run. */
+   and offscreen nodes never outlive a run.
+
+   NO PLATE OF A DECISION. A Review State instance exports no image: a decision mark without its
+   object, actor and scope would show a decision that is not a whole record, so the engine refuses
+   this module at its mount (RECORD_WHOLE), and the module refuses to mount for one itself. */
 (function (root) {
   'use strict';
+
+  /* a system's title with its article: a Criterion Assessment instance, an Evidence State instance */
+  function an(title) { return (/^[AEIOU]/.test(title) ? 'an ' : 'a ') + title; }
 
   var R = root.DIAGRAM_RADIAL = root.DIAGRAM_RADIAL || {};
   R.modules = R.modules || {};
@@ -85,6 +92,14 @@
     var e = new Error('radial mount HOOK_MISSING: ' + detail);
     e.name = 'MountError';
     e.code = 'HOOK_MISSING';
+    return e;
+  }
+  /* Review State: a decision mark is shown only with its whole record, so the module draws no plate of
+     one. The engine refuses the module at the mount; this refusal stands behind it */
+  function RecordError(detail) {
+    var e = new Error('radial mount RECORD_WHOLE: ' + detail);
+    e.name = 'MountError';
+    e.code = 'RECORD_WHOLE';
     return e;
   }
   function fail(reason) {                                       /* a run-time failure, with its brief reason */
@@ -195,6 +210,7 @@
   /* ------------------------------------------------------------------ mount -- */
   function mount(api, cfg) {
     var model = api.model, L = api.layout, LC = api.labelsConfig();
+    if (model.system.record) throw RecordError(an(model.system.title) + ' instance exports no image: a decision mark without its object, actor and scope would show a decision that is not a whole record; leave the export module unlisted');
     var hdr = given(cfg, 'header') ? cfg.header : {};
     var markRule = given(cfg, 'mark') ? cfg.mark : 'none';
     var fontsCfg = given(cfg, 'fonts') ? cfg.fonts : 'carrier';
@@ -205,8 +221,8 @@
       if (!given(cfg.profiles, name)) return;
       var v = cfg.profiles[name] === true ? {} : cfg.profiles[name];
       /* a keyed system is exported with its key: the page plate only, its legend always drawn */
-      if (model.system.keyed && name === 'diagram') throw ExportError('export.profiles.diagram is refused: a ' + model.system.title + ' instance exports the page plate with its key');
-      if (model.system.keyed && given(v, 'legend') && !v.legend) throw ExportError('export.profiles.page.legend cannot be off: a ' + model.system.title + ' instance exports its key');
+      if (model.system.keyed && name === 'diagram') throw ExportError('export.profiles.diagram is refused: ' + an(model.system.title) + ' instance exports the page plate with its key');
+      if (model.system.keyed && given(v, 'legend') && !v.legend) throw ExportError('export.profiles.page.legend cannot be off: ' + an(model.system.title) + ' instance exports its key');
       var P = { name: name, scale: given(v, 'scale') ? v.scale : 2 };
       if (given(v, 'detail')) {
         if (v.detail >= LC.tiers.length) throw ExportError('export.profiles.' + name + '.detail names no tier');
@@ -351,7 +367,9 @@
     }
     function sigKey(s) { return JSON.stringify([s.world, s.anc, s.tag, s.tokens]); }
     /* one rule per signature, from a temporary probe of it inside the live drawing, keyed by
-       signature: read once, at the click */
+       signature: read once, at the click. The probe holds a hollow mark's screen floor at 1
+       (diagrams-radial.css): the live drawing carries the reader's zoom in it, and a plate draws the
+       dashed edge at its world size, at the plate's own scale */
     function probedRules(sigs) {
       var live = api.world().svg, rules = new Map();
       var mono = el('text', { style: 'font-family: var(--font-mono)' });
@@ -362,6 +380,7 @@
         var top = el('g', s.world ? { 'class': 'radial-world' } : null), parent = top;
         top.style.setProperty('--st', SENTINEL);
         top.style.setProperty('--surface-fill-color', SENTINEL_FILL);
+        top.style.setProperty('--radial-hollow-floor', '1');
         if (s.world) { parent = el('g'); top.appendChild(parent); }
         if (s.anc) { var a = el(s.anc.tag, { 'class': s.anc.tokens.join(' ') }); parent.appendChild(a); parent = a; }
         var e = el(s.tag, s.tokens.length ? { 'class': s.tokens.join(' ') } : null);
@@ -672,17 +691,23 @@
           if (m.states.length) {
             heading(m.headings.state);
             m.states.forEach(function (s) {
-              /* no asserted role is drawn as the marks' wash, a role as its fill */
-              var pnt = model.system.paint(s.role);
-              gG.appendChild(el('rect', { x: x0 + 9, y: num(y + 3), width: 12, height: 12, rx: 3, style: model.system.asserts(s.role)
-                ? 'fill: ' + pnt
-                : 'fill: ' + pnt + '; fill-opacity: 0.15; stroke: ' + pnt + '; stroke-width: 1.5' }));
+              /* a role is drawn as the marks draw it: its fill, a hollow dashed circle, or the wash */
+              var pnt = model.system.paint(s.role), tr = model.system.treatment(s.role), top = y;
+              gG.appendChild(tr === 'hollow'
+                ? el('circle', { cx: x0 + 15, cy: num(y + 9), r: 5, style: 'fill: none; stroke: ' + pnt + '; stroke-width: 2; stroke-dasharray: 2.4 1.53' })
+                : el('rect', { x: x0 + 9, y: num(y + 3), width: 12, height: 12, rx: 3, style: tr === 'fill'
+                  ? 'fill: ' + pnt
+                  : 'fill: ' + pnt + '; fill-opacity: 0.15; stroke: ' + pnt + '; stroke-width: 1.5' }));
               rowText('label', s.label, 19, 14);
               if (note(s.meaning)) rowText('meaning', s.meaning, 16, 12);
+              /* a hollow role's row carries the live key's 2px dashed rail in its color, at the column's
+                 left edge, beside the whole row: the key holds the role's whole contract */
+              if (tr === 'hollow') gG.appendChild(el('line', { x1: x0 + 1, y1: num(top + 1), x2: x0 + 1, y2: num(y + 3),
+                style: 'fill: none; stroke: ' + pnt + '; stroke-width: 2; stroke-dasharray: 4 3' }));
               y += 7;
             });
             /* a keyed system's name, then each declaration under its label, across the column */
-            if (m.declarations) {
+            if (m.declarations && m.declarations.length) {
               heading(m.system);
               m.declarations.forEach(function (d) {
                 y += cellText('meaning', d.label, x0, G.legendW, 12, 16, y);
@@ -690,6 +715,8 @@
                 y += 7;
               });
             }
+            /* a keyed system's owner note, across the column, under its declarations */
+            if (note(m.note)) { y += cellText('meaning', m.note, x0, G.legendW, 12, 16, y); y += 7; }
           }
           if (m.planes.length) {
             heading(m.headings.line);
