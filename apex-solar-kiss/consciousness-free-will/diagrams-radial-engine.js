@@ -28,9 +28,17 @@
    THE RECORD CONTEXT. A module (the inspector) holds it while a record opened with no origin is
    open, whether or not any node it links to is shown. While it holds, hover previews nothing and
    adds no frame, and each shown node of the module's linked set takes the linked frame, at full
-   strength, with nothing dimmed. A chooser's preview overrides it while the chooser is open. */
+   strength, with nothing dimmed. A chooser's preview overrides it while the chooser is open.
+
+   A WHOLE RECORD. Under Review State a mark is a recorded decision, shown whole only in the
+   inspector: the mount requires the inspector, open to every reader, refuses the export before any
+   check of the export's own, and selection reads a record without changing it, announced as the
+   decision it records, never as an act. */
 (function (root) {
   'use strict';
+
+  /* a system's title with its article: a Criterion Assessment instance, an Evidence State instance */
+  function an(title) { return (/^[AEIOU]/.test(title) ? 'an ' : 'a ') + title; }
 
   var R = root.DIAGRAM_RADIAL = root.DIAGRAM_RADIAL || {};
   R.modules = R.modules || {};
@@ -71,6 +79,20 @@
     return e;
   }
   function fill(tpl, slots) { return R.labels.fill(tpl, slots); }
+  /* how an element closes a slot it is or wraps to a reader, read from its markup at the mount, never
+     the host's stylesheets or inline styles: it carries inert, aria-hidden="true" or hidden (not where
+     `disclosed`, a slot's own hidden that a module keeps for the reader to open), or it is a closed
+     <dialog> or a popover not showing; null where it does none of these. A closed <details> opens by
+     its summary, so it passes, unless `details` says it must stand open: a selection opens no
+     <details>, so a record shown on selection would stay folded inside one */
+  function closes(w, disclosed, details) {
+    return w.hasAttribute('inert') ? 'carries inert'
+      : (w.getAttribute('aria-hidden') || '').trim().toLowerCase() === 'true' ? 'carries aria-hidden="true"'
+      : w.hasAttribute('hidden') && !disclosed ? 'carries hidden'
+      : w.localName === 'dialog' && typeof w.showModal === 'function' && !w.open ? 'is a closed <dialog>'
+      : w.hasAttribute('popover') && typeof w.showPopover === 'function' && !w.matches(':popover-open') ? 'is a popover not showing'
+      : details && w.localName === 'details' && !w.open ? 'is a closed <details>' : null;
+  }
 
   /* ------------------------------------------------------------------ mount -- */
   function mount(opts) {
@@ -99,6 +121,37 @@
     var listed = opts.modules === undefined ? [] : opts.modules;
     if (!Array.isArray(listed) || listed.some(function (m) { return typeof m !== 'string'; }))
       throw MountError('MOUNT', 'modules must be an array of module names');
+
+    /* The data is assembled here, early, so a Review State instance's whole-record refusals can come
+       before any listed module's own checks; a contract error is kept, not thrown, and is thrown where
+       the data was always read, after the module, hook, adapter and text checks, so an instance with
+       two faults reports the one it always reported */
+    var model = null, contractError = null;
+    try { model = R.contract.assemble(opts.data); }               /* throws: radial contract <CODE> */
+    catch (e) { contractError = e; }
+    /* a decision mark is shown only with its whole record a selection away. Under Review State, with
+       its data valid, the inspector, which shows the record whole, is listed and open to every reader,
+       read as the key's openness is (below), and more strictly: from its slot up to the nearest element
+       that holds the map too, nothing carries hidden, inert or aria-hidden="true", and nothing is a
+       closed <dialog>, a popover not showing or a closed <details>, which a selection does not open.
+       The inspector's own pill, collapsed inside its open slot, opens on a selection, and passes; an
+       element that closes the map with the inspector, the host included, shows no decision, and
+       passes. The export, which would draw the marks without their object, actor and scope, is refused
+       here, before any check of its own, so neither a missing module nor any export section, absent,
+       malformed or valid, changes the reason. Where more than one applies, the inspector is reported
+       first: without it no decision may be shown at all, and the export would only add a picture of
+       them */
+    if (model && model.system.record) {
+      var RS = model.system;
+      if (listed.indexOf('inspector') < 0) throw MountError('RECORD_WHOLE', an(RS.title) + ' instance shows each decision whole in its inspector: list the inspector module');
+      var recordSlot = host.querySelector('[data-radial-slot="inspector"]');
+      for (var rw = recordSlot; rw && rw !== host && !rw.contains(stage); rw = rw.parentElement) {
+        var unread = closes(rw, false, true);
+        if (unread) throw MountError('RECORD_WHOLE', an(RS.title) + ' instance shows each decision whole in its inspector: its inspector must be open to every reader, and ' +
+          (rw === recordSlot ? 'its inspector slot' : 'a wrapper of its inspector slot') + ' ' + unread);
+      }
+      if (listed.indexOf('export') >= 0) throw MountError('RECORD_WHOLE', an(RS.title) + ' instance exports no image: a decision mark without its object, actor and scope would show a decision that is not a whole record; leave the export module unlisted');
+    }
     listed.forEach(function (m) {
       if (listed.indexOf(m) !== listed.lastIndexOf(m)) throw MountError('MOUNT', 'module listed twice: ' + m);
       if (MODULES.indexOf(m) < 0 || !R.modules[m] || typeof R.modules[m].mount !== 'function') throw MountError('MODULE_MISSING', m);
@@ -142,11 +195,14 @@
     if (text.idle !== undefined && typeof text.idle !== 'string') throw MountError('ADAPTER', 'text.idle must be a string');
     var controls = Object.assign({}, CONTROLS, plainObj(text.controls) ? text.controls : {});
     var announceT = Object.assign({}, ANNOUNCE, plainObj(text.announce) ? text.announce : {});
+    /* the adapter's own selection template, kept as given under every system */
+    var ownSelect = plainObj(text.announce) && text.announce.select !== undefined;
     var ignored = [];
     MODULES.forEach(function (m) { if (adapter[m] !== undefined && listed.indexOf(m) < 0 && m !== 'theme') ignored.push(m); });
 
-    var model = R.contract.assemble(opts.data);                 /* throws: radial contract <CODE> */
+    if (contractError) throw contractError;                      /* the data's own error, where it was always read */
     var SYS = model.system;                                     /* the declared system: every role's paint and word */
+
     /* a keyed system is read with its key: the legend module is listed, its key is open to every
        reader, and the system's role tokens and the structural wash resolve in this host, before
        anything is drawn. Open: from the legend slot up to the nearest element that holds the map too,
@@ -155,23 +211,19 @@
        module's compact disclosure keeps the slot's own hidden attribute for the reader to open, so
        both pass. An element that closes the map with its key, the host included, leaves no color
        drawn without its key, and passes. The markup is read at the mount, never the host's
-       stylesheets */
+       stylesheets or inline styles */
     if (SYS.keyed) {
-      if (listed.indexOf('legend') < 0) throw MountError('KEY_REQUIRED', 'a ' + SYS.title + ' instance is drawn keyed only: list the legend module');
+      if (listed.indexOf('legend') < 0) throw MountError('KEY_REQUIRED', an(SYS.title) + ' instance is drawn keyed only: list the legend module');
       var keySlot = host.querySelector('[data-radial-slot="legend"]');
       var disclosed = listed.indexOf('chrome') >= 0 && adapter.chrome.panels.some(function (x) { return x.slot === 'legend'; });
       for (var w = keySlot; w && w !== host && !w.contains(stage); w = w.parentElement) {
-        var shut = w.hasAttribute('inert') ? 'carries inert'
-          : (w.getAttribute('aria-hidden') || '').trim().toLowerCase() === 'true' ? 'carries aria-hidden="true"'
-          : w.hasAttribute('hidden') && !(w === keySlot && disclosed) ? 'carries hidden'
-          : w.localName === 'dialog' && typeof w.showModal === 'function' && !w.open ? 'is a closed <dialog>'
-          : w.hasAttribute('popover') && typeof w.showPopover === 'function' && !w.matches(':popover-open') ? 'is a popover not showing' : null;
-        if (shut) throw MountError('KEY_REQUIRED', 'a ' + SYS.title + ' instance is drawn keyed only: its legend must be open to every reader, and ' +
+        var shut = closes(w, w === keySlot && disclosed);
+        if (shut) throw MountError('KEY_REQUIRED', an(SYS.title) + ' instance is drawn keyed only: its legend must be open to every reader, and ' +
           (w === keySlot ? 'its legend slot' : 'a wrapper of its legend slot') + ' ' + shut);
       }
       var tcs = root.getComputedStyle(host);
       SYS.tokenNames.concat(['--fg-1']).forEach(function (t) {
-        if (!tcs.getPropertyValue(t).trim()) throw MountError('TOKENS', t + ' does not resolve in the host; load colors_and_type.css and the ' + SYS.title + ' stylesheet');
+        if (!tcs.getPropertyValue(t).trim()) throw MountError('TOKENS', t + ' does not resolve in the host; load colors_and_type.css and ' + SYS.sheet);
       });
     }
     var L = R.layout.layout(model, adapter.layout);             /* throws: radial layout <CODE> */
@@ -276,20 +328,25 @@
     function qAt(t, a, c, b) { var u = 1 - t; return [u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]; }
 
     /* relations, drawn by their plane's policy; a 'never' plane is never drawn. A directed relation
-       into a filled target ends just past the target's reach rather than at its center, so its tip
-       clears the fill: the curve is cut where it meets that reach, by splitting it (de Casteljau),
-       so the part drawn is the same curve. */
+       into a filled or a hollow target ends just past the target's reach rather than at its center,
+       so its tip clears the mark: the curve is cut where it meets that reach, by splitting it (de
+       Casteljau), so the part drawn is the same curve. */
     var edgeEls = [], undrawn = 0, obscured = [];
-    /* a mark that asserts a role is filled at 100%; the root and a mark asserting none keep the wash */
-    function filled(n) { return n.kind !== 'root' && SYS.asserts(n.state); }
-    var filledMarks = L.nodes.filter(filled).map(function (n) { return { n: n, shape: shapeOf(n) }; });
+    /* a mark's treatment is its system's: a filled role at 100%, a hollow role a dashed edge with no
+       fill, and the root and a mark asserting none the wash. Every mark that is not the wash clears an
+       arrow: a filled one, which would hide the head, and a hollow one, whose open inside a solid head
+       larger than the leaf would read as filled. */
+    function treatment(n) { return n.kind === 'root' ? 'wash' : SYS.treatment(n.state); }
+    function filled(n) { return treatment(n) === 'fill'; }
+    function clears(n) { return treatment(n) !== 'wash'; }
+    var clearMarks = L.nodes.filter(clears).map(function (n) { return { n: n, shape: shapeOf(n) }; });
     var strokeOf = {};                                       /* a plane's stroke width, read once per drawn class */
     function tipUnderFill(cut, p, target, drawn) {
       if (!(drawn in strokeOf)) strokeOf[drawn] = parseFloat(root.getComputedStyle(p).strokeWidth) || 1;
       var sw = strokeOf[drawn];
       var ux = cut.e[0] - cut.c[0], uy = cut.e[1] - cut.c[1], ul = Math.sqrt(ux * ux + uy * uy) || 1;
       var tx = cut.e[0] + ux / ul * 0.6 * sw, ty = cut.e[1] + uy / ul * 0.6 * sw;
-      return filledMarks.some(function (m) {
+      return clearMarks.some(function (m) {
         if (m.n === target || Math.abs(m.n.x - tx) > m.n.r * 1.5 + 1 || Math.abs(m.n.y - ty) > m.n.r * 1.5 + 1) return false;
         return gap(m, tx, ty) <= 0.75;                       /* inside the mark or its 1.5 outline */
       });
@@ -302,11 +359,12 @@
       var mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, dx = B.x - A.x, dy = B.y - A.y;
       var bow = Math.sqrt(dx * dx + dy * dy) * 0.15, nl = Math.sqrt(dx * dx + dy * dy) || 1;
       var d = 'M' + A.x + ' ' + A.y + ' Q' + (mx - dy / nl * bow) + ' ' + (my + dx / nl * bow) + ' ' + B.x + ' ' + B.y;
-      /* A target filled at 100% would hide a head that ends under it, so a directed relation into a
-         state-bearing mark stops short of it. A washed target (no asserted state, or the root) shows
-         the head through its 15% fill, so its relation keeps the full curve, as before the fill paint. */
+      /* A target filled at 100% would hide a head that ends under it, and a hollow one would read as
+         filled with a solid head inside it, so a directed relation into either stops short of it, its
+         tip at the hollow mark's dashed edge. A washed target (no asserted role, or the root) shows the
+         head through its 15% fill, so its relation keeps the full curve, as before the fill paint. */
       var cut = null, hidden = false;
-      if (pl.directed && filled(B)) {
+      if (pl.directed && clears(B)) {
         var qa = [A.x, A.y], qc = [mx - dy / nl * bow, my + dx / nl * bow], qb = [B.x, B.y];
         /* past the target's painted outline (0.75) and the head's tip, which overshoots the path's
            end by 0.6 of the stroke width (refX 9 of 10, markerWidth 6; 1.14 at the widest plane).
@@ -336,12 +394,13 @@
       if (pl.drawn === 'always') p.classList.add('is-on');
       gEdge.appendChild(p);
       edgeEls.push({ p: p, e: e, drawn: pl.drawn });
-      /* Where the head has no visible place it stays under a fill, and report().obscuredHeads names
-         the relation rather than leaving it silent: the source stands within the target's reach, or
-         the tip, 0.6 of the path's own stroke width past the cut, falls on another filled mark (the
-         source, or a neighbor overlapping the target). "On" is within the outline's half-width (0.75)
-         of the mark's drawn shape, as measured at mount: a tip in a neighbor's mitered corner is not
-         counted, a tip in a filled ring's chip hole is, and a later membership change does not recount. */
+      /* Where the head has no visible place it stays on a mark, and report().obscuredHeads names the
+         relation rather than leaving it silent: the source stands within the target's reach, or the
+         tip, 0.6 of the path's own stroke width past the cut, falls on another mark that clears an
+         arrow, filled or hollow (the source, or a neighbor overlapping the target). "On" is within the
+         outline's half-width (0.75) of the mark's drawn shape, as measured at mount: a tip in a
+         neighbor's mitered corner is not counted, a tip in a filled ring's chip hole is, and a later
+         membership change does not recount. */
       if (cut && !hidden) hidden = tipUnderFill(cut, p, B, pl.drawn);
       if (hidden) obscured.push({ key: e.key, from: e.from, to: e.to, plane: e.plane });
     });
@@ -353,11 +412,31 @@
        reach, the frame's furthest point from the node's center (the focus ring stands clear of it).
        d is FRAME_PX screen pixels beyond the mark's painted edge (its 1.5 outline, which scales with
        the zoom) at the current zoom: apply() resizes every frame when the zoom changes, so the frame
-       neither merges into a mark zoomed out nor drifts onto a neighbor zoomed in. A polygon's sides
-       move out by d and meet at their miters (the marks are convex); the line's own corners are
-       round (diagrams-radial.css), so at a vertex the stroke reaches half its width past the miter
-       point, as everywhere else along it, which is what the focus ring's clearance assumes. */
+       neither merges into a mark zoomed out nor drifts onto a neighbor zoomed in. A hollow mark's
+       edge keeps a floor on screen (below): where the floor widens it, it is a 1px line whose
+       painted edge stands 0.5px beyond the boundary, so the frame stays at least 4.25px beyond it
+       and the frame's line, 2px at most, clears the dashed edge by at least 3.25px. A polygon's
+       sides move out by d and meet at their miters (the marks are convex); the line's own corners
+       are round (diagrams-radial.css), so at a vertex the stroke reaches half its width past the
+       miter point, as everywhere else along it, which is what the focus ring's clearance assumes. */
     var FRAME_PX = 4.75, MARK_HALF_STROKE = 0.75, framedAt = 1;
+    /* A hollow mark's dashed edge is drawn in world units and scales with the zoom, as every outline
+       does; zoomed out it would thin into a faint, nearly continuous line that reads apart from the
+       wash by its hue alone. So it keeps a floor on screen: below the zoom at which its 2.4-unit dash
+       would draw under 2px, the drawing carries --radial-hollow-floor, the factor that holds the dash
+       at 2px, and the stylesheet lengthens the dash and the gap by it and widens the edge only as far
+       as 1px (diagrams-radial.css). Above that zoom the factor is 1 and the edge scales as before. It
+       is set only where a mark is drawn hollow, so any other instance's drawing is as it was, and on
+       the drawing, outside the world a plate copies; the plate's style probe holds it at 1, so no
+       plate carries the reader's zoom. The arrow clearance (clearMarks) reads none of it. */
+    var HOLLOW_DASH = 2.4, HOLLOW_DASH_PX = 2, hollowAt = 1;
+    var hollowDrawn = L.nodes.some(function (n) { return treatment(n) === 'hollow'; });
+    function floorHollow(k) {
+      var f = Math.max(1, HOLLOW_DASH_PX / (HOLLOW_DASH * k));
+      if (!hollowDrawn || f === hollowAt) return;
+      hollowAt = f;
+      svg.style.setProperty('--radial-hollow-floor', String(f));
+    }
     function frameOffset(k) { return FRAME_PX / k + MARK_HALF_STROKE; }
     function frameGeom(m, d, cx, cy) {
       var t = m.localName;
@@ -420,11 +499,13 @@
         g.appendChild(el('circle', { 'class': 'radial-mark', cx: n.x, cy: n.y, r: r * 1.2 }));
         g.appendChild(el('circle', { 'class': 'radial-chip', cx: n.x, cy: n.y, r: r * 0.34 }));
       } else g.appendChild(el('circle', { 'class': 'radial-mark', cx: n.x, cy: n.y, r: r }));
-      /* A mark that asserts a state takes FILL PAINT (surface-treatments.css): its color at 100%,
+      /* A mark whose role is filled takes FILL PAINT (surface-treatments.css): its color at 100%,
          its boundary in the same color, its chip cut out as a hole by a mask inside the node, so a
-         copy of the node carries it. A mark that asserts no state is structure and keeps the
-         stylesheet's neutral wash. Every mark has one neutral frame outside it, drawn only for
-         hover, relation and selection: emphasis never steps the fill. */
+         copy of the node carries it. A hollow role's mark, and its chip, take no fill and a dashed
+         edge in the color, by class, so a copy and the export's style probe carry it. A mark that
+         asserts no role is structure and keeps the stylesheet's neutral wash. Every mark has one
+         neutral frame outside it, drawn only for hover, relation and selection: emphasis never
+         steps the fill. */
       var mark = g.querySelector('.radial-mark'), chip = g.querySelector('.radial-chip');
       if (filled(n)) {
         g.style.setProperty('--surface-fill-color', SYS.paint(n.state));
@@ -439,6 +520,9 @@
           mark.setAttribute('mask', 'url(#' + cutId + ')');
           chip.setAttribute('class', 'radial-chip radial-chip--hole');
         }
+      } else if (treatment(n) === 'hollow') {
+        mark.setAttribute('class', 'radial-mark radial-mark--hollow');
+        if (chip) chip.setAttribute('class', 'radial-chip radial-chip--hollow');
       }
       var x = { g: g, n: n, shape: sh, mark: mark, frame: null, frameReach: 0 };
       x.frame = el(frameGeom(mark, 0, n.x, n.y).tag, { 'class': 'radial-frame' });
@@ -579,7 +663,7 @@
     function apply() {
       if (destroyed) return;
       gRoot.setAttribute('transform', 'translate(' + view.x + ',' + view.y + ') scale(' + view.k + ')');
-      if (view.k !== framedAt) { framedAt = view.k; nodeEls.forEach(function (x) { sizeFrame(x, frameOffset(view.k)); }); }
+      if (view.k !== framedAt) { framedAt = view.k; nodeEls.forEach(function (x) { sizeFrame(x, frameOffset(view.k)); }); floorHollow(view.k); }
       placeLabels();
       drawFocus();
       var pct = readout('zoom'), tr = readout('tier');
@@ -812,7 +896,10 @@
       locked = nid; previewId = null;
       paint(nid);
       selectedReadout();
-      if (nid) announce(fill(announceT.select, { label: byId.get(nid).label }) + word(nid));
+      /* a recorded decision is read, never acted on: under Review State the default names the node and
+         the decision it records, with no word of selecting */
+      if (nid) announce(SYS.record && !ownSelect && word(nid) ? byId.get(nid).label + word(nid)
+        : fill(announceT.select, { label: byId.get(nid).label }) + word(nid));
       emit('select', { id: nid, cause: cause || (via === 'api' ? 'module' : 'reader'), via: via || 'api' });
       return true;
     }
@@ -992,7 +1079,7 @@
       shown.forEach(function (k) {
         var n = byId.get(k), b = html('button', 'radial-chooser-item');
         b.type = 'button';
-        var sw = html('span', 'radial-chooser-sw' + (filled(n) ? '' : ' radial-sw--wash'));
+        var tr = treatment(n), sw = html('span', 'radial-chooser-sw' + (tr === 'fill' ? '' : ' radial-sw--' + tr));
         sw.style.setProperty('--st', SYS.paint(n.kind === 'root' ? null : n.state));
         b.appendChild(sw);
         var tx = html('span', 'radial-chooser-txt');
@@ -1075,10 +1162,11 @@
     setAttr(stage, 'aria-roledescription', 'radial diagram');
     setAttr(stage, 'aria-label', model.root.label);
     var keyboard = false;
-    /* a keyed system's owner word for an assessed node, spoken after its name; nothing otherwise */
+    /* a keyed system's owner word for an assessed node, spoken after its name in the system's words
+       (under Review State its recorded decision); nothing otherwise */
     function word(nid) {
       var n = byId.get(nid), w = SYS.keyed && n && n.kind !== 'root' ? SYS.word(n.state) : null;
-      return w ? ', ' + w : '';
+      return w ? ', ' + fill(SYS.announce, { word: w }) : '';
     }
     function position(nid) {
       var n = byId.get(nid);
@@ -1112,7 +1200,7 @@
       if (!focusId || !visible(focusId)) focusId = locked || model.root.id;
       raise(); drawFocus();
       announce(fill(announceT.start, { label: byId.get(focusId).label }) + ' ' + position(focusId) + word(focusId) +
-               (SYS.keyed ? '. Color is ' + SYS.title + ': ' + SYS.declarations[0].value + '.' : ''));
+               (SYS.keyed ? '. Color is ' + SYS.title + (SYS.declarations && SYS.declarations.length ? ': ' + SYS.declarations[0].value : '') + '.' : ''));
     });
     on(stage, 'blur', function () { drawFocus(); });
     on(stage, 'keydown', function (ev) {
@@ -1369,5 +1457,5 @@
 
   R.mount = mount;
   R.MountError = MountError;
-  R.VERSION = 2;
+  R.VERSION = 3;
 })(typeof window !== 'undefined' ? window : globalThis);

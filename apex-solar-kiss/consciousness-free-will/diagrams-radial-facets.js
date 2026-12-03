@@ -34,6 +34,9 @@
 (function (root) {
   'use strict';
 
+  /* a system's title with its article: a Criterion Assessment instance, an Evidence State instance */
+  function an(title) { return (/^[AEIOU]/.test(title) ? 'an ' : 'a ') + title; }
+
   var R = root.DIAGRAM_RADIAL = root.DIAGRAM_RADIAL || {};
   R.modules = R.modules || {};
   var KEYS = ['declared', 'search', 'name', 'title', 'close', 'note', 'reset', 'families', 'notOffered', 'announce'];
@@ -188,18 +191,37 @@
 
     /* the facets: values per item or relation, options with their counts over the whole data */
     /* under a keyed system a swatch facet is strict: its values are the system's roles, its labels
-       the owner words, and a role that asserts nothing (unassessed) is no option */
+       the owner words, and a role that asserts nothing (unassessed, unrecorded, none) is no option; a
+       role drawn hollow (not yet testable) is its own option, with its hollow swatch, and two roles
+       sharing a paint (proposed, correction requested) are two options, each with its own word. On
+       items its counts are the roles' own: each item's values that assert must be the role the system
+       reads for it (roleOf), where that role asserts, and none where it does not, so an owner word
+       never counts an item the data gives another role */
     var strict = function (f) { return M.system.keyed && !!f.swatch; };
+    var said = function (vs) { return vs.length ? vs.map(function (v) { return JSON.stringify(v); }).join(', ') : 'nothing'; };
     var facets = cfg.declared.map(function (f, fi) {
       if (strict(f) && f.label !== undefined) throw FacetsError('facets.declared[' + fi + ']: a swatch facet under ' + M.system.title + ' takes the owner words, not a label');
       var pop = f.family === 'items' ? items.map(function (n) { return M.byId.get(n.id); }) : M.relations;
       var of = new Map(), tally = new Map(), present = 0;
       pop.forEach(function (x) {
-        var vs = values(f.value(x));
-        if (strict(f)) vs = vs.filter(function (v) {
-          if (M.system.roles.indexOf(v) < 0) throw FacetsError('facets.declared[' + fi + ']: ' + JSON.stringify(String(v)) + ' is not a ' + M.system.title + ' role');
+        var raw = values(f.value(x)), vs = raw;
+        if (strict(f)) vs = raw.filter(function (v) {
+          if (M.system.roles.indexOf(v) < 0) throw FacetsError('facets.declared[' + fi + ']: ' + JSON.stringify(String(v)) + ' is not ' + an(M.system.title) + ' role');
           return M.system.asserts(v);
         });
+        /* the item's values that assert, read apart from the filter above, which decides the options, and
+           compared with the role the system reads for the item */
+        if (strict(f) && f.family === 'items') {
+          var took = raw.filter(function (v) { return M.system.asserts(v); }), role = M.system.roleOf(x), want = M.system.asserts(role) ? [role] : [];
+          if (took.length !== want.length || took.some(function (v, k) { return v !== want[k]; })) {
+            /* the role alone, given more than once, is named as a repeat, not as another role */
+            if (took.length > 1 && took.every(function (v) { return v === role; }))
+              throw FacetsError('facets.declared[' + fi + ']: item ' + JSON.stringify(x.id) + ' takes ' + JSON.stringify(role) + ' twice or more here: a swatch facet under ' +
+                M.system.title + ' must count each item by its role, never twice');
+            throw FacetsError('facets.declared[' + fi + ']: item ' + JSON.stringify(x.id) + ' takes ' + said(took) + ' here, not its role, ' +
+              JSON.stringify(role) + ': a swatch facet under ' + M.system.title + ' must count each item by its role');
+          }
+        }
         of.set(f.family === 'items' ? x.id : x.key, vs);
         if (vs.length) present++;
         vs.forEach(function (v) { tally.set(v, (tally.get(v) || 0) + 1); });
@@ -296,7 +318,7 @@
         var cb = el('input'); cb.type = 'checkbox'; cb.id = id; cb.value = o.value; cb.disabled = o.locked;
         cb.setAttribute('data-radial-facet', f.def.id);
         lab.appendChild(cb);
-        if (f.def.swatch) { var sw = el('span', 'radial-facet-sw' + (M.system.asserts(o.value) ? '' : ' radial-sw--wash')); sw.style.setProperty('--st', M.system.paint(o.value)); lab.appendChild(sw); }
+        if (f.def.swatch) { var tr = M.system.treatment(o.value), sw = el('span', 'radial-facet-sw' + (tr === 'fill' ? '' : ' radial-sw--' + tr)); sw.style.setProperty('--st', M.system.paint(o.value)); lab.appendChild(sw); }
         lab.appendChild(el('span', 'radial-facet-lbl', o.label));
         lab.appendChild(el('span', 'radial-facet-n', num(o.count)));
         d.appendChild(lab);

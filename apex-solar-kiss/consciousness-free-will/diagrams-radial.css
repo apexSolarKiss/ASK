@@ -5,7 +5,11 @@
    spectral-state.css, with surface-panel.css then surface-treatments.css: the fill paint that
    paints every role mark is theirs, so the core needs them as the modules' triggers do. An
    instance that declares Criterion Assessment also loads criterion-assessment.css after
-   spectral-state.css, for its role values. It
+   spectral-state.css, for its role values, and one that declares Evidence State loads
+   evidence-state.css there, for its. One that declares Review State loads, in Review Semantics'
+   order, surface-text-link.css and surface-document.css after surface-panel.css, then
+   surface-treatments.css, spectral-state.css, evidence-state.css and review-semantics.css, for its
+   role values and its inspector's decision panel. It
    owns the pattern's own metrics (label sizes, marks, chrome), so it
    stands outside the type-role checker's governed set by declared disposition, as the other
    diagram patterns do.
@@ -13,9 +17,14 @@
    ENCODING
      color   the instance's one declared system only: one --st custom property per mark, which
              the engine sets from that system's role — a --state-* role under Spectral State, an
-             --assessment-* role under Criterion Assessment. A mark that asserts a role is filled
-             at 100% by FILL PAINT (surface-treatments.css, .surface-fill); a mark that asserts
-             none, an unassessed leaf included, is structure and keeps this sheet's neutral wash
+             --assessment-* role under Criterion Assessment, an --evidence-* role under Evidence
+             State. The system's treatment of the role
+             decides how it draws: a filled role at 100% by FILL PAINT (surface-treatments.css,
+             .surface-fill); a hollow role (.radial-mark--hollow, Evidence State's not yet testable)
+             with no fill and a dashed edge in its color; a mark that asserts none, an unassessed or
+             unrecorded leaf included, is structure and keeps this sheet's neutral wash. Under
+             Review State a --review-* role is filled, Correction requested by Proposed's, and a
+             leaf with no decision recorded keeps the wash
      shape   a declared kind
      line    a relation's plane: drawn always (solid), drawn on selection (dashed)
      radius  containment depth; never importance
@@ -86,19 +95,36 @@ body.radial-page {
 .radial-arrow path { fill: var(--fg-1); }
 
 /* ---- marks ----
-   A role mark takes FILL PAINT through .surface-fill, which the engine sets; its chip is a hole,
-   the engine's mask. A mark with no asserted role keeps the neutral wash, steady through hover,
-   relation and selection. Emphasis never steps a fill: one neutral frame outside the mark, which
-   follows its shape, shows it — 1px on hover (a preview included), 1px at half strength on a
-   related node (full when hovered), 2px on the locked selection, which keeps it when hovered. A
-   dimmed mark under the pointer shows in full. In the record context (a record opened with no
-   origin is open) each shown node it links to through a plane the adapter names takes 1px at full
-   strength, nothing dims, and hover adds no frame: a hovered mark keeps only a frame it already has. */
+   A filled role's mark takes FILL PAINT through .surface-fill, which the engine sets; its chip is a
+   hole, the engine's mask. A hollow role's mark and its chip take no fill, transparent so the inside
+   still takes the pointer, and a dashed edge in the role's color; it is never the wash. The edge is
+   the marks' 1.5 width dashed 2.4 on and 1.6 off, in world units, so zoomed in it scales with the
+   mark as every outline does. Zoomed out it keeps a floor on screen: below the zoom at which the
+   dash would draw under 2px, the engine sets --radial-hollow-floor on the drawing, the factor
+   max(1, 2 / (2.4 * zoom)); the dash and the gap lengthen by it and the width grows with it only as
+   far as 1px, so on screen the edge is never less than a 2px dash, a 1.33px gap and a 1px line, and
+   the frame stays outside it. A ring's chip lengthens its dash and gap by the same factor and keeps
+   its 1-unit line, so it stays open. A plate's style probe holds the factor at 1: a plate draws the
+   edge at its world size, at the plate's own scale, never at the reader's zoom. A mark with no
+   asserted role keeps the neutral wash, steady through hover, relation and selection. Emphasis
+   never steps a fill: one neutral frame outside the mark, which follows its shape, shows it — 1px
+   on hover (a preview included), 1px at half strength on a related node (full when hovered), 2px
+   on the locked selection, which keeps it when hovered. A dimmed mark under the pointer shows in
+   full. In the record context (a record opened with no origin is open) each shown node it links to
+   through a plane the adapter names takes 1px at full strength, nothing dims, and hover adds no
+   frame: a hovered mark keeps only a frame it already has. */
 .radial-node { transition: opacity var(--dur-2) var(--ease-out); }
 .radial-node .radial-mark { stroke-width: 1.5; }
 .radial-node .radial-mark:not(.surface-fill) { fill: var(--st); fill-opacity: 0.15; stroke: var(--st); }
 .radial-node .radial-chip { fill: var(--st); }
 .radial-node .radial-chip--hole { fill: none; }
+.radial-node .radial-mark.radial-mark--hollow:not(.surface-fill) {
+  fill: transparent; fill-opacity: 1; stroke: var(--st);
+  stroke-width: calc(1.5px * max(1, 0.8 * var(--radial-hollow-floor, 1)));
+  stroke-dasharray: calc(2.4px * var(--radial-hollow-floor, 1)) calc(1.6px * var(--radial-hollow-floor, 1)); }
+.radial-node .radial-chip.radial-chip--hollow {
+  fill: transparent; stroke: var(--st); stroke-width: 1;
+  stroke-dasharray: calc(1.4px * var(--radial-hollow-floor, 1)) calc(0.9px * var(--radial-hollow-floor, 1)); }
 .radial-node.is-dim { opacity: 0.14; }                     /* faded, never removed */
 .radial-frame { display: none; fill: none; stroke: var(--fg-1); stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
 .radial-node:hover .radial-frame { display: inline; stroke-width: 1px; stroke-opacity: 1; }
@@ -160,11 +186,19 @@ body.radial-page {
 .radial-legend-lbl { color: var(--fg-1); display: block; }
 .radial-legend-sub { color: var(--fg-2); font-size: 10px; display: block; line-height: 1.28; }
 .radial-legend-sw { width: 11px; height: 11px; border-radius: 3px; flex: none; margin-top: 3px; background: var(--st); }
-/* a swatch for no asserted role shows the marks' wash: the color at 15% inside its own line */
+/* a hollow role's key row carries the inspector's 2px dashed rail in the role's color, so the key
+   holds the role's whole contract: its color, the dashed rail, the hollow marker and its word */
+.radial-legend-row--hollow { border-left: 2px dashed var(--st); padding-left: 9px; }
+/* a swatch for no asserted role shows the marks' wash: the color at 15% inside its own line; a
+   hollow role's swatch is the surface treatments' hollow marker: a round dashed edge in its color
+   and nothing inside it */
 :is(.radial-legend-sw, .radial-chooser-sw, .radial-facet-sw, .radial-insp-dot).radial-sw--wash {
   position: relative; background: transparent; box-shadow: inset 0 0 0 1.5px var(--st); }
 :is(.radial-legend-sw, .radial-chooser-sw, .radial-facet-sw, .radial-insp-dot).radial-sw--wash::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--st); opacity: 0.15; }
+:is(.radial-legend-sw, .radial-chooser-sw, .radial-facet-sw, .radial-insp-dot).radial-sw--hollow {
+  box-sizing: border-box; background: transparent; border-radius: var(--surface-marker-corner-dot);
+  border: var(--surface-marker-hollow-edge) dashed var(--st); }
 .radial-legend-line { flex: none; width: 26px; height: 0; margin-top: 8px; border-top: 1px solid transparent; position: relative; }
 .radial-legend-line--always { border-top: 1.9px solid var(--fg-1); }
 .radial-legend-line--selection { border-top: 1.15px dashed var(--fg-2); }
@@ -176,6 +210,8 @@ body.radial-page {
 .radial-legend-glyph * { fill: var(--fg-1); fill-opacity: 0.15; stroke: var(--fg-1); stroke-width: 1.2; }
 .radial-legend-glyph .chip { fill-opacity: 1; stroke: none; }
 .radial-legend-bound { margin-top: 9px; font-size: 10px; color: var(--fg-2); line-height: 1.38; }
+/* a keyed system's owner note, under its declarations */
+.radial-legend-note { margin: 6px 0 2px; font-size: 10px; color: var(--fg-2); line-height: 1.38; }
 
 .radial-caption { bottom: 18px; left: 50%; transform: translateX(-50%); padding: 9px 14px; font-size: 10px;
                   letter-spacing: var(--tracking-wide); color: var(--fg-2); text-align: center; line-height: 1.45; max-width: 420px; z-index: 1; }
@@ -276,6 +312,27 @@ body.radial-page {
 .radial-insp-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--st, var(--fg-1)); flex: none; }
 .radial-insp-state-name { font-family: var(--font-mono); font-size: 11px; }
 .radial-insp-state-mean { color: var(--fg-2); }
+/* a leaf whose system says, in words, that it asserts none: muted, with no swatch */
+.radial-insp-state--none .radial-insp-state-mean { color: var(--fg-3); }
+/* a system read with its declarations: the role's row, its meaning on its own line, then each
+   declaration labeled; a hollow role's section carries a 2px dashed rail in the role's color */
+.radial-insp-state-sec { margin-bottom: 10px; }
+.radial-insp-state-sec .radial-insp-state { flex-wrap: wrap; row-gap: 4px; margin-bottom: 4px; }
+.radial-insp-state-sec .radial-insp-state-mean { flex-basis: 100%; }
+.radial-insp-state-sec--hollow { border-left: 2px dashed var(--st); padding-left: 9px; }
+/* Review State: an item's whole record, Review Semantics' decision panel (review-semantics.css binds
+   its role, surface-panel.css and surface-treatments.css draw its surface, perimeter and outcome
+   label), headed by the node's name and identifier. This sheet sets its layout, a column of rows 6px
+   apart held to its start, the fields stretched across it, its padding, its rows and the head above
+   it, and its fields' type and text roles, each label in the inspector's small uppercase mono in
+   --fg-3 and each value in --fg-1; nothing else of it: never its surface, edge, bloom or outcome
+   label */
+.radial-insp-record { margin: 2px 0 12px; }
+.radial-insp-record-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-bottom: 8px; }
+.radial-insp-record-name { color: var(--fg-1); }
+.radial-insp-record-id { font-family: var(--font-mono); font-size: 10.5px; color: var(--fg-2); word-break: break-word; }
+.radial-insp-record .radial-insp-panel { display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; gap: 6px; margin: 0 1px; }
+.radial-insp-record .radial-insp-panel .radial-insp-field { margin: 0; align-self: stretch; }
 .radial-insp-field { margin: 9px 0; }
 .radial-insp-lbl { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.14em; text-transform: uppercase;
                    color: var(--fg-3); display: block; margin-bottom: 2px; }

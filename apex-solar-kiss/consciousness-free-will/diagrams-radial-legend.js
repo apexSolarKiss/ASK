@@ -1,7 +1,7 @@
 /* diagrams-radial-legend.js — the legend module of the interactive radial pattern: a legend
    model built from the declared system's key rows (Spectral State's declared states, or Criterion
-   Assessment's owner words, name and declarations), planes and kinds, and a live legend rendered into the
-   host's [data-radial-slot="legend"].
+   Assessment's, Evidence State's or Review State's owner words, name, declarations and owner
+   note), planes and kinds, and a live legend rendered into the host's [data-radial-slot="legend"].
 
    design-system-ASK surface pattern `diagram-interactive-radial`. DS-owned: re-vendor
    byte-identical, never hand-edit in a consumer. Optional for an instance: list it as
@@ -11,7 +11,9 @@
    and escapes every string; the adapter supplies every word: the three headings, and an
    optional bound line stating what the geometry does not encode. Spectral State's labels and
    meanings, plane labels and kind labels come from the data's own declarations; Criterion
-   Assessment's words and declaration labels are its owner's, and its declared values the data's. Optionally the adapter
+   Assessment's, Evidence State's and Review State's words, meanings, declaration labels and note
+   are their owners',
+   and their declared values the data's. Optionally the adapter
    adds a note under a plane or a kind (notes.planes, notes.kinds, by id), and may replace the
    per-kind rows with one line of text (shapes) where its kinds are better read as a sentence. */
 (function (root) {
@@ -64,10 +66,12 @@
     var m = { headings: { state: cfg.headings.state, line: cfg.headings.line, shape: cfg.headings.shape },
               states: states, planes: planes, kinds: kinds, shapes: cfg.shapes === undefined ? null : cfg.shapes,
               bound: cfg.bound === undefined ? null : cfg.bound };
-    /* a keyed system's key carries its name and declarations, under its rows; Spectral's model is unchanged */
+    /* a keyed system's key carries its name and declarations, under its rows, and its owner note
+       where it has one; Spectral's model is unchanged */
     if (M.system.keyed) {
       m.system = M.system.title;
-      m.declarations = M.system.declarations.map(function (x) { return { field: x.field, label: x.label, value: x.value }; });
+      m.declarations = (M.system.declarations || []).map(function (x) { return { field: x.field, label: x.label, value: x.value }; });
+      if (M.system.note) m.note = M.system.note;
     }
     return m;
   }
@@ -110,12 +114,17 @@
     if (m.states.length) {
       frag.appendChild(div('radial-legend-h', m.headings.state));
       m.states.forEach(function (s) {
-        /* no asserted state draws as the marks' wash, a state as its fill */
-        var sw = span('radial-legend-sw' + (sys.asserts(s.role) ? '' : ' radial-sw--wash'));
+        /* a swatch draws its role as the marks do: its fill, its hollow dashed edge or the wash. A
+           hollow role's row carries the 2px dashed rail in its color the inspector's section carries,
+           so the key, which every keyed instance shows, holds its whole contract: the color, the
+           dashed rail, the hollow marker and the visible word (Evidence State: not yet testable) */
+        var tr = sys.treatment(s.role), sw = span('radial-legend-sw' + (tr === 'fill' ? '' : ' radial-sw--' + tr));
         sw.style.setProperty('--st', sys.paint(s.role));
-        frag.appendChild(row(sw, s.label, s.meaning));
+        var r = row(sw, s.label, s.meaning);
+        if (tr === 'hollow') { r.classList.add('radial-legend-row--hollow'); r.style.setProperty('--st', sys.paint(s.role)); }
+        frag.appendChild(r);
       });
-      if (m.declarations) {
+      if (m.declarations && m.declarations.length) {
         frag.appendChild(div('radial-legend-h', m.system));
         m.declarations.forEach(function (x) {
           var r = div('radial-legend-row radial-legend-decl'), t = span('radial-legend-txt');
@@ -125,6 +134,7 @@
           frag.appendChild(r);
         });
       }
+      if (m.note) frag.appendChild(div('radial-legend-note', m.note));
     }
     if (m.planes.length) {
       frag.appendChild(div('radial-legend-h', m.headings.line));
