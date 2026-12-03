@@ -79,7 +79,10 @@ body.radial-page {
 .radial-stage.is-over-mark { cursor: pointer; }
 .radial-stage:focus { outline: none; }
 .radial-stage:focus-visible { outline: 2px solid var(--fg-1); outline-offset: -2px; }
-.radial-svg { width: 100%; height: 100%; display: block; }
+/* the drawing is panned and zoomed by dragging, so a drag must not start a native text selection
+   in its names; the panels beside it (inspector, legend, caption, find) are not inside it, and
+   their prose stays selectable */
+.radial-svg { width: 100%; height: 100%; display: block; -webkit-user-select: none; user-select: none; }
 
 /* ---- structure: the containment limbs. NOT a relation encoding ---- */
 .radial-spine { stroke: var(--fg-3); stroke-width: 1; fill: none; opacity: 0.42; }

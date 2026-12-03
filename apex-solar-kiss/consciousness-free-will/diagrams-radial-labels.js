@@ -11,8 +11,8 @@
    (leaves read along their own radius), constant in size, and are separated from one another.
 
    TIERS. A tier is { k, name, containers, leaves, ids, minLeaves?, defer? }: from zoom k up,
-   name containers to depth `containers` (or 'all'), leaves when `leaves`, identifiers when
-   `ids`; a container at a depth listed in minLeaves is named only with at least that many
+   name containers to depth `containers` (or 'all'), leaves when `leaves`, a leaf's identifier
+   when `ids` and the identifier differs from its name; a container at a depth listed in minLeaves is named only with at least that many
    leaves; `defer` (default true) lets a whole-map Fit leave names to the next tier where they
    cannot stand clear. Names are the adapter's; the owner's defaults are neutral.
 
@@ -174,14 +174,15 @@
         /* a leaf's name starts on its own ray, past its mark and the frame drawn outside it: a filled
            mark would hide text set on it. Never nearer than 9px. The name and its identifier line
            step off the ray across the text's own direction (3.5px to center the name's glyphs, 11px
-           more for the identifier), so neither slides back toward the mark on a steep ray. */
+           more for the identifier), so neither slides back toward the mark on a steep ray. An
+           identifier equal to the name would only repeat it, so it draws no second line. */
         var left = Math.cos(n.ang) < 0, deg = n.ang * 180 / Math.PI, rot = left ? deg + 180 : deg;
         var clr = inp.clearance ? inp.clearance(n) : null;
         var off = Math.max(9, clr === null || clr === undefined ? n.r * LEAF_REACH * view.k + LEAF_CLEAR : clr + 2);
         var nx = -Math.sin(rot * Math.PI / 180), ny = Math.cos(rot * Math.PI / 180);
         var lx = p.x + Math.cos(n.ang) * off + nx * 3.5, ly = p.y + Math.sin(n.ang) * off + ny * 3.5;
         e.name = { x: lx, y: ly, anchor: left ? 'end' : 'start', text: n.label, rotate: { deg: rot, cx: lx, cy: ly } };
-        if (tier.ids) e.idLine = { x: lx + nx * 11, y: ly + ny * 11, anchor: left ? 'end' : 'start', text: n.id,
+        if (tier.ids && n.id !== n.label) e.idLine = { x: lx + nx * 11, y: ly + ny * 11, anchor: left ? 'end' : 'start', text: n.id,
                                    rotate: { deg: rot, cx: lx + nx * 11, cy: ly + ny * 11 } };
         return;
       }
