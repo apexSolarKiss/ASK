@@ -1,0 +1,527 @@
+/* =========================================================================
+   diagrams.css — diagram-specific style layer
+
+   Augments `colors_and_type.css` (loaded by the page from the local
+   `_dsa-tokens/` mirror) with diagram-only token additions per theme state,
+   then defines the page chrome and SVG node/edge styles.
+
+   Tier 1 + Tier 2 tokens, type families, fonts, and the light/dark theme
+   bridge all come from `colors_and_type.css`. This file does not redefine
+   them. design-system-ASK remains the visual authority.
+   ========================================================================= */
+
+/* ---------- Diagram-specific tokens (per theme state) ----------
+
+   The diagram's scoped text roles (ink / muted / faint) ALIAS the foundation
+   foreground ramp (--fg-1/-2/-3) rather than carry copied values — so the
+   approved dark-purple foreground (#6A637F / #827399 / tertiary in light,
+   lavender in dark) resolves through the foundation, and a future foreground
+   change propagates here automatically. Because --fg-* already flips per
+   theme, these three text roles need no separate dark-mode definition.
+
+   The diagram keeps its own structural line tokens (line / line-soft) local:
+   they use stronger white strokes than the foundation hairlines, so they are
+   genuine diagram-scoped roles, not duplicates of --fg-* / --line-*. The
+   foundational --fg-* / --line-* tokens are left untouched. */
+
+:root {
+  --node-fill: var(--ask-surface);
+  --line-strong: rgba(255, 255, 255, 0.65);          /* corner ticks — white */
+  --diagram-ink:       var(--fg-1);                   /* primary diagram text — foundation foreground */
+  --diagram-muted:     var(--fg-2);                   /* secondary diagram text — foundation foreground */
+  --diagram-faint:     var(--fg-3);                   /* tertiary text / separators — foundation foreground */
+  --diagram-line:      rgba(255, 255, 255, 0.90);     /* box borders · edges · section rules — white */
+  --diagram-line-soft: rgba(255, 255, 255, 0.55);     /* held / legacy strokes — soft white */
+}
+
+/* Dark theme: only the diagram-local structural tokens are redefined; the text
+   roles (ink / muted / faint) inherit the foundation --fg-* flip automatically. */
+:root[data-theme="dark"] {
+  --node-fill: rgba(212, 198, 225, 0.06);
+  --line-strong: rgba(212, 198, 225, 0.40);
+  --diagram-line:      var(--ask-lavender-dark);
+  --diagram-line-soft: rgba(212, 198, 225, 0.72);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    --node-fill: rgba(212, 198, 225, 0.06);
+    --line-strong: rgba(212, 198, 225, 0.40);
+    --diagram-line:      var(--ask-lavender-dark);
+    --diagram-line-soft: rgba(212, 198, 225, 0.72);
+  }
+}
+
+/* =========================================================================
+   Page chrome
+   ========================================================================= */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 200;
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--diagram-ink);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.shell { position: fixed; inset: 0; display: grid; grid-template-rows: auto 1fr; }
+
+/* ---------- Top bar (glass) ---------- */
+.bar {
+  display: flex; align-items: center; gap: 24px;
+  padding: 16px 28px;
+  border-bottom: 1px solid var(--line-1);
+  background: var(--surface-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  position: relative; z-index: 5;
+}
+.bar .mark {
+  font-weight: 500; font-size: 15px; letter-spacing: -0.01em; color: var(--diagram-ink);
+}
+.bar .mark .sep { color: var(--diagram-faint); font-weight: 200; padding: 0 6px; }
+.bar .title-block { display: flex; flex-direction: column; gap: 2px; margin-left: 8px; }
+.bar .title-block .t {
+  font-size: 15px; font-weight: 400; letter-spacing: -0.01em;
+}
+.bar .title-block .s {
+  font-family: var(--font-mono); font-size: 10px; color: var(--diagram-muted);
+  letter-spacing: 0.08em; text-transform: uppercase; font-weight: 300;
+}
+.bar .spacer { flex: 1; }
+.bar .stamp {
+  display: flex; gap: 16px;
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--diagram-muted);
+  font-weight: 300;
+}
+.bar .stamp .k { color: var(--diagram-ink); font-weight: 500; }
+.bar .theme-tag {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--diagram-muted); font-weight: 400;
+  padding: 4px 10px;
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Canvas region ---------- */
+.canvas-wrap {
+  position: relative; overflow: hidden;
+  cursor: grab;
+}
+/* A canvas whose gestures the shared pointer controller owns (diagrams-pointer.js marks it,
+   and lays its own touch-action: none surface under the drawing and the panels): a finger on
+   the drawing or the empty canvas pans and pinches the drawing and never scrolls or zooms the
+   page. The panels laid over the canvas, and the header above it, keep the browser's own
+   touch behavior — their scrolling and the page's zoom. A page that has not loaded the
+   controller keeps the browser's touch behavior everywhere. */
+.canvas-wrap[data-diagram-pointer] > .stage { touch-action: none; }
+.canvas-wrap.panning,
+.canvas-wrap.dragging { cursor: grabbing; }
+.canvas-wrap.panning *,
+.canvas-wrap.dragging * { user-select: none; }
+
+.stage { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
+.stage svg { display: block; }
+
+/* ---------- Corner ticks ---------- */
+.corner-tick {
+  position: absolute; width: 14px; height: 14px;
+  border: 1px solid var(--line-strong); pointer-events: none; z-index: 3;
+}
+.corner-tick.tl { top: 12px; left: 12px; border-right: none; border-bottom: none; }
+.corner-tick.tr { top: 12px; right: 12px; border-left: none; border-bottom: none; }
+.corner-tick.bl { bottom: 12px; left: 12px; border-right: none; border-top: none; }
+.corner-tick.br { bottom: 12px; right: 12px; border-left: none; border-top: none; }
+
+/* ---------- Glass panel base ---------- */
+.glass {
+  background: var(--surface-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-lg);
+}
+
+/* ---------- Legend ---------- */
+.legend {
+  position: absolute; top: 18px; right: 18px;
+  padding: 16px 18px 14px; font-size: 11px; color: var(--diagram-ink);
+  z-index: 4; min-width: 248px;
+  font-weight: 300;
+}
+.legend .h {
+  font-family: var(--font-mono); font-size: 9px;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--diagram-muted);
+  margin-bottom: 12px; display: flex; justify-content: space-between;
+  font-weight: 400;
+}
+.legend .h .fig { color: var(--diagram-ink); font-weight: 500; }
+.legend .row {
+  display: grid; grid-template-columns: 28px 1fr; gap: 10px;
+  align-items: center; padding: 4px 0;
+}
+.legend .row .lbl { color: var(--diagram-ink); }
+.legend .row .sub {
+  color: var(--diagram-muted); font-family: var(--font-mono);
+  font-size: 9px; margin-left: 6px; letter-spacing: 0.04em;
+  font-weight: 300;
+}
+.legend .sw {
+  width: 24px; height: 14px;
+  display: flex; align-items: center; justify-content: center;
+}
+.legend .sw .box-solid {
+  width: 22px; height: 12px;
+  border: 1px solid var(--diagram-line); background: var(--node-fill);
+  border-radius: 2px;
+}
+.legend .sw .box-dashed {
+  width: 22px; height: 12px;
+  border: 1px dashed var(--diagram-line-soft); background: transparent;
+  border-radius: 2px;
+}
+.legend .sw .legacy-txt {
+  font-style: italic; color: var(--diagram-muted);
+  font-size: 11px; font-weight: 200;
+}
+
+/* ---------- Zoom HUD ---------- */
+.hud {
+  position: absolute; bottom: 18px; left: 18px;
+  display: flex; align-items: center;
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.04em; color: var(--diagram-ink);
+  z-index: 4;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.hud button {
+  appearance: none; background: transparent; border: none;
+  border-right: 1px solid var(--line-1);
+  color: var(--diagram-ink); font-family: inherit; font-size: 13px;
+  width: 32px; height: 32px; cursor: pointer;
+  transition: background 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hud button:hover { background: var(--surface-glass-2); }
+.hud button:last-child { border-right: none; }
+.hud .pct {
+  padding: 0 12px; height: 32px;
+  display: flex; align-items: center;
+  border-right: 1px solid var(--line-1);
+  min-width: 56px; justify-content: center;
+  color: var(--diagram-muted); font-weight: 400;
+}
+
+/* ---------- Caption ---------- */
+.caption {
+  position: absolute; top: 18px; left: 18px;
+  padding: 14px 18px; font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.06em; color: var(--diagram-muted);
+  z-index: 4; max-width: 360px; line-height: 1.55;
+  font-weight: 300;
+}
+.caption b {
+  color: var(--diagram-ink); font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.14em;
+  font-size: 11px;
+}
+
+/* =========================================================================
+   Responsive chrome — opt in by wrapping the caption and the legend in
+   .diagram-info (diagrams-chrome.js drives it; see the pattern README).
+
+   The corner rules above place the caption and the legend independently, so
+   on a narrow or short canvas they land on top of each other and over the
+   drawing. Inside .diagram-info they are laid out TOGETHER: side by side
+   while both fit the canvas width, the legend wrapping below the caption
+   when they do not, never overlapping. That is the WIDE layout.
+
+   Every narrow canvas, and any canvas where the open panels would still take
+   too much room, is COMPACT (data-diagram-chrome="compact"): the header keeps
+   identity, title and the illustrative cue; the subtitle and stamp move into
+   About; each panel closes behind a trigger in the shared disclosure grammar
+   (surface-treatments.css); and the triggers join the HUD in one control
+   area at the bottom of the canvas, from which at most one panel opens
+   upward. The panels are the same authored elements in every state —
+   nothing is duplicated for a small screen, and the PNG export reads them
+   unchanged.
+
+   A page without the wrapper keeps the corner panels above and the header
+   below, unchanged.
+   ========================================================================= */
+.diagram-info {
+  position: absolute; top: 18px; left: 18px; right: 18px; z-index: 4;
+  display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+  gap: 12px 24px;
+  pointer-events: none;                 /* the gaps stay part of the canvas: pan works there */
+}
+.diagram-info > .caption,
+.diagram-info > .legend { position: static; pointer-events: auto; }
+.diagram-info > .caption { flex: 0 1 360px; min-width: min(240px, 100%); max-width: none; }
+.diagram-info > .legend  { flex: 0 1 auto; margin-left: auto; min-width: min(248px, 100%); max-width: 100%; }
+.diagram-info > [hidden] { display: none; }
+.diagram-info-triggers { display: none; }
+
+/* Compact: one control area at the bottom of the canvas. The triggers take the
+   HUD's band — beside the HUD when the band has room, directly above it when
+   it does not — and at most one panel opens upward from them, inside the
+   region between the canvas top and the band. diagrams-chrome.js measures
+   the HUD and sets --diagram-info-bottom, --diagram-info-band and
+   --diagram-info-open-max; diagrams-fit.js reserves the whole area as bottom
+   chrome. */
+.diagram-info[data-diagram-chrome="compact"] {
+  top: auto; bottom: var(--diagram-info-bottom, 18px);
+  flex-direction: column-reverse; flex-wrap: nowrap; align-items: stretch; gap: 8px;
+}
+.diagram-info[data-diagram-chrome="compact"] > .diagram-info-triggers {
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; align-self: flex-end;
+}
+/* Beside the HUD, the triggers take exactly the HUD's height, so the band is one row. */
+.diagram-info[data-diagram-chrome-band="beside"] > .diagram-info-triggers { height: var(--diagram-info-band, auto); }
+.diagram-info[data-diagram-chrome-band="beside"] > .diagram-info-triggers > .diagram-info-trigger { padding-top: 0; padding-bottom: 0; }
+/* The trigger's grammar (label, indicator, hover, focus) is the shared disclosure's;
+   its surface is this chrome's glass, restated here because the trigger resets a
+   button's own chrome. */
+.diagram-info-triggers > .diagram-info-trigger {
+  pointer-events: auto;
+  padding: 8px 14px 8px 12px; border-radius: var(--radius-md);
+  background: var(--surface-glass);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--line-1);
+}
+.diagram-info[data-diagram-chrome="compact"] > :not(.diagram-info-triggers) {
+  flex: 0 0 auto; min-width: 0; max-width: none; margin-left: 0;
+  max-height: var(--diagram-info-open-max, 50vh);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+/* A panel the page authors outside the block but controls from the trigger row
+   (FLOW's explanatory panel) joins the block in compact, keeping its own surface. */
+.diagram-info > [data-diagram-info-guest] {
+  position: static; width: auto; max-width: none; z-index: auto; pointer-events: auto;
+}
+
+/* About, in compact, opens with the header's subtitle and stamp: the same nodes,
+   moved there by diagrams-chrome.js and returned to the header in wide. */
+.diagram-info-meta {
+  display: flex; flex-direction: column; gap: 6px;
+  margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line-1);
+}
+.diagram-info-meta > .s,
+.diagram-info-meta > .stamp {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--diagram-muted); font-weight: 300; line-height: 1.55;
+}
+.diagram-info-meta > .stamp { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.diagram-info-meta > .stamp .k { color: var(--diagram-ink); font-weight: 500; }
+
+/* The header, for the same opted-in pages.
+   Wide: the stamp never breaks inside a version token; where identity, title and
+   stamp cannot share one row at a readable measure, the stamp stays beside the
+   identity and the title block takes the full width below — no narrow, tall column,
+   and the subtitle keeps every word. The threshold is the header's own measure: at
+   960px or narrower a single row leaves the title block too narrow to read.
+   Compact: identity and the illustrative cue share the first row and the title
+   takes the second; on a short canvas they share one row where they fit. The cue
+   is the page's own visible qualification while the caption that carries it sits
+   behind About; it is hidden in every other state. */
+.bar .diagram-cue { display: none; }
+.shell:has(> .canvas-wrap > .diagram-info) > .bar .stamp { white-space: nowrap; }
+@media (max-height: 520px) {
+  .shell:has(> .canvas-wrap > .diagram-info) > .bar { padding-top: 10px; padding-bottom: 10px; }
+}
+@media (max-width: 960px) {
+  .shell:has(> .canvas-wrap > .diagram-info) > .bar {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "mark stamp" "title title";
+    align-items: start; gap: 8px 16px; padding: 12px 16px;
+  }
+  .shell:has(> .canvas-wrap > .diagram-info) > .bar .mark { grid-area: mark; min-width: 0; }
+  .shell:has(> .canvas-wrap > .diagram-info) > .bar .title-block { grid-area: title; margin-left: 0; min-width: 0; }
+  .shell:has(> .canvas-wrap > .diagram-info) > .bar .spacer { display: none; }
+  .shell:has(> .canvas-wrap > .diagram-info) > .bar .stamp {
+    grid-area: stamp; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right;
+  }
+  /* The HUD wraps inside the canvas rather than running past its edge. */
+  .shell:has(> .canvas-wrap > .diagram-info) .hud {
+    flex-wrap: wrap; max-width: calc(100% - 36px);
+  }
+}
+/* A short canvas (a phone in landscape) keeps the two-row header as low as it can:
+   the stamp's version and date share one line and the rows sit closer. */
+@media (max-width: 960px) and (max-height: 520px) {
+  .shell:has(> .canvas-wrap > .diagram-info) > .bar { row-gap: 4px; }
+  .shell:has(> .canvas-wrap > .diagram-info) > .bar .stamp { flex-direction: row; align-items: baseline; gap: 12px; }
+}
+.shell:has(> .canvas-wrap > .diagram-info[data-diagram-chrome="compact"]) > .bar {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "mark cue" "title title";
+  align-items: center; gap: 6px 16px; padding: 10px 16px;
+}
+.shell:has(> .canvas-wrap > .diagram-info[data-diagram-chrome="compact"]) > .bar .mark { grid-area: mark; min-width: 0; }
+.shell:has(> .canvas-wrap > .diagram-info[data-diagram-chrome="compact"]) > .bar .title-block { grid-area: title; margin-left: 0; min-width: 0; }
+.shell:has(> .canvas-wrap > .diagram-info[data-diagram-chrome="compact"]) > .bar .spacer { display: none; }
+.shell:has(> .canvas-wrap > .diagram-info[data-diagram-chrome="compact"]) > .bar .diagram-cue {
+  grid-area: cue; display: block; justify-self: end; white-space: nowrap;
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--diagram-muted); font-weight: 400;
+  padding: 4px 10px;
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-sm);
+}
+@media (max-height: 520px) {
+  .shell:has(> .canvas-wrap > .diagram-info[data-diagram-chrome="compact"]) > .bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px;
+  }
+  .shell:has(> .canvas-wrap > .diagram-info[data-diagram-chrome="compact"]) > .bar .diagram-cue { margin-left: auto; }
+}
+
+/* =========================================================================
+   SVG node + edge styles — driven by CSS variables so theme flips.
+   TEXT uses --diagram-ink / --diagram-muted; STROKES use --diagram-line /
+   --diagram-line-soft (white in light, lavender in dark).
+   ========================================================================= */
+
+.node-box {
+  fill: var(--node-fill);
+  stroke: var(--diagram-line);
+  stroke-width: 1;
+}
+.node-box.held { stroke: var(--diagram-line-soft); stroke-dasharray: 4 3; fill: transparent; }
+.node-box.legacy { fill: transparent; stroke: var(--diagram-line-soft); }
+.node-box.section { fill: transparent; stroke: none; }
+
+.node-label {
+  font-family: var(--font-sans); font-weight: 400; font-size: 13px;
+  fill: var(--diagram-ink); dominant-baseline: middle;
+}
+.node-label.held { fill: var(--diagram-muted); font-weight: 300; }
+.node-label.legacy { fill: var(--diagram-muted); font-weight: 300; font-style: italic; }
+.node-label.root { font-weight: 500; font-size: 14px; }
+.node-label.section {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  fill: var(--diagram-ink); font-weight: 500;
+}
+
+.node-note {
+  font-family: var(--font-mono); font-size: 10px;
+  fill: var(--diagram-muted); letter-spacing: 0.02em;
+  dominant-baseline: middle; font-weight: 300;
+}
+.node-note.legacy { font-style: italic; }
+
+.section-rule { stroke: var(--diagram-line); stroke-width: 1; }
+.section-tag {
+  font-family: var(--font-mono); font-size: 9px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  fill: var(--diagram-muted); dominant-baseline: middle; font-weight: 300;
+}
+
+.edge { fill: none; stroke: var(--diagram-line); stroke-width: 1; }
+.edge.held { stroke: var(--diagram-line-soft); stroke-dasharray: 4 3; }
+.edge.legacy { stroke: var(--diagram-line-soft); }
+
+/* Sequence connectors (diagram-static-SEQ): explicit arrowhead triangles —
+   not SVG markers, which rasterize unreliably through the PNG export path. */
+.edge-arrowhead { fill: var(--diagram-line); stroke: none; }
+
+/* =========================================================================
+   Convergence-flow additions (diagram-static-FLOW).
+
+   The FLOW pattern reuses the whole shared vocabulary above (node-box,
+   node-label, node-note, edge, edge-arrowhead, section tags) and adds the
+   classes below for the parts of a convergence flow the trees and sequence
+   do not have: a grouped source field, a lateral relation rail, secondary
+   cross-stage evaluation edges, and an optional return edge. All strokes are
+   theme-driven (no new color), and dash patterns differ from the held/legacy
+   dashes so the relation reads as a relation, not a state.
+
+   This FLOW copy is therefore a SUPERSET of the byte-identical H/V/SEQ
+   diagrams.css. The base above is unchanged; only this block is appended.
+   ========================================================================= */
+
+/* Grouped source field — a labelled frame around the convergence inputs. */
+.flow-group {
+  fill: none;
+  stroke: var(--diagram-line-soft);
+  stroke-width: 1;
+}
+
+/* Small mono tag for a region (field label, rail label, band label).
+   Same family/treatment as .section-tag; positioned by the engine. */
+.flow-tag {
+  font-family: var(--font-mono); font-size: 9px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  fill: var(--diagram-muted); dominant-baseline: middle; font-weight: 300;
+}
+
+/* Lateral relation rail — a carrier participates across the whole source
+   field through this rail (it is not a peer source branch). Solid, with
+   small diamond end-caps drawn by the engine. */
+.edge-rail { fill: none; stroke: var(--diagram-line); stroke-width: 1; }
+.edge-rail-cap { fill: var(--diagram-line); stroke: none; }
+
+/* Secondary cross-stage evaluation edges — a source operating a second time,
+   evaluating a realized result (NOT feeding it back upstream). Fine dash,
+   soft stroke; distinct from the held/legacy 4 3 dash. */
+.edge-eval { fill: none; stroke: var(--diagram-line-soft); stroke-width: 1; stroke-dasharray: 2 3; }
+
+/* Optional styled return edge — a governed output later reused as a carrier.
+   Dotted, soft, round caps; clearly not a primary process edge. */
+.edge-return { fill: none; stroke: var(--diagram-line-soft); stroke-width: 1; stroke-dasharray: 1 4; stroke-linecap: round; }
+
+/* Hierarchy tiers — weight/contrast only, no new color (DS rule).
+   anchor = the load-bearing nodes (resolved spec, governed asset): heavier stroke + 400 label.
+   recede = source-field inputs: soft stroke + muted label, so the flow reads over them. */
+.node-box.anchor   { stroke: var(--diagram-line); stroke-width: 1.75; }
+.node-label.anchor { font-weight: 400; }
+.node-box.recede   { stroke: var(--diagram-line); fill: var(--node-fill); }
+.node-label.recede { fill: var(--diagram-muted); }
+
+/* Contained dimensions ribbon — one measured strip carrying the dimension
+   inventory as text (not floating pills). Context, not a process stage. */
+.flow-ribbon     { fill: var(--node-fill); stroke: var(--diagram-line-soft); stroke-width: 1; }
+.flow-ribbon-txt { font-family: var(--font-mono); font-size: 9px; fill: var(--diagram-muted); letter-spacing: 0.04em; dominant-baseline: middle; }
+
+/* Short taps — rail-stub and conformance-rail→node. Soft, fine dash. */
+.edge-tap { fill: none; stroke: var(--diagram-line-soft); stroke-width: 1; stroke-dasharray: 2 2.5; }
+
+/* Convergence — the load-bearing many-to-one merge. Visible, solid; this is the
+   central event, so it must read (NOT the invisible undefined class it replaces). */
+.converge { fill: none; stroke: var(--diagram-line); stroke-width: 1.1; }
+
+/* Rail lane — typed-reference rail rendered as a light label lane (no divider line). */
+.flow-railband { fill: none; stroke: none; }
+
+/* Return loop — the long dotted feedback curve from the future-reference-carrier
+   chip back up to the reference carrier. Soft, dashed, clearly secondary. */
+.edge-loop { fill: none; stroke: var(--diagram-line-soft); stroke-width: 1.1; stroke-dasharray: 2 5; stroke-linecap: round; }
+
+/* ---- interactive/explanatory mode: hover hit-areas, highlight, side panel ---- */
+.hit-layer .node-hit { fill: transparent; cursor: pointer; }
+/* highlight = weight/contrast only (DS rule), never a new hue */
+.node-box.hi    { stroke-width: 2.4; }
+.flow-ribbon.hi { stroke-width: 2; }
+
+/* explanatory side panel — repo-native view; absent/ignored in static export */
+.flow-panel {
+  position: absolute; bottom: 24px; right: 22px; width: 300px; max-width: 38vw;
+  padding: 16px 18px; border-radius: 10px;
+  background: var(--node-fill); border: 1px solid var(--diagram-line-soft);
+  color: var(--diagram-ink); font-family: var(--font-sans, "Inter", system-ui, sans-serif);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.10); pointer-events: none; z-index: 5;
+}
+.flow-panel .fp-hint { color: var(--diagram-muted); font-size: 12px; line-height: 1.5; }
+.flow-panel .fp-title { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 8px; color: var(--diagram-ink); }
+.flow-panel .fp-def { font-size: 12.5px; line-height: 1.55; color: var(--diagram-ink); }
+.flow-panel .fp-eg, .flow-panel .fp-not { margin-top: 9px; font-size: 11.5px; line-height: 1.5; color: var(--diagram-muted); }
+.flow-panel .fp-k { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.12em; margin-right: 6px; color: var(--diagram-muted); }

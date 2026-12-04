@@ -1,0 +1,165 @@
+/* =========================================================================
+   cfw-figure-compositions.css // CFW article compositions
+
+   Consumer-owned geometry for the article compositions of the CFW essay
+   figures: 390 px wide, or 320 px for the four whose node notes carry
+   substantive text (.cfwfig--w320). Defines NO token and NO color: every value is a
+   foundation token (colors_and_type.css), a register rule (--fg-*, --line-*),
+   a Three Functions fill from three-functions.css through FILL PAINT, the
+   foundation's neutral fill (surface-treatments.css: .surface-fill,
+   .surface-fill--neutral, .surface-fill-ink), or, inside .cfwc-native, the
+   DS diagram line and node text classes (--diagram-line; .node-label,
+   .node-label.root, .node-note) from the vendored diagrams.css through
+   cfw-figure-native.css. Text uses the register's roles, the five figure
+   profiles declared in cfw-guide-figures.css, and the DS node text classes.
+   Entity shapes take the neutral fill: a scoped CFW presentation choice
+   (2026-12-03). Where diagram-static-H is used it supplies the node type and
+   line, and the three native stacks keep its engine's captured layout; every
+   other geometry is the figures' own. The paint is the foundation's.
+   Load after cfw-guide-figures.css and cfw-figure-native.css.
+   Connectors are drawn by cfw-figure-links.js from declared links.
+   ========================================================================= */
+
+/* ---- article plate ---- */
+.cfwfig--article .cfwfig-plate { padding: var(--space-4); gap: var(--space-4); }
+.cfwfig--article .cfwfig-foot { padding-top: var(--space-3); gap: var(--space-2); }
+
+/* ---- shared drawing pieces ---- */
+.cfwc-canvas { position: relative; }
+.cfwc-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.cfwc-box {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; gap: 2px;
+  margin: 0; padding: var(--space-2) var(--space-3);
+  border-width: 1px; border-style: solid; border-radius: var(--radius-sm);   /* width + style only: the neutral fill paints it */
+}
+.cfwc-box > * { margin: 0; }
+.cfwc-rel { margin: 0; position: absolute; z-index: 2; white-space: nowrap; }
+.cfwc-note { margin: 0; }
+/* text set on a neutral shape keeps its profile's family, size, weight and line height and takes the fill's ink,
+   which a later text profile's color would otherwise outrank */
+.cfwfig .surface-fill .surface-fill-ink { color: var(--surface-fill-ink); }
+
+/* ---- native diagram-static-H output (the three stacks): the engine's captured SVG, with the neutral
+   paint classes added, drawn at the plate's 254 px content width (320 px composition) and shown unscaled
+   there; it scales down only in a narrower column ---- */
+.cfwc-native-svg { display: block; margin: 0; }
+.cfwc-native-svg > svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+
+/* ---- same answer, different supports // three routes, one answer ---- */
+.cfwc-supports { display: grid; grid-template-columns: 78px 26px minmax(0, 1fr) 30px 64px; grid-template-rows: repeat(3, 1fr); row-gap: var(--space-3); align-items: center; }
+.cfwc-supports-problem { grid-column: 1; grid-row: 1 / 4; text-align: center; justify-content: center; min-height: 84px; padding: var(--space-2) var(--space-1); white-space: nowrap; }
+.cfwc-supports-answer  { grid-column: 5; grid-row: 1 / 4; text-align: center; justify-content: center; min-height: 84px; padding: var(--space-2) var(--space-1); }
+.cfwc-supports-route   { grid-column: 3; align-self: stretch; }
+/* guide page, a figure narrower than this composition needs (348 px, the width at which each route's
+   longest word still fits its box): the three routes stack, indented, between the problem and the answer,
+   and the fan of connectors, which would no longer meet the boxes, is not drawn. Text, roles and boxes
+   are unchanged. */
+@container cfwfig (max-width: 347.98px) {
+  .cfwc-supports { display: flex; flex-direction: column; gap: var(--space-3); }
+  .cfwc-supports > .cfwc-supports-problem,
+  .cfwc-supports > .cfwc-supports-answer { min-height: 0; }
+  .cfwc-supports > .cfwc-supports-route { margin-left: var(--space-4); }
+  .cfwc-supports > .cfwc-svg { display: none; }
+}
+
+/* ---- what can you do with the idea // an idea + four probes ---- */
+.cfwc-probes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-4); row-gap: var(--space-6); }   /* four equal probes */
+.cfwc-probes-center { grid-column: 1 / -1; justify-self: center; padding: var(--space-2) var(--space-5); border-radius: var(--radius-pill); }
+.cfwc-probes .cfwc-box { text-align: center; justify-content: center; padding-inline: var(--space-2); }   /* the longest word fits the equal column */
+
+/* ---- which unit now, which continuation later // two views ---- */
+.cfwc-view { display: flex; flex-direction: column; gap: var(--space-2); }
+.cfwc-view > p { margin: 0; }
+.cfwc-scene { position: relative; height: 108px; }
+.cfwc-el { position: absolute; z-index: 1; margin: 0; padding: 2px var(--space-2); border-width: 1px; border-style: solid; border-radius: var(--radius-xs); }   /* neutral fill */
+.cfwc-el[data-shape="round"] { border-radius: var(--radius-pill); }
+.cfwc-unit { position: absolute; border: 1.5px dashed var(--fg-1); border-radius: var(--radius-lg); }
+.cfwc-asks { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.cfwc-asks > li { margin: 0; }
+.cfwc-span { display: grid; grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr); align-items: center; }
+.cfwc-cluster-shapes { position: relative; z-index: 1; justify-self: center; display: flex; gap: var(--space-2); padding: var(--space-3); border: 1.5px dashed var(--fg-2); border-radius: var(--radius-md); }
+.cfwc-shape { display: block; width: 16px; height: 16px; border-width: 1.5px; border-style: solid; }   /* neutral fill */
+.cfwc-shape[data-shape="circle"] { border-radius: 50%; }
+.cfwc-shape[data-shape="diamond"] { transform: rotate(45deg) scale(0.82); }
+.cfwc-span-mid { height: 10px; }
+.cfwc-cluster-unknown { border-style: dashed; }
+/* an unknown member: the neutral fill, with its outline claimed for the uncertainty (dashed, in the fill's ink) */
+.cfwc-shape-q { display: flex; align-items: center; justify-content: center; border-style: dashed; --surface-fill-edge: var(--surface-fill-ink); font-family: var(--font-mono); font-size: var(--fs-caption); line-height: 1; }
+.cfwc-center { text-align: center; }
+.cfwc-span-labels > * { margin: 0; text-align: center; }
+.cfwc-span-labels > :last-child { grid-column: 3; }
+
+/* ---- actor, object, beneficiary ---- */
+.cfwc-chain { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: var(--space-4); align-items: center; }
+.cfwc-chain-head { grid-column: 2; margin: 0; }
+.cfwc-chain-gap { grid-column: 1; height: 44px; }
+.cfwc-chain-ex { grid-column: 2; margin: 0; }
+
+/* ---- one interface, five claims ----
+   The parent sits in the THIRD child's row ("I want to continue"), centered in it, so
+   centerY(parent) = centerY(third child) whatever the five children wrap to. Centering it on the
+   whole stack instead would drift from the third child when the children wrap unequally. */
+.cfwc-interface { display: grid; grid-template-columns: 104px 30px minmax(0, 1fr); row-gap: var(--space-2); align-items: center; }
+.cfwc-interface-center { grid-column: 1; grid-row: 3; align-self: center; text-align: center; padding: var(--space-3) var(--space-2); border-radius: var(--radius-md); }
+.cfwc-interface-claim { grid-column: 3; border-radius: var(--radius-md); }
+/* one interface: a word longer than its box's line breaks inside the box instead of crossing its border;
+   inert wherever every word fits */
+.cfwc-interface .node-label,
+.cfwc-interface .node-note { overflow-wrap: break-word; }
+
+/* ---- contribution, decision right // two overlapping fields ---- */
+.cfwc-fields { display: flex; flex-direction: column; gap: var(--space-2); }
+.cfwc-fields-labels { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.cfwc-fields-labels > p { margin: 0; }
+.cfwc-fields-labels > p:last-child { text-align: end; }
+.cfwc-venn { position: relative; }
+.cfwc-venn > svg { display: block; width: 100%; height: auto; }
+.cfwc-venn > p { position: absolute; margin: 0; transform: translate(-50%, -50%); text-align: center; white-space: nowrap; }
+.cfwc-legend { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.cfwc-legend > li { margin: 0; }
+
+/* ---- DS node text on HTML boxes (idea + probes; actor, object, beneficiary; one interface) ----
+   The boxes take the foundation's neutral fill (.surface-fill + .surface-fill--neutral) and a 1px
+   outline; text takes the owner's .node-label / .node-label.root / .node-note classes from
+   diagrams.css for family, weight, size and tracking, in the fill's ink (.surface-fill-ink); line
+   heights follow the DS text-layout helper's role line heights (label 16, root 17, note 12). The text
+   is a block <span>: the site's unlayered `p` rule would outrank the layered owner classes on a <p>.
+   Connectors take --diagram-line at the .edge stroke width (cfw-figure-links.js,
+   data-cfwc-line="diagram"). A fill assigns no semantics: these stay neutral structural boxes. Box
+   shapes and layout are each figure's own. */
+.cfwc-native .node-label { display: block; margin: 0; line-height: 16px; }
+.cfwc-native .node-label.root { line-height: 17px; }
+.cfwc-native .node-note { display: block; margin: 0; line-height: 12px; }
+
+/* ---- article compositions of the existing parts ---- */
+/* different achievements: beneath the native stack, the separate governing question */
+.cfwa-governing { display: flex; flex-direction: column; gap: 2px; padding-top: var(--space-3); border-top: 1px solid var(--line-1); }
+.cfwa-governing > * { margin: 0; }
+
+/* one voice, five claims: article form */
+.cfwa-claims { margin: 0; padding: 0; list-style: none; }
+.cfwa-claim { display: flex; flex-direction: column; gap: 2px; padding: var(--space-2) 0; border-top: 1px solid var(--line-1); }
+.cfwa-claim > * { margin: 0; }
+
+/* functions within one arrangement: article form, stacked apparatus */
+.cfwa-fn { display: flex; flex-direction: column; gap: var(--space-1); }
+.cfwa-fn > .doc-label { margin: var(--space-2) 0 0; }
+.cfwa-fn-rel { display: flex; align-items: center; gap: var(--space-2); padding-left: var(--space-4); }
+.cfwa-fn-rel > * { margin: 0; }
+.cfwa-fn .cfwfig-fn-part { display: flex; }
+.cfwa-key { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin: 0; padding: 0; list-style: none; }
+.cfwa-key > li { display: flex; align-items: center; gap: var(--space-2); }
+.cfwa-key > li > * { margin: 0; }
+.cfwa-key-sep { flex-basis: 100%; height: 0; border-top: 1px dotted var(--fg-3); }
+.cfwa-key-down { flex-basis: 100%; }
+.cfwa-key .cfwfig-fn-neutral-swatch { width: var(--surface-marker-size-lg); height: var(--surface-marker-size-lg); border-width: 1.5px; border-style: solid; border-radius: var(--radius-xs); }   /* the downstream part's neutral fill */
+
+/* ---- guide page: each article composition at its own figure width (the composition width less two
+   16 px pads), so the guide shows it unchanged: 358 px, or 288 px for a 320 px composition ---- */
+.cfw-guide-section > .cfwfig--article { max-width: 358px; }
+.cfw-guide-section > .cfwfig--article.cfwfig--w320 { max-width: 288px; }
+/* guide page, a column narrower than 288 px: each figure takes up to 16 px of the shell's inline
+   padding on each side, so a 320 px composition keeps its 288 px figure box, its stacks unscaled,
+   and every figure frame sits on the same edges. Zero wherever the column is 288 px or wider. */
+.cfw-guide-section > .cfwfig { margin-inline: clamp(calc(-1 * var(--space-4)), calc((100% - 288px) / 2), 0px); }

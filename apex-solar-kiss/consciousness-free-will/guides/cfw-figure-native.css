@@ -1,0 +1,34 @@
+/* =========================================================================
+   cfw-figure-native.css // CFW figures: consumer adapter for the DS diagram
+   node type and line
+
+   design-system-ASK ships the diagram node treatment (--node-fill,
+   --diagram-line, --diagram-ink, --diagram-muted and the .node-box,
+   .node-label, .node-label.root, .node-note and .edge rules) only inside
+   patterns/diagram-static-H/diagrams.css, a whole-page diagram stylesheet.
+   This adapter imports that file, vendored byte-identical as diagrams.css,
+   into a cascade layer, so every unlayered page rule outranks it; a later
+   layer then reverts exactly the page-level declarations it makes on *,
+   html and body. Its class rules are diagram-scoped (.bar, .hud, .legend,
+   .node-*, ...): the CFW pages use none of those class names except the
+   node classes the figures apply on purpose. The figures take the node type
+   and line from it; their node paint is the foundation's neutral fill, a
+   scoped CFW presentation choice (cfw-figure-compositions.css).
+
+   Defines no token, no color and no font metric. Load before
+   cfw-figure-compositions.css.
+   ========================================================================= */
+@layer dsa-diagram, cfw-diagram-page-neutral;
+@import url("diagrams.css") layer(dsa-diagram);
+
+/* diagrams.css lines 59-71, reverted declaration by declaration */
+@layer cfw-diagram-page-neutral {
+  * { box-sizing: revert; }
+  html, body { margin: revert; padding: revert; height: revert; }
+  body {
+    font-family: revert; font-weight: revert;
+    background: revert; background-attachment: revert;
+    color: revert; overflow: revert;
+    -webkit-font-smoothing: revert; text-rendering: revert;
+  }
+}
