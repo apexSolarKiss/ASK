@@ -4,9 +4,10 @@ Copyright 2026 Andrew S Klug // ASK
 The ASK meta-brand public landing site — a reference implementation of the
 ASK design family.
 
-This product vendors foundations, two patterns, six visual rules with one
-optional helper, the spectral-state primitive the CFW mind map carries, and the
-canonical browser-icon set from design-system-ASK
+This product vendors foundations, two patterns and the stylesheet of a third,
+six visual rules with one optional helper, the spectral-state primitive the CFW
+mind map carries, the Three Functions primitive the CFW figure guides carry,
+and the canonical browser-icon set from design-system-ASK
 (github.com/apexSolarKiss/design-system-ASK):
   - colors_and_type.css        — canonical tokens (Tier 1 + Tier 2)
   - fonts/                      — Inter + JetBrains Mono variable webfonts (OFL; see fonts/*-OFL.txt)
@@ -41,6 +42,32 @@ canonical browser-icon set from design-system-ASK
                                  The map's adapter, instance and page layer
                                  (cfw-map-adapter.js, cfw-map.js, cfw-map.css)
                                  are this site's code, not vendored
+  - three-functions.css        — the Three Functions primitive, vendored as a
+                                 pinned byte-identical copy and not modified
+                                 here, in apex-solar-kiss/consciousness-free-will/.
+                                 It is carried by the CFW figure guides at
+                                 apex-solar-kiss/consciousness-free-will/guides/,
+                                 whose function figure paints its legislative,
+                                 executive and judicial roles with it
+  - diagrams.css               — the diagram-static-H pattern's stylesheet, in
+                                 apex-solar-kiss/consciousness-free-will/guides/,
+                                 vendored as a pinned byte-identical copy and
+                                 not modified here; the figure guides import it
+                                 as a cascade layer through
+                                 cfw-figure-native.css, and their figures take
+                                 their node type and line from it where they
+                                 use it. The three native stacks keep the
+                                 pattern engine's captured layout; every other
+                                 geometry is the figures' own. Their entity
+                                 shapes take the neutral fill in
+                                 surface-treatments.css, a presentation choice
+                                 scoped to these figures. The
+                                 pattern's engine and helpers are not vendored:
+                                 the figures and their stylesheets and scripts
+                                 (cfw-guide-figures.css, cfw-guide-figures.js,
+                                 cfw-figure-native.css,
+                                 cfw-figure-compositions.css,
+                                 cfw-figure-links.js) are this site's code
   - surface-action.css         — the shared compact-action visual contract,
                                  vendored as a pinned byte-identical copy and
                                  not modified here. It owns the base surface,
@@ -78,8 +105,9 @@ canonical browser-icon set from design-system-ASK
                                  here. Presentation only: text roles, the space
                                  between them, the hierarchy rail, quotation
                                  and structured text. The CFW conclusions page at
-                                 apex-solar-kiss/consciousness-free-will/
-                                 consumes the full register. The apex solar
+                                 apex-solar-kiss/consciousness-free-will/ and
+                                 its figure guides at guides/ consume the full
+                                 register. The apex solar
                                  kiss, asymptotic system key and studioLeoV
                                  pages consume its document-body and
                                  authored-inline-emphasis treatment in their
@@ -97,7 +125,11 @@ canonical browser-icon set from design-system-ASK
                                  here. Presentation only; the CFW conclusions
                                  page consumes its disclosure, for thirteen
                                  blocks, its surface axes, emphasis rail and
-                                 label, the asymptotic system key page its
+                                 label, the CFW figure guides its disclosure,
+                                 for three blocks, surface axes, bordered
+                                 label, fill paint, including the neutral fill
+                                 for their figures' entity shapes, and marker,
+                                 the asymptotic system key page its
                                  disclosure, for nine sections, and its
                                  lineage page, for six, and the
                                  CFW mind map its fill paint, for the marks
@@ -164,8 +196,9 @@ used where the canvas cannot hold its caption and legend open, take the
 disclosure grammar of surface-treatments.css, loaded after surface-panel.css as
 that rule requires. The map adopts neither the document register nor its
 overflow helper. The exception is specific to
-that page: the CFW conclusions at apex-solar-kiss/consciousness-free-will/ are
-an ordinary shell page and consume the shell and its navigation runtime, as
+that page: the CFW conclusions at apex-solar-kiss/consciousness-free-will/ and
+the CFW figure guides at apex-solar-kiss/consciousness-free-will/guides/ are
+ordinary shell pages and consume the shell and its navigation runtime, as
 every other non-home content page continues to do.
 
 When this site and design-system-ASK disagree on a foundation value, on the

@@ -1,0 +1,125 @@
+/* =========================================================================
+   cfw-guide-figures.css // CFW guide figures
+
+   Page-local layout for the CFW guide figures and the Three Functions
+   worked example, plus five named text profiles. Defines NO token and NO
+   color: every value below is a foundation token (colors_and_type.css), a
+   register rule (--line-*, --fg-*), a Three Functions role binding
+   (three-functions.css), or the foundation's neutral fill
+   (surface-treatments.css), which paints the downstream part and its key
+   specimen. Load after colors_and_type, the surface modules
+   (surface-panel, surface-text-link, surface-document, surface-treatments)
+   and three-functions.
+
+   The five text profiles (.cfwfig-text, -strong, -quiet, -fill-text,
+   -fill-role) are declared for the DS role-conformance check in
+   role-profiles.json: compact figure text on the register's Small step.
+   ========================================================================= */
+
+/* ---- guide page layout ---- */
+.cfw-guides { max-width: 68ch; }
+.cfw-guides-status { margin: 0; }
+.cfw-guide-section > .cfwfig { margin-top: var(--space-4); }
+
+.cfwfig { margin: 0; container-type: inline-size; container-name: cfwfig; }
+.cfwfig-plate {
+  display: flex; flex-direction: column; gap: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--line-1); border-radius: var(--radius-md);
+}
+.cfwfig-head { display: flex; flex-direction: column; gap: var(--space-2); }
+.cfwfig-head > * { margin: 0; }
+.cfwfig-foot { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--line-1); }
+.cfwfig-foot > * { margin: 0; }
+
+/* ---- text profiles (Small step; weights 300 / 400 as the register's compact cells) ---- */
+.cfwfig-text, .cfwfig-strong, .cfwfig-quiet, .cfwfig-fill-text {
+  margin: 0; font-family: var(--font-sans); font-size: var(--fs-small);
+  line-height: var(--lh-body); letter-spacing: var(--tracking-normal);
+}
+.cfwfig-text   { font-weight: var(--fw-light);   color: var(--fg-1); }
+.cfwfig-strong { font-weight: var(--fw-regular); color: var(--fg-1); }
+.cfwfig-quiet  { font-weight: var(--fw-light);   color: var(--fg-2); }
+.cfwfig-fill-text { font-weight: var(--fw-regular); line-height: var(--lh-tight); }   /* color: .surface-fill-ink */
+.cfwfig-fill-role {
+  margin: 0; font-family: var(--font-mono); font-size: var(--fs-caption);
+  font-weight: var(--fw-light); line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-wide); text-transform: uppercase;
+}                                                                                    /* color: .surface-fill-ink */
+/* Narrow-only parts of one composition */
+.cfwfig-narrow-only { display: none; }
+
+/* ---- one voice, five claims // claim rows ---- */
+.cfwfig-claims { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+.cfwfig-claims-head, .cfwfig-claim { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+.cfwfig-claims-head > *, .cfwfig-claim > * { padding: var(--space-3); margin: 0; }
+.cfwfig-claim { border-top: 1px solid var(--line-1); }
+.cfwfig-cell { display: flex; flex-direction: column; gap: var(--space-1); }
+.cfwfig-cell > * { margin: 0; }
+
+/* ---- stated premises (the worked example and the example blocks) ---- */
+.cfwfig-given { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); border: 1px solid var(--line-1); border-radius: var(--radius-sm); }
+.cfwfig-given > * { margin: 0; }
+
+/* ---- Worked example // Three Functions apparatus ---- */
+.cfwfig-fn {
+  position: relative; display: grid;
+  grid-template-columns: minmax(0, 1fr) 170px minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto auto;   /* 1 editor name · 2 legislative · 3 model name (above its envelope, as the editor's) · 4 executive + judicial (shared centerline) · 5 note + downstream */
+  row-gap: var(--space-6);
+}
+.cfwfig-fn-actor { margin: 0 0 calc(-1 * var(--space-2)); align-self: end; display: flex; flex-direction: column; gap: 2px; }
+.cfwfig-fn-actor > * { margin: 0; }
+.cfwfig-fn-actor--model  { grid-column: 1; grid-row: 1; }
+.cfwfig-fn-actor--editor { grid-column: 3; grid-row: 1; }
+.cfwfig-fn-env { border: 1px solid var(--fg-3); border-radius: var(--radius-md); margin: calc(-1 * var(--space-3)); pointer-events: none; }
+.cfwfig-fn-env--model  { grid-column: 1; grid-row: 4 / 6; }   /* the left group sits one row below the editor's */
+.cfwfig-fn-actor--model  { grid-row: 3; max-width: calc(100% - 64px); }   /* above its envelope, as the editor's name is; clear of the scopes connector, which meets the part near its right end */
+.cfwfig-fn-env--editor { grid-column: 3; grid-row: 2 / 6; }
+.cfwfig-fn-part {
+  display: flex; flex-direction: column; gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border-width: 1.5px; border-style: solid; border-radius: var(--radius-sm);   /* width + style only: FILL PAINT sets the edge color, the role parts' own fill value and the neutral part's neutral edge */
+  position: relative; z-index: 1;
+}
+.cfwfig-fn-part > .cfwfig-fn-detail { margin-top: var(--space-1); }
+.cfwfig-fn-aside { grid-column: 1; grid-row: 5; align-self: start; margin: 0; }
+.cfwfig-fn-part > * { margin: 0; }
+.cfwfig-fn-part[data-node="leg"]  { grid-column: 3; grid-row: 2; }
+.cfwfig-fn-part[data-node="exe"]  { grid-column: 1; grid-row: 4; }
+.cfwfig-fn-part[data-node="jud"]  { grid-column: 3; grid-row: 4; }
+.cfwfig-fn-part[data-node="down"] { grid-column: 3; grid-row: 5; }
+/* the left group sits in the judicial's row; both parts are centered in that row, so their
+   centerlines coincide and the submission edge is one straight horizontal segment */
+.cfwfig-fn-part[data-node="exe"], .cfwfig-fn-part[data-node="jud"] { align-self: center; }
+.cfwfig-fn-leg { --surface-fill-color: var(--function-legislative); --surface-fill-ink: var(--function-legislative-ink); }
+.cfwfig-fn-exe { --surface-fill-color: var(--function-executive);   --surface-fill-ink: var(--function-executive-ink); }
+.cfwfig-fn-jud { --surface-fill-color: var(--function-judicial);    --surface-fill-ink: var(--function-judicial-ink); }
+.cfwfig-fn-rel { display: none; margin: 0; }
+.cfwfig-fn-tag { display: none; margin: 0; }
+.cfwfig-fn.cfwfig-fn--drawn .cfwfig-fn-rel { display: block; position: absolute; z-index: 2; }
+.cfwfig-fn.cfwfig-fn--drawn .cfwfig-fn-rel > svg { display: none; }
+.cfwfig-fn-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.cfwfig-fn-key { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin: 0; padding: 0; list-style: none; }
+.cfwfig-fn-key > li { display: flex; align-items: center; gap: var(--space-2); }
+.cfwfig-fn-key > li > * { margin: 0; }
+.cfwfig-fn-key > .cfwfig-fn-key-sep { align-self: stretch; border-left: 1px dotted var(--fg-3); padding: 0; }
+.cfwfig-fn-key .cfwfig-fn-neutral-swatch { width: var(--surface-marker-size-lg); height: var(--surface-marker-size-lg); border-width: 1.5px; border-style: solid; border-radius: var(--radius-xs); }   /* the downstream part's neutral fill */
+
+/* ---- Narrow compositions (consumer-owned stacking) ---- */
+@container cfwfig (max-width: 599px) {
+  .cfwfig-narrow-only { display: block; }
+  .cfwfig-claims { display: flex; flex-direction: column; }
+  .cfwfig-claims-head { display: none; }
+  .cfwfig-claim { display: flex; flex-direction: column; padding: var(--space-3) 0; }
+  .cfwfig-claim > * { padding: var(--space-1) 0; }
+  .cfwfig-fn { display: flex; flex-direction: column; gap: var(--space-2); }
+  .cfwfig-fn-env { display: none; }
+  .cfwfig-fn-actor { margin: 0; align-self: stretch; max-width: none; }
+  .cfwfig-fn-actor--editor { margin-bottom: var(--space-3); }
+  .cfwfig-fn-key > .cfwfig-fn-key-sep { flex-basis: 100%; align-self: auto; height: 0; border-left: 0; border-top: 1px dotted var(--fg-3); }
+  .cfwfig-fn-tag { display: block; }
+  .cfwfig-fn-rel { display: flex; align-items: center; gap: var(--space-2); padding-left: var(--space-4); }
+  .cfwfig-fn.cfwfig-fn--drawn .cfwfig-fn-rel { position: static; }
+  .cfwfig-fn-svg { display: none; }
+}

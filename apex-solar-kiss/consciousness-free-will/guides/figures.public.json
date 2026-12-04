@@ -1,0 +1,103 @@
+{
+  "figures": [
+    {
+      "slug": "what-actually-continues",
+      "essay": "The Work Outlives the Thread",
+      "guideSection": "what-continues",
+      "label": "ASK synthesis",
+      "title": "What actually continues?",
+      "caption": "Three distinguishable objects in an account of continuation.",
+      "alt": "Three objects, drawn with equal weight, under the question “What actually continues?”: the stored conversation, retained after a work episode ends; an execution, a running process that uses some of the conversation’s context; and the continuing work, the wider system’s work, carried by documents, evidence, decisions, procedures, and people. None ranks above the others; they remain different kinds of thing."
+    },
+    {
+      "slug": "possible-preservation-targets",
+      "essay": "The Work Outlives the Thread",
+      "guideSection": "what-continues",
+      "label": "ASK synthesis",
+      "title": "Several possible preservation targets",
+      "caption": "Preservation can concern different targets within one arrangement.",
+      "alt": "Seven possible preservation targets the essay lists for one arrangement, shown as equal items: a running instance; stored information or a checkpoint; a capacity to perform some work; an objective or constraint; resources and access that enable pursuit of an objective; a successor, lineage, or institution; and a possible subject and whatever interests it might have. Not every arrangement contains each one. These are different possible targets within one arrangement; they are not interchangeable."
+    },
+    {
+      "slug": "different-achievements",
+      "essay": "Understanding in the Making",
+      "guideSection": "what-develops",
+      "label": "ASK synthesis",
+      "title": "One collaboration, different achievements",
+      "caption": "Assess each achievement, and the authority to use the result, through the evidence relevant to each claim.",
+      "alt": "Three boxes name distinct achievements of one collaboration: understanding (what can the participant explain, apply and revise, with which support?), grounds for reliance (which sources and checks support the result?), and contribution (who or what supplied questions, proposals, objections and corrections?). A bracket joins all three to one shared box below: for each achievement, specify the assessment boundary: an unaided individual, a supported participant, or the organized system. These are alternative boundaries, not levels, and any of them can apply to any achievement. Beneath the grouping, a separate governing question asks about use and answerability: who may adopt the result, within which role and scope, and who answers for its use. A developmental record can help inspect these claims; its existence does not certify them."
+    },
+    {
+      "slug": "same-answer-different-supports",
+      "essay": "Understanding in the Making",
+      "guideSection": "what-develops",
+      "label": "ASK synthesis",
+      "title": "The same answer // different supports",
+      "caption": "The answer can agree while the demonstrated capacities and dependencies differ.",
+      "alt": "Three equal routes to 17 × 24 converge on the same answer, 408: mental calculation, with steps held in mind; a written procedure, with steps held on paper; and a calculator, where the device carries out the specified operation. The same answer does not by itself show the same capacity or establish the same grounds for trust."
+    },
+    {
+      "slug": "what-can-you-do-with-the-idea",
+      "essay": "Understanding in the Making",
+      "guideSection": "what-develops",
+      "label": "ASK synthesis",
+      "title": "What can you do with the idea?",
+      "caption": "These performances can provide evidence of understanding, in relation to the task and available support.",
+      "alt": "An idea at the center, with four equal probes around it and no order among them: apply it in a new case, recognize a counterexample, repair an error, and identify a limit. What each shows depends on the task and the support available."
+    },
+    {
+      "slug": "one-interface-five-claims",
+      "essay": "Which System Does “I” Name?",
+      "guideSection": "which-unit",
+      "label": "ASK synthesis",
+      "title": "One interface // five kinds of claim",
+      "caption": "One interface can carry claims whose bearers and grounds still need to be identified.",
+      "alt": "One interface, with one name and one voice, branches to five utterances, each with its own question: “I remember,” what record and what sense of remembering; “I know,” which competence and support; “I want to continue,” which target and motivation; “This harms me,” whose interest and what harm; “I decide,” which contribution and decision right. The shared interface does not settle a common bearer."
+    },
+    {
+      "slug": "actor-object-beneficiary",
+      "essay": "Which System Does “I” Name?",
+      "guideSection": "which-unit",
+      "label": "ASK synthesis",
+      "title": "Acting process // protected object // beneficiary",
+      "caption": "An actor can preserve something on behalf of someone else.",
+      "alt": "Three separate objects joined by labeled arrows: an acting process protects an object, for a beneficiary. One illustrative arrangement fills them in: a running process keeps the report available for the research team. Naming a beneficiary does not attribute experience or settle what would harm it."
+    },
+    {
+      "slug": "functions-within-one-arrangement",
+      "essay": "Which System Does “I” Name?",
+      "guideSection": "which-unit",
+      "label": "Worked example // stipulated extension of the essay’s report arrangement",
+      "title": "“I decide” // functions within one arrangement",
+      "caption": "These colors identify functions within the arrangement. One actor may occupy several roles. Producing or selecting a proposal does not by itself confer the right to make it operative, and holding that right does not make the editor the sole cognitive source of the revision.",
+      "alt": "A stipulated extension of the essay’s hypothetical report arrangement. A model execution performs the executive function: it develops candidate revisions within a governing report brief; a neutral note below it records that, in the essay, the assistant may also select among alternatives and produce the decisive objection, without assigning these to one process. One editor occupies two function roles: the legislative function, authorizing that stipulated brief and its scope, and the judicial function, assessing and selecting candidates against it; the same editor also holds the decision right. Making the selected result operative within scope, the decision right the essay gives the editor, is shown as a neutral downstream operation. The function assignments describe the stipulated arrangement only; they do not say who could occupy these roles in other arrangements, and holding the decision right does not make the editor the sole cognitive source of the revision."
+    },
+    {
+      "slug": "contribution-decision-right",
+      "essay": "Which System Does “I” Name?",
+      "guideSection": "which-unit",
+      "label": "ASK synthesis",
+      "title": "Contribution // decision right",
+      "caption": "Contribution does not confer a decision right; a decision right does not establish sole cognitive authorship.",
+      "alt": "Two overlapping neutral fields: cognitive contribution, and authority to make this result operative. Their overlap is labeled “can coincide.” In the essay’s report example, the assistant sits in contribution only: it may supply the decisive objection. The editor sits in the overlap: the editor examines the argument and holds the decision right, without being the sole cognitive source."
+    },
+    {
+      "slug": "one-voice-five-claims",
+      "essay": "Which System Does “I” Name?",
+      "guideSection": "which-unit",
+      "label": "ASK synthesis",
+      "title": "One voice, five claims",
+      "caption": "A single voice can report different relations. Identify each claim’s bearer, relevant support, and the sense being claimed; whether those bearers align across claims is a further question. This maps claims and questions, not the constituent parts of a self.",
+      "alt": "Five first-person claims are aligned with different accounts: remembering with retention and retrieval; knowing with competence and checking; wanting to continue with an actor, target, and objective; harm with an affected entity and interest; deciding with selection and a decision right. Further questions concern experience, identity over time, beneficiaries, understanding, whether a service metric stands in for an interest, and authority within a scope. The rows establish neither one shared subject nor separate subjects."
+    },
+    {
+      "slug": "which-unit-now-which-continuation-later",
+      "essay": "Which System Does “I” Name?",
+      "guideSection": "which-unit",
+      "label": "ASK synthesis",
+      "title": "Which unit now // which continuation later?",
+      "caption": "Two questions: what belongs to a relevant unit at a time, and what connects earlier and later units?",
+      "alt": "Two views. At a time: three elements, a process, a record and a tool, sit inside a broken outline marked “unit under assessment // what belongs together?”; a fourth, a role, sits just outside it, its membership in question. Questions ask which processes form the assessed competence, which authority governs the action, and what would make activity one subject’s experience. Over time: an earlier arrangement and a later one whose members are unknown, marked with question marks, joined by an arrow labeled “what continues?”, with questions about the record, the objective, a possible subject, and the applicable authorizations. The arrow shows succession, not preserved identity."
+    }
+  ]
+}
