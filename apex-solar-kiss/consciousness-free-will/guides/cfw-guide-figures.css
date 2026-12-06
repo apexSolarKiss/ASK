@@ -2,7 +2,7 @@
    cfw-guide-figures.css // CFW guide figures
 
    Page-local layout for the CFW guide figures and the Three Functions
-   worked example, plus five named text profiles. Defines NO token and NO
+   worked example, plus local figure text profiles. Defines NO token and NO
    color: every value below is a foundation token (colors_and_type.css), a
    register rule (--line-*, --fg-*), a Three Functions role binding
    (three-functions.css), or the foundation's neutral fill
@@ -11,8 +11,8 @@
    (surface-panel, surface-text-link, surface-document, surface-treatments)
    and three-functions.
 
-   The five text profiles (.cfwfig-text, -strong, -quiet, -fill-text,
-   -fill-role) are declared for the DS role-conformance check in
+   The text profiles (.cfwfig-text, -strong, -quiet, -fill-text,
+   -fill-role, -fill-meta) are declared for the DS role-conformance check in
    role-profiles.json: compact figure text on the register's Small step.
    ========================================================================= */
 
@@ -45,6 +45,11 @@
   margin: 0; font-family: var(--font-mono); font-size: var(--fs-caption);
   font-weight: var(--fw-light); line-height: var(--lh-tight);
   letter-spacing: var(--tracking-wide); text-transform: uppercase;
+}                                                                                    /* color: .surface-fill-ink */
+.cfwfig-fill-meta {
+  margin: 0; font-family: var(--font-mono); font-size: var(--fs-caption);
+  font-weight: var(--fw-light); line-height: 1.4;
+  letter-spacing: var(--tracking-wide); overflow-wrap: anywhere;
 }                                                                                    /* color: .surface-fill-ink */
 /* Narrow-only parts of one composition */
 .cfwfig-narrow-only { display: none; }
@@ -115,6 +120,7 @@
   .cfwfig-claim > * { padding: var(--space-1) 0; }
   .cfwfig-fn { display: flex; flex-direction: column; gap: var(--space-2); }
   .cfwfig-fn-env { display: none; }
+  .cfwfig-fn-part[data-node="exe"], .cfwfig-fn-part[data-node="jud"] { align-self: stretch; }
   .cfwfig-fn-actor { margin: 0; align-self: stretch; max-width: none; }
   .cfwfig-fn-actor--editor { margin-bottom: var(--space-3); }
   .cfwfig-fn-key > .cfwfig-fn-key-sep { flex-basis: 100%; align-self: auto; height: 0; border-left: 0; border-top: 1px dotted var(--fg-3); }

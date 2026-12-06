@@ -5,5 +5,47 @@
     "owner": "ASK / CFW (consciousness-free-will conclusions page)",
     "reason": "a display figure: each of the six release counts is set as a mono numeral inside the counts line, on the Body size, so the figures read as data rather than prose",
     "expected_count": 6
+  },
+  {
+    "name": "CFW guide figure emphasis",
+    "selector": ".cfw-inline-diagram .cfwfig-strong",
+    "owner": "ASK / CFW inline figures",
+    "reason": "the named unit or claim in each figure row and each caption, on the Small step at weight 400",
+    "expected_count": 8
+  },
+  {
+    "name": "CFW guide figure secondary",
+    "selector": ".cfw-inline-diagram .cfwfig-quiet",
+    "owner": "ASK / CFW inline figures",
+    "reason": "qualifying, basis and further-question text on the Small step at weight 300, in the secondary foreground, or in the neutral fill’s ink (.surface-fill-ink) where it is set on a neutral-filled shape, a scoped CFW presentation choice",
+    "expected_count": 12
+  },
+  {
+    "name": "CFW figure unknown-member mark",
+    "selector": ".cfw-inline-diagram .cfwc-shape-q",
+    "owner": "ASK / CFW inline figures",
+    "reason": "the “?” inside each unknown later member’s dashed outline (which unit now, which continuation later): an aria-hidden figure glyph in the mono family on the caption step at the document weight, in the neutral fill’s ink: the outline is a neutral-filled shape (.surface-fill, a scoped CFW presentation choice) whose dashed edge keeps that ink",
+    "expected_count": 3
+  },
+  {
+    "name": "DS diagram node label",
+    "selector": ".cfw-inline-diagram .node-label",
+    "owner": "ASK / CFW inline figures",
+    "reason": "design-system-ASK diagram node text (diagrams.css .node-label, .node-label.root): the static-H node type hierarchy, set on a neutral-filled box in the neutral fill’s ink (.surface-fill-ink), a scoped CFW presentation choice, in the measured sibling stacks and the other nodes that use the same type",
+    "expected_count": 4
+  },
+  {
+    "name": "DS diagram node note",
+    "selector": ".cfw-inline-diagram .node-note",
+    "owner": "ASK / CFW inline figures",
+    "reason": "design-system-ASK diagram node secondary text (diagrams.css .node-note): the static-H note type, mono at the note size under a node label, set in the neutral fill’s ink (.surface-fill-ink), a scoped CFW presentation choice",
+    "expected_count": 3
+  },
+  {
+    "name": "CFW unit member label",
+    "selector": ".cfw-inline-diagram .cfwfig-fill-meta",
+    "owner": "ASK / CFW inline figures",
+    "reason": "the names of the four elements in the unit illustration use metadata typography and the neutral entity fill’s ink",
+    "expected_count": 4
   }
 ]

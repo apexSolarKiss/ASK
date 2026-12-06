@@ -26,8 +26,8 @@
        are no longer an overlay inside a full-viewport application, so they consume
        surface-shell like every other subpage. The map is the route's exception and
        keeps its own head, one level deeper.
-       No CDN, no runtime fetch, no webfont host: the page renders from local
-       files only.
+       The research renders from the local payload. The inline figures share
+       the same-origin Figures page; their links also work without the fetch.
 
        The local references below are ABSOLUTE rather than directory-relative.
        The host serves this route at its extensionless path and redirects the
@@ -59,6 +59,9 @@
   <link rel="stylesheet" href="/surface-panel.css">
   <link rel="stylesheet" href="/surface-document.css">
   <link rel="stylesheet" href="/surface-treatments.css">
+  <link rel="stylesheet" href="/apex-solar-kiss/consciousness-free-will/guides/cfw-guide-figures.css">
+  <link rel="stylesheet" href="/apex-solar-kiss/consciousness-free-will/guides/cfw-figure-native.css">
+  <link rel="stylesheet" href="/apex-solar-kiss/consciousness-free-will/guides/cfw-figure-compositions.css">
   <link rel="stylesheet" href="/apex-solar-kiss/consciousness-free-will/cfw-conclusions.css">
 </head>
 <body>
@@ -132,14 +135,7 @@
           </ul>
         </nav>
 
-        <nav class="doc-titled" id="distinctions" aria-label="Start with three distinctions">
-          <p class="doc-label">start with three distinctions // ASK synthesis</p>
-          <ul class="doc-toc-list">
-            <li><a class="doc-toc-link surface-text-link" href="/apex-solar-kiss/consciousness-free-will/guides#what-continues">What continues when an execution ends?</a></li>
-            <li><a class="doc-toc-link surface-text-link" href="/apex-solar-kiss/consciousness-free-will/guides#what-develops">What develops through collaboration?</a></li>
-            <li><a class="doc-toc-link surface-text-link" href="/apex-solar-kiss/consciousness-free-will/guides#which-unit">Which unit does a first-person claim identify?</a></li>
-          </ul>
-        </nav>
+        <p class="doc-body" id="distinctions"><a class="surface-text-link" href="/apex-solar-kiss/consciousness-free-will/figures">View figures</a> from the three essays.</p>
 
         <!-- generic fallback only. cfw-release.js replaces this with the payload's own
              ask_conclusion.title, which is the section's real name. The full title is
@@ -546,7 +542,7 @@
     <template class="surface-nav-source">
       <ul class="surface-nav-local">
         <li data-surface-nav-current></li>
-        <li><a href="/apex-solar-kiss/consciousness-free-will/guides">read the guides</a></li>
+        <li><a href="/apex-solar-kiss/consciousness-free-will/figures">view figures</a></li>
         <li><a href="/apex-solar-kiss/consciousness-free-will/map/">explore the map</a></li>
       </ul>
       <p class="surface-nav-utilities">
@@ -557,10 +553,11 @@
   </div>
 
   <!-- The published payload, then the ONE renderer. cfw-release.js renders the
-       rulings, the ASK conclusion, the counts and the search from the payload and
-       does nothing else; the map is drawn by its own files and does not load it.
+       rulings, the ASK conclusion, the counts and the search from the payload, and
+       mounts the contextual figures. The map uses its own renderer.
        There is no second renderer and no second copy of the payload. -->
   <script src="/apex-solar-kiss/consciousness-free-will/atlas-data.public.js"></script>
+  <script src="/apex-solar-kiss/consciousness-free-will/guides/cfw-figure-links.js"></script>
   <script src="/apex-solar-kiss/consciousness-free-will/cfw-release.js"></script>
   <!-- The document register's optional overflow cue: a structured or preformatted
        block wider than its box says which way it scrolls. Without it a block still

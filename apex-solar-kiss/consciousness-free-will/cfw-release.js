@@ -277,6 +277,69 @@
      own fragment, and catches its own error. A malformed or missing ask_next_axis
      cannot erase, truncate or suppress a valid ask_conclusion, and the reverse holds
      equally. The absence of one is not the absence of the other. */
+  var figuresPath = "/apex-solar-kiss/consciousness-free-will/figures";
+  var illustrations = {
+    "ask-conclusion-7": {
+      id: "fig-same-answer-different-supports",
+      lines: ["interface behavior", "  !=", "identity or nature of the process producing it", "  !=", "consciousness of that process"],
+      bridge: "The same output can arise through different arrangements of support. In this calculation, equal answers leave differences in competence + dependence unresolved. The example illustrates an inference limit; it does not test for consciousness."
+    },
+    "ask-next-axis-1": {
+      id: "fig-which-unit-now-which-continuation-later",
+      opening: "This axis begins where the conclusion ends.",
+      bridge: "Two questions need separate accounts: what belongs to a relevant unit at a single moment in time, and what connects that unit to a later one. Competence, authority + possible experience can require different answers."
+    },
+    "ask-next-axis-2": {
+      id: "fig-what-actually-continues",
+      opening: "Copying a conversation context may reproduce an account of the subject rather than the subject.",
+      bridge: "A familiar work episode makes the distinction concrete. A stored conversation, an execution using it + the continuing work are different objects. Continuity of the work does not establish continuity of a possible subject."
+    }
+  };
+
+  function illustrationSlot(item) {
+    var section = el("aside", "cfw-guide-section cfw-inline-diagram");
+    section.dataset.figure = item.id;
+    section.setAttribute("aria-label", "ASK synthesis");
+    section.appendChild(text(el("p", "doc-body"), item.bridge));
+    var link = section.appendChild(text(el("a", "surface-text-link"), "View this figure"));
+    link.href = figuresPath + "#" + item.id;
+    return section;
+  }
+
+  // The static collection owns the figure, caption and text equivalent. Keep a
+  // working deep link wherever the collection or an individual figure is unavailable.
+  async function mountIllustrations() {
+    var slots = document.querySelectorAll(".cfw-inline-diagram[data-figure]");
+    if (!slots.length) return;
+    try {
+      var response = await fetch(figuresPath);
+      if (!response.ok) throw new Error("Figures returned HTTP " + response.status);
+      // Parse into inert template content. Import only the requested figures.
+      var collection = document.createElement("template");
+      collection.innerHTML = await response.text();
+      slots.forEach(function (slot) {
+        if (!slot.isConnected) return;
+        var id = slot.dataset.figure;
+        var figures = collection.content.querySelectorAll("figure#" + id);
+        var descriptions = collection.content.querySelectorAll("#" + id.replace(/^fig-/, "desc-"));
+        if (figures.length !== 1 || descriptions.length !== 1) {
+          console.warn("Expected one diagram and text equivalent in collection: " + id);
+          return;
+        }
+        if (!document.getElementById(id)) {
+          var figure = document.importNode(figures[0], true);
+          var description = document.importNode(descriptions[0], true);
+          description.hidden = true;
+          figure.setAttribute("aria-describedby", description.id);
+          slot.querySelector("a").replaceWith(figure, description);
+        }
+      });
+      document.dispatchEvent(new Event("cfw:diagrams-mounted"));
+    } catch (error) {
+      console.warn("Inline figures are available by link.", error);
+    }
+  }
+
   function renderStructuredSection(key, rootId, titleId, failLine) {
     var acRoot = document.getElementById(rootId);
     if (!acRoot) return;              /* this route does not own the section */
@@ -612,6 +675,13 @@
       var grouped = (sectionId && (GROUPED[key] || {})[sectionId]) || {};
       var att = (sectionId && (ATTENTION[key] || {})[sectionId]) || null;
       if (att && !(acOpens(blocks[att.from], att.opens) && acOpens(blocks[att.to], att.closes))) acFail("ATTENTION " + sectionId + " no longer matches");
+      var item = illustrations[sectionId];
+      var matches = item ? blocks.filter(function (b) {
+        if (item.opening) return b.type === "paragraph" && acOpens(b, item.opening);
+        return b.type === "code" && Array.isArray(b.lines) && b.lines.length === item.lines.length &&
+          b.lines.every(function (line, n) { return line === item.lines[n]; });
+      }) : [];
+      if (item && matches.length !== 1) console.warn("Diagram placement is ambiguous or missing: " + sectionId);
       var into = target;
       blocks.forEach(function (b, j) {
         if (att && j === att.from) {
@@ -621,6 +691,7 @@
         into.appendChild(acBlock(b, entry && acOpens(b, entry[1]) ? entry[0] : null, Object.prototype.hasOwnProperty.call(compact, j),
           Object.prototype.hasOwnProperty.call(grouped, j) ? grouped[j] : null, sectionId + "[" + j + "]"));
         if (att && j === att.to) into = target;
+        if (matches.length === 1 && matches[0] === b) into.appendChild(illustrationSlot(item));
       });
     }
 
@@ -655,7 +726,7 @@
       /* Everything validated. Only now does the real name replace the fallback. */
       var h2 = document.getElementById(titleId);
       if (h2) text(h2, AC.title);
-      acRoot.appendChild(frag);
+      acRoot.replaceChildren(frag);
     } catch (e) {
       while (acRoot.firstChild) acRoot.removeChild(acRoot.firstChild);
       acRoot.appendChild(text(el("p", "askc-error"), failLine));
@@ -672,6 +743,8 @@
     "The ASK prospective axis could not be displayed: this page received it in a form it " +
     "does not recognize, or did not receive it at all. Nothing partial is shown. The " +
     "research findings and the ASK conclusion above are unaffected.");
+
+  mountIllustrations();
 
   /* ---- counts ---------------------------------------------------------- */
   var byClass = {};

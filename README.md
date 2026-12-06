@@ -55,8 +55,8 @@ creates no exemption for ordinary non-home content pages.
 
 The route root, `/apex-solar-kiss/consciousness-free-will/`, is an **ordinary
 conclusions shell page**: it adopts `surface-shell` and the shell's navigation
-like every other subpage, and links to the map and to the CFW figure guides at
-`guides/`. It carries three distinct
+like every other subpage, and links to the map and to the full collection at
+`figures/`. Three essay figures also appear beside the passages they illustrate. It carries three distinct
 things — a structured survey over that atlas, a separately labelled ASK-authored
 conclusion derived from the operator-side family hub, and a separately labelled
 ASK prospective axis: the question-space that research opened and did not survey.
@@ -80,10 +80,10 @@ element carrying `.surface-text-link` takes it — and it sets no foreground at
 all: the contextual text colour stays consumer-owned, supplied by whichever
 region the link sits in. The unboxed links set in a subpage's own prose
 consume it. The CFW conclusions page also consumes it, for every link in its
-reading text: its contents list, its list of the three figure guides, and its
+reading text: its contents list, its link to the Figures collection, and its
 links to ASK's method doctrine and to the sources it cites, inside its
-disclosures as well as outside them. The CFW figure guides consume it for their
-contents list and their links to the conclusions and the map. The CFW map
+disclosures as well as outside them. The CFW Figures page consumes it for its
+contents list and its links to the conclusions and the map. The CFW map
 additionally consumes it for one separate population, the inspector's source
 links, whose foreground the vendored radial pattern's stylesheet supplies. Every
 shaped control, mark, image link, breadcrumb and footer action is excluded by
@@ -106,8 +106,8 @@ held-question ruling's title; its own layer,
 `cfw-conclusions.css`, keeps only the reading measure, rows and grids, count
 figures, the search field's width and its results, section error line and the
 space the register's compositions do
-not set after a list and before each compression panel. The CFW figure guides
-adopt the same three, and the panel rule for their three disclosures; their own
+not set after a list and before each compression panel. The CFW Figures page
+adopts the same three, and the panel rule for its three disclosures; its own
 layers are listed in the file map below. Six of the thirteen
 disclosures, each labeled "the ruling as recorded", hold the held-question
 rulings: each disclosure's enclosure is its ruling's one surface, and the record
@@ -181,14 +181,14 @@ index.html            the homepage (inline logo-ASK wordmark; three tier panels;
 site.css              ASK payload layout + shell instance adaptations, on top of the tokens (no new tokens)
 site-gallery.js       ASK-local gallery dialog (not vendored) — shared by the ASKproduKtion production portfolio, the design portfolio and the sociedade mecânica de futebol page
 surface-shell.css     vendored from design-system-ASK — the surface-shell PATTERN, pinned + byte-identical; every non-home content page consumes it
-surface-panel.css     vendored from design-system-ASK — the live-content-panel VISUAL RULE, pinned + byte-identical; the homepage tier panels consume it (presentation only — ASK keeps its own markup, semantics, and support foreground), as do the asymptotic-system-key and studioLeoV pages' external cards, the asymptotic-system-key page's nine disclosures and its lineage page's six for their panel material and free corners, and the CFW conclusions page, for the panel material and free corners of its thirteen disclosures and its five panels (the framing openings of the ASK conclusion and the ASK prospective axis, the conclusion of its section 8 and its two compressions) and for each held-question ruling's title; the CFW figure guides take it for the panel material and free corners of their three disclosures; the CFW map loads it ahead of surface-treatments.css, the order that rule requires, and applies none of its classes
+surface-panel.css     vendored from design-system-ASK — the live-content-panel VISUAL RULE, pinned + byte-identical; the homepage tier panels consume it (presentation only — ASK keeps its own markup, semantics, and support foreground), as do the asymptotic-system-key and studioLeoV pages' external cards, the asymptotic-system-key page's nine disclosures and its lineage page's six for their panel material and free corners, and the CFW conclusions page, for the panel material and free corners of its thirteen disclosures and its five panels (the framing openings of the ASK conclusion and the ASK prospective axis, the conclusion of its section 8 and its two compressions) and for each held-question ruling's title; the CFW Figures page takes it for the panel material and free corners of its three disclosures; the CFW map loads it ahead of surface-treatments.css, the order that rule requires, and applies none of its classes
 surface-shell.js      vendored from design-system-ASK — the shell's optional NAVIGATION RUNTIME, pinned + byte-identical; opt-in per page through template.surface-nav-source
 surface-text-link.css vendored from design-system-ASK — the unboxed-textual-link VISUAL RULE, pinned + byte-identical; opt-in by class; the homepage does not consume it
 surface-action.css    vendored from design-system-ASK — the compact-action VISUAL RULE, pinned + byte-identical; every page's compact controls consume it (the owner owns the base surface, foreground, border, geometry and interaction; ASK keeps the element semantics, destination, copy, row and placement); the gallery cards and thumbnails, video facades, p5 launch cards and gallery dialog controls take only its attention edge, by class
 surface-input.css     vendored from design-system-ASK — the single-line text-input VISUAL RULE, pinned + byte-identical; the CFW conclusions page's search field takes it in its query role, and the CFW map's atlas drawer search takes it, in the vendored radial pattern's own markup, at its compact density and in its query role; both take surface-action.css's attention edge for hover and focus
-surface-document.css  vendored from design-system-ASK — the document-register VISUAL RULE, pinned + byte-identical; the CFW conclusions page and the CFW figure guides consume the full register, while the apex solar kiss, asymptotic system key and studioLeoV pages consume its document-body and authored-inline-emphasis treatment in their opening paragraphs; the apex solar kiss, design, design portfolio project, ASKproduKtion and studioLeoV pages set their section headings in its section-title role, the bonAmi.ai portfolio page sets its feature headings in its subsection-title role, and the asymptotic system key page sets the Like Art founding statement, and the cryptoEATS portfolio page its tagline, as a quotation
-surface-treatments.css  vendored from design-system-ASK — the surface-treatments VISUAL RULE, pinned + byte-identical; the CFW conclusions page consumes its disclosure (thirteen blocks, six of them the held-question rulings), surface axes, emphasis rail and label, the CFW figure guides its disclosure, for three blocks, surface axes, bordered label, fill paint, including the neutral fill for their figures' entity shapes, and marker, the asymptotic system key page its disclosure, for nine sections, and its lineage page, for six, and the CFW map its fill paint, for the marks that assert a governed state, and its controlled disclosure trigger, for the inspector's collapse control and the About and Legend triggers used where the canvas cannot hold its caption and legend open
-surface-document-overflow.js  vendored from design-system-ASK — the document register's optional overflow-cue helper, pinned + byte-identical; the CFW conclusions page and the CFW figure guides load it
+surface-document.css  vendored from design-system-ASK — the document-register VISUAL RULE, pinned + byte-identical; the CFW conclusions page and the CFW Figures page consume the full register, while the apex solar kiss, asymptotic system key and studioLeoV pages consume its document-body and authored-inline-emphasis treatment in their opening paragraphs; the apex solar kiss, design, design portfolio project, ASKproduKtion and studioLeoV pages set their section headings in its section-title role, the bonAmi.ai portfolio page sets its feature headings in its subsection-title role, and the asymptotic system key page sets the Like Art founding statement, and the cryptoEATS portfolio page its tagline, as a quotation
+surface-treatments.css  vendored from design-system-ASK — the surface-treatments VISUAL RULE, pinned + byte-identical; the CFW conclusions page consumes its disclosure (thirteen blocks, six of them the held-question rulings), surface axes, emphasis rail and label, the CFW Figures page its disclosure, for three blocks, surface axes, bordered label, fill paint, including the neutral fill for the figures’ entity shapes, and marker, the asymptotic system key page its disclosure, for nine sections, and its lineage page, for six, and the CFW map its fill paint, for the marks that assert a governed state, and its controlled disclosure trigger, for the inspector's collapse control and the About and Legend triggers used where the canvas cannot hold its caption and legend open
+surface-document-overflow.js  vendored from design-system-ASK — the document register's optional overflow-cue helper, pinned + byte-identical; the CFW conclusions page and the CFW Figures page load it
 colors_and_type.css   vendored from design-system-ASK (canonical tokens)
 fonts/                vendored Inter + JetBrains Mono (OFL)
 assets/logo-ASK.*     vendored wordmark (svg primary; white + lavender-ASK png pairings)
@@ -200,7 +200,8 @@ apex-solar-kiss/      native builder subpage — current AP-ASK focus, supportin
 apex-solar-kiss/design/  native design gateway — live design-system surfaces, and the design portfolio: each entry of the ASK-approved selection as a card, under UI/UX or branding/identity + graphic design
 apex-solar-kiss/design/{voltaire,rqwst,bonami,cryptoeats,nisei,systamental}/  design portfolio project pages — the entries that carry text or links; the other entries open as galleries on the gateway
 apex-solar-kiss/consciousness-free-will/  CFW conclusions — the structured survey over the typed relation atlas, a distinct ASK-authored conclusion + an ASK prospective axis; an ordinary shell page
-apex-solar-kiss/consciousness-free-will/guides/  CFW figure guides — three ASK-synthesis visual guides to the essays; an ordinary shell page whose figures are this site's own compositions (cfw-guide-figures.*, cfw-figure-native.css, cfw-figure-compositions.css, cfw-figure-links.js, with figures.public.json and role-profiles.json); where they use the design-system diagram-static-H stylesheet (diagrams.css, vendored in the route folder) they take its node type and line, the three native stacks keep its engine's captured layout, and every other geometry is the figures' own; the worked example's roles take the Three Functions primitive (three-functions.css, vendored at the CFW route root), both pinned + byte-identical; their entity shapes take the surface-treatments neutral fill, a presentation choice scoped to these figures
+apex-solar-kiss/consciousness-free-will/figures/  the complete collection of 12 essay figures, grouped by essay, with one worked example; the conclusions page imports three of these same figures at their corresponding passages
+apex-solar-kiss/consciousness-free-will/guides/  stable asset URLs for both pages; the former page address redirects to Figures. ASK owns the responsive geometry and connector code. The figures use the pinned diagram-static-H stylesheet (diagrams.css) for node type and line and surface-treatments.css for neutral entity fill. Only the worked example uses three-functions.css, vendored at the CFW root
 apex-solar-kiss/consciousness-free-will/map/  the interactive CFW mind map — the one named full-viewport interactive-application exception to the shell; drawn by the design-system interactive radial pattern (diagram-interactive-radial: its stylesheet, modules, pointer controller and fit helper diagrams-fit.js) with spectral-state.css, all vendored in the route folder from design-system-ASK, pinned + byte-identical; the map's own code is cfw-map-adapter.js, cfw-map.js and cfw-map.css
 apex-solar-kiss/sociedade/  sociedade mecânica de futebol — an earlier collaborative project (2022), outside the design portfolio; ASK's personal series from it, sociedadeMecanicaASK, is a section of the asymptotic system key page
 askproduktion/        native creative-production subpage (Track A.1)
@@ -230,9 +231,9 @@ The shared page chrome is owned upstream, not here. The CFW map named above is
 the one full-viewport application exception to that chrome, and it vendors the
 design-system interactive radial pattern that draws it,
 `diagram-interactive-radial`, and one further primitive, `spectral-state.css`,
-on the same terms. The CFW figure guides vendor the `diagram-static-H`
-pattern's stylesheet and a second primitive, `three-functions.css`, on the same
-terms; their figures are this site's own compositions.
+on the same terms. Both CFW reading pages use the pinned `diagram-static-H` stylesheet for
+their essay figures. The worked example on Figures also uses the pinned
+`three-functions.css` primitive. ASK owns the compositions.
 
 The homepage tier panels and every page's compact controls inherit their
 presentation from the panel and action rules. The split is not identical

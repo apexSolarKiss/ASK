@@ -6,7 +6,7 @@
       "guideSection": "what-continues",
       "label": "ASK synthesis",
       "title": "What actually continues?",
-      "caption": "Three distinguishable objects in an account of continuation.",
+      "caption": "3 distinguishable objects in an account of continuation.",
       "alt": "Three objects, drawn with equal weight, under the question “What actually continues?”: the stored conversation, retained after a work episode ends; an execution, a running process that uses some of the conversation’s context; and the continuing work, the wider system’s work, carried by documents, evidence, decisions, procedures, and people. None ranks above the others; they remain different kinds of thing."
     },
     {
@@ -37,20 +37,29 @@
       "alt": "Three equal routes to 17 × 24 converge on the same answer, 408: mental calculation, with steps held in mind; a written procedure, with steps held on paper; and a calculator, where the device carries out the specified operation. The same answer does not by itself show the same capacity or establish the same grounds for trust."
     },
     {
+      "slug": "which-competence-is-assessed",
+      "essay": "Understanding in the Making",
+      "guideSection": "what-develops",
+      "label": "ASK synthesis",
+      "title": "Which competence are we assessing?",
+      "caption": "Attach the evidence to the competence boundary being assessed.",
+      "alt": "The same small arrangement, a participant, a tool, and two collaborators, is drawn three times at equal size. Each time an outline marks a different boundary under assessment: the unaided individual, the participant with the tool, and the organized system of all of them. These are alternative scopes of assessment, not levels and not subject boundaries."
+    },
+    {
       "slug": "what-can-you-do-with-the-idea",
       "essay": "Understanding in the Making",
       "guideSection": "what-develops",
       "label": "ASK synthesis",
       "title": "What can you do with the idea?",
       "caption": "These performances can provide evidence of understanding, in relation to the task and available support.",
-      "alt": "An idea at the center, with four equal probes around it and no order among them: apply it in a new case, recognize a counterexample, repair an error, and identify a limit. What each shows depends on the task and the support available."
+      "alt": "Four arrows point outward from an idea to four equal probes, with no order among them: apply it in a new case, recognize a counterexample, repair an error, and identify a limit. What each performance indicates about understanding depends on the task + the support available."
     },
     {
       "slug": "one-interface-five-claims",
       "essay": "Which System Does “I” Name?",
       "guideSection": "which-unit",
       "label": "ASK synthesis",
-      "title": "One interface // five kinds of claim",
+      "title": "One interface // 5 kinds of claim",
       "caption": "One interface can carry claims whose bearers and grounds still need to be identified.",
       "alt": "One interface, with one name and one voice, branches to five utterances, each with its own question: “I remember,” what record and what sense of remembering; “I know,” which competence and support; “I want to continue,” which target and motivation; “This harms me,” whose interest and what harm; “I decide,” which contribution and decision right. The shared interface does not settle a common bearer."
     },
@@ -78,7 +87,7 @@
       "guideSection": "which-unit",
       "label": "ASK synthesis",
       "title": "Contribution // decision right",
-      "caption": "Contribution does not confer a decision right; a decision right does not establish sole cognitive authorship.",
+      "caption": "Contribution does not confer a decision right, while a decision right does not establish sole cognitive authorship.",
       "alt": "Two overlapping neutral fields: cognitive contribution, and authority to make this result operative. Their overlap is labeled “can coincide.” In the essay’s report example, the assistant sits in contribution only: it may supply the decisive objection. The editor sits in the overlap: the editor examines the argument and holds the decision right, without being the sole cognitive source."
     },
     {
@@ -86,7 +95,7 @@
       "essay": "Which System Does “I” Name?",
       "guideSection": "which-unit",
       "label": "ASK synthesis",
-      "title": "One voice, five claims",
+      "title": "One voice // 5 claims",
       "caption": "A single voice can report different relations. Identify each claim’s bearer, relevant support, and the sense being claimed; whether those bearers align across claims is a further question. This maps claims and questions, not the constituent parts of a self.",
       "alt": "Five first-person claims are aligned with different accounts: remembering with retention and retrieval; knowing with competence and checking; wanting to continue with an actor, target, and objective; harm with an affected entity and interest; deciding with selection and a decision right. Further questions concern experience, identity over time, beneficiaries, understanding, whether a service metric stands in for an interest, and authority within a scope. The rows establish neither one shared subject nor separate subjects."
     },
@@ -96,8 +105,8 @@
       "guideSection": "which-unit",
       "label": "ASK synthesis",
       "title": "Which unit now // which continuation later?",
-      "caption": "Two questions: what belongs to a relevant unit at a time, and what connects earlier and later units?",
-      "alt": "Two views. At a time: three elements, a process, a record and a tool, sit inside a broken outline marked “unit under assessment // what belongs together?”; a fourth, a role, sits just outside it, its membership in question. Questions ask which processes form the assessed competence, which authority governs the action, and what would make activity one subject’s experience. Over time: an earlier arrangement and a later one whose members are unknown, marked with question marks, joined by an arrow labeled “what continues?”, with questions about the record, the objective, a possible subject, and the applicable authorizations. The arrow shows succession, not preserved identity."
+      "caption": "2 questions: what belongs to a relevant unit at a single moment in time, and what connects earlier and later units?",
+      "alt": "Two views. At a single moment in time: three elements, a process, a record and a tool, sit inside a broken outline marked “unit under assessment // what belongs together?”; a fourth, a role, sits just outside it, its membership in question. Questions ask which processes form the assessed competence, which authority governs the action, and what would make activity one subject’s experience. Over time: an earlier arrangement and a later one whose members are unknown, marked with question marks, joined by an arrow labeled “what continues?”, with questions about the record, the objective, a possible subject, and the applicable authorizations. The arrow shows succession, not preserved identity."
     }
   ]
 }

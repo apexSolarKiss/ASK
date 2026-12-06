@@ -122,3 +122,10 @@
   .rulings dl { grid-template-columns: 1fr; gap: var(--space-1) 0; }
   .rulings dt { margin-top: var(--space-2); }
 }
+
+/* Essay illustrations in the reading column. The same figure styles serve
+   the collection and these three placements. */
+.cfw-inline-diagram {
+  min-width: 0;
+  margin-block: var(--space-4);
+}
