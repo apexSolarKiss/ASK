@@ -11,14 +11,14 @@
     "selector": ".cfwfig-strong",
     "owner": "ASK / CFW guide figures",
     "reason": "the named unit or claim in each figure row and each caption, on the Small step at weight 400",
-    "expected_count": 30
+    "expected_count": 34
   },
   {
     "name": "CFW guide figure secondary",
     "selector": ".cfwfig-quiet",
     "owner": "ASK / CFW guide figures",
     "reason": "qualifying, basis and further-question text on the Small step at weight 300, in the secondary foreground, or in the neutral fill’s ink (.surface-fill-ink) where it is set on a neutral-filled shape, a scoped CFW presentation choice",
-    "expected_count": 19
+    "expected_count": 20
   },
   {
     "name": "CFW guide figure fill text",
@@ -31,8 +31,8 @@
     "name": "CFW guide figure fill role",
     "selector": ".cfwfig-fill-role",
     "owner": "ASK / CFW guide figures",
-    "reason": "the role word set on a Three Functions role fill, in that fill’s ink, on the label metrics",
-    "expected_count": 3
+    "reason": "the role word on each of the three function fills and the label on the downstream neutral fill, using the fill’s ink on the label metrics",
+    "expected_count": 4
   },
   {
     "name": "CFW figure unknown-member mark",
@@ -45,7 +45,7 @@
     "name": "DS diagram node label",
     "selector": ".node-label",
     "owner": "ASK / CFW guide figures",
-    "reason": "design-system-ASK diagram node text (diagrams.css .node-label, .node-label.root): the static-H node type hierarchy, set on a neutral-filled box in the neutral fill’s ink (.surface-fill-ink), a scoped CFW presentation choice, in the three native stacks and on the HTML boxes that take the same node type",
+    "reason": "design-system-ASK diagram node text (diagrams.css .node-label, .node-label.root): the static-H node type hierarchy, set on a neutral-filled box in the neutral fill’s ink (.surface-fill-ink), a scoped CFW presentation choice, in the measured sibling stacks and the other nodes that use the same type",
     "expected_count": 30
   },
   {
@@ -54,5 +54,12 @@
     "owner": "ASK / CFW guide figures",
     "reason": "design-system-ASK diagram node secondary text (diagrams.css .node-note): the static-H note type, mono at the note size under a node label, set in the neutral fill’s ink (.surface-fill-ink), a scoped CFW presentation choice",
     "expected_count": 14
+  },
+  {
+    "name": "CFW unit member label",
+    "selector": ".cfwfig-fill-meta",
+    "owner": "ASK / CFW figures",
+    "reason": "the names of the four elements in the unit illustration use metadata typography and the neutral entity fill’s ink",
+    "expected_count": 4
   }
 ]

@@ -76,14 +76,27 @@
     canvas.insertBefore(svg, canvas.firstChild);
     return links.length;
   }
+  var initialized = new WeakSet();
+  var observer = 'ResizeObserver' in window ? new ResizeObserver(function (entries) {
+    entries.forEach(function (entry) { draw(entry.target); });
+  }) : null;
+
   function init() {
-    var n = 0, canvases = document.querySelectorAll('.cfwc-canvas');
-    canvases.forEach(function (c) {
-      n += draw(c);
-      if ('ResizeObserver' in window) new ResizeObserver(function () { draw(c); }).observe(c);
+    var figures = document.querySelectorAll('.cfwc-canvas');
+    figures.forEach(function (figure) {
+      if (initialized.has(figure)) return;
+      initialized.add(figure);
+      draw(figure);
+      if (observer) observer.observe(figure);
     });
-    document.documentElement.setAttribute('data-cfwc-links', String(n));
+    document.documentElement.setAttribute('data-cfwc-links', String(document.querySelectorAll('.cfwc-canvas > .cfwc-link').length));
   }
-  var go = function () { (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(init); };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+
+  function ready() {
+    if (document.fonts) document.fonts.ready.then(init);
+    else init();
+  }
+  document.addEventListener('cfw:diagrams-mounted', ready);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
+  else ready();
 })();

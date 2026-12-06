@@ -62,14 +62,27 @@
     if (r3) { r3.style.left = (x3 + 10) + 'px'; r3.style.width = ''; r3.style.top = ((jud.b + down.t) / 2 - r3.offsetHeight / 2) + 'px'; }
   }
 
+  var initialized = new WeakSet();
+  var observer = 'ResizeObserver' in window ? new ResizeObserver(function (entries) {
+    entries.forEach(function (entry) { draw(entry.target); });
+  }) : null;
+
   function init() {
-    var figs = document.querySelectorAll('.cfwfig-fn');
-    figs.forEach(function (fn) {
-      draw(fn);
-      if ('ResizeObserver' in window) new ResizeObserver(function () { draw(fn); }).observe(fn);
+    var figures = document.querySelectorAll('.cfwfig-fn');
+    figures.forEach(function (figure) {
+      if (initialized.has(figure)) return;
+      initialized.add(figure);
+      draw(figure);
+      if (observer) observer.observe(figure);
     });
-    document.documentElement.setAttribute('data-cfwfig-ready', String(figs.length));
+    document.documentElement.setAttribute('data-cfwfig-ready', String(figures.length));
   }
-  var go = function () { (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(init); };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+
+  function ready() {
+    if (document.fonts) document.fonts.ready.then(init);
+    else init();
+  }
+  document.addEventListener('cfw:diagrams-mounted', ready);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
+  else ready();
 })();

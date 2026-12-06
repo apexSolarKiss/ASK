@@ -1,25 +1,6 @@
-/* =========================================================================
-   cfw-figure-compositions.css // CFW article compositions
-
-   Consumer-owned geometry for the article compositions of the CFW essay
-   figures: 390 px wide, or 320 px for the four whose node notes carry
-   substantive text (.cfwfig--w320). Defines NO token and NO color: every value is a
-   foundation token (colors_and_type.css), a register rule (--fg-*, --line-*),
-   a Three Functions fill from three-functions.css through FILL PAINT, the
-   foundation's neutral fill (surface-treatments.css: .surface-fill,
-   .surface-fill--neutral, .surface-fill-ink), or, inside .cfwc-native, the
-   DS diagram line and node text classes (--diagram-line; .node-label,
-   .node-label.root, .node-note) from the vendored diagrams.css through
-   cfw-figure-native.css. Text uses the register's roles, the five figure
-   profiles declared in cfw-guide-figures.css, and the DS node text classes.
-   Entity shapes take the neutral fill: a scoped CFW presentation choice
-   (2026-12-03). Where diagram-static-H is used it supplies the node type and
-   line, and the three native stacks keep its engine's captured layout; every
-   other geometry is the figures' own. The paint is the foundation's.
-   Load after cfw-guide-figures.css and cfw-figure-native.css.
-   Connectors are drawn by cfw-figure-links.js from declared links.
-   ========================================================================= */
-
+/* ASK-owned responsive CFW figure geometry. The DS module supplies node type
+   and line. Entity shapes use the neutral surface fill; the worked example's
+   three function roles use their foundation paints. */
 /* ---- article plate ---- */
 .cfwfig--article .cfwfig-plate { padding: var(--space-4); gap: var(--space-4); }
 .cfwfig--article .cfwfig-foot { padding-top: var(--space-3); gap: var(--space-2); }
@@ -33,34 +14,70 @@
   margin: 0; padding: var(--space-2) var(--space-3);
   border-width: 1px; border-style: solid; border-radius: var(--radius-sm);   /* width + style only: the neutral fill paints it */
 }
-.cfwc-box > * { margin: 0; }
+.cfwc-box > * { margin: 0; overflow-wrap: anywhere; }
 .cfwc-rel { margin: 0; position: absolute; z-index: 2; white-space: nowrap; }
 .cfwc-note { margin: 0; }
 /* text set on a neutral shape keeps its profile's family, size, weight and line height and takes the fill's ink,
    which a later text profile's color would otherwise outrank */
 .cfwfig .surface-fill .surface-fill-ink { color: var(--surface-fill-ink); }
 
-/* ---- native diagram-static-H output (the three stacks): the engine's captured SVG, with the neutral
-   paint classes added, drawn at the plate's 254 px content width (320 px composition) and shown unscaled
-   there; it scales down only in a narrower column ---- */
-.cfwc-native-svg { display: block; margin: 0; }
-.cfwc-native-svg > svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+/* The vertical rail joins siblings to their shared root. Each branch reaches
+   its row's measured center, including when its text wraps onto another line. */
+.cfwc-stack { width: 100%; max-width: 576px; margin-inline: auto; }
+.cfwc-stack > .cfwc-box { padding-block: var(--space-3); }
+.cfwc-stack-children { margin-inline-start: var(--space-4); }
+.cfwc-stack-branch {
+  position: relative;
+  padding: var(--space-2) 0 0 var(--space-4);
+}
+.cfwc-stack-branch::before, .cfwc-stack-branch::after {
+  content: ""; position: absolute; left: 0;
+}
+.cfwc-stack-branch::before { top: 0; bottom: 0; border-left: 1px solid var(--diagram-line); }
+.cfwc-stack-branch::after {
+  top: calc(50% + var(--space-2) / 2);
+  width: var(--space-4); border-top: 1px solid var(--diagram-line);
+}
+.cfwc-stack-branch:last-child::before { bottom: calc(50% - var(--space-2) / 2); }
+.cfwc-stack--reverse .cfwc-stack-children { margin-inline: 0 var(--space-4); }
+.cfwc-stack--reverse .cfwc-stack-branch { padding: 0 var(--space-4) var(--space-2) 0; }
+.cfwc-stack--reverse .cfwc-stack-branch::before,
+.cfwc-stack--reverse .cfwc-stack-branch::after { left: auto; right: 0; }
+.cfwc-stack--reverse .cfwc-stack-branch::before { bottom: 0; }
+.cfwc-stack--reverse .cfwc-stack-branch::after,
+.cfwc-stack--reverse .cfwc-stack-branch:first-child::before { top: calc(50% - var(--space-2) / 2); }
 
 /* ---- same answer, different supports // three routes, one answer ---- */
-.cfwc-supports { display: grid; grid-template-columns: 78px 26px minmax(0, 1fr) 30px 64px; grid-template-rows: repeat(3, 1fr); row-gap: var(--space-3); align-items: center; }
+.cfwc-supports { display: grid; grid-template-columns: minmax(72px, 0.65fr) minmax(28px, 0.32fr) minmax(0, 2fr) minmax(28px, 0.32fr) minmax(56px, 0.55fr); grid-template-rows: repeat(3, 1fr); row-gap: var(--space-3); align-items: center; }
 .cfwc-supports-problem { grid-column: 1; grid-row: 1 / 4; text-align: center; justify-content: center; min-height: 84px; padding: var(--space-2) var(--space-1); white-space: nowrap; }
 .cfwc-supports-answer  { grid-column: 5; grid-row: 1 / 4; text-align: center; justify-content: center; min-height: 84px; padding: var(--space-2) var(--space-1); }
 .cfwc-supports-route   { grid-column: 3; align-self: stretch; }
-/* guide page, a figure narrower than this composition needs (348 px, the width at which each route's
-   longest word still fits its box): the three routes stack, indented, between the problem and the answer,
-   and the fan of connectors, which would no longer meet the boxes, is not drawn. Text, roles and boxes
-   are unchanged. */
-@container cfwfig (max-width: 347.98px) {
-  .cfwc-supports { display: flex; flex-direction: column; gap: var(--space-3); }
+.cfwc-route-label { display: none; }
+@container cfwfig (max-width: 416px) {
+  .cfwc-supports { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-2); }
   .cfwc-supports > .cfwc-supports-problem,
   .cfwc-supports > .cfwc-supports-answer { min-height: 0; }
-  .cfwc-supports > .cfwc-supports-route { margin-left: var(--space-4); }
+  .cfwc-route-label { display: block; margin-inline-start: var(--space-4); }
+  .cfwc-supports > .cfwc-supports-route { margin-inline-start: var(--space-4); }
   .cfwc-supports > .cfwc-svg { display: none; }
+}
+
+/* ---- which competence are we assessing // three boundaries ---- */
+.cfwc-boundaries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.cfwc-boundaries > li { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); text-align: center; }
+.cfwc-boundaries > li > * { margin: 0; }
+.cfwc-mini { display: block; width: 100%; max-width: 104px; height: auto; }
+.cfwc-key { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-4); margin: 0; padding: 0; list-style: none; }
+.cfwc-key > li { display: flex; align-items: center; gap: var(--space-2); }
+.cfwc-key > li > * { margin: 0; }
+.cfwc-key svg { display: block; flex: none; }
+@container cfwfig (max-width: 336px) {
+  .cfwc-boundaries { grid-template-columns: minmax(0, 1fr); }
+  .cfwc-boundaries > li {
+    display: grid;
+    grid-template-columns: min(36%, 104px) minmax(0, 1fr);
+    text-align: start;
+  }
 }
 
 /* ---- what can you do with the idea // an idea + four probes ---- */
@@ -68,16 +85,38 @@
 .cfwc-probes-center { grid-column: 1 / -1; justify-self: center; padding: var(--space-2) var(--space-5); border-radius: var(--radius-pill); }
 .cfwc-probes .cfwc-box { text-align: center; justify-content: center; padding-inline: var(--space-2); }   /* the longest word fits the equal column */
 
+@container cfwfig (max-width: 300px) {
+  .cfwfig--article .cfwfig-plate { padding-inline: var(--space-2); }
+  .cfwc-probes { column-gap: var(--space-2); }
+  .cfwc-probes .cfwc-box, .cfwc-interface .cfwc-interface-center { padding-inline: var(--space-1); }
+  .cfwc-probes .cfwc-probes-center { padding-inline: var(--space-3); }
+}
+
 /* ---- which unit now, which continuation later // two views ---- */
+.cfwc-views { display: grid; gap: var(--space-5); }
+@container cfwfig (min-width: 624px) {
+  .cfwc-views { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .cfwc-view { display: flex; flex-direction: column; gap: var(--space-2); }
 .cfwc-view > p { margin: 0; }
-.cfwc-scene { position: relative; height: 108px; }
-.cfwc-el { position: absolute; z-index: 1; margin: 0; padding: 2px var(--space-2); border-width: 1px; border-style: solid; border-radius: var(--radius-xs); }   /* neutral fill */
+.cfwc-scene {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3);
+  align-items: center; min-height: 108px;
+}
+.cfwc-el {
+  justify-self: start; width: max-content; max-width: 100%; margin: 0;
+  padding: 2px var(--space-2); border-width: 1px; border-style: solid; border-radius: var(--radius-xs);
+}
 .cfwc-el[data-shape="round"] { border-radius: var(--radius-pill); }
-.cfwc-unit { position: absolute; border: 1.5px dashed var(--fg-1); border-radius: var(--radius-lg); }
+.cfwc-unit {
+  display: grid; grid-template-columns: auto auto; justify-content: space-around; align-items: center;
+  gap: var(--space-2); padding: var(--space-3) var(--space-1);
+  border: 1.5px dashed var(--fg-1); border-radius: var(--radius-lg);
+}
+.cfwc-unit > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
 .cfwc-asks { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
 .cfwc-asks > li { margin: 0; }
-.cfwc-span { display: grid; grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr); align-items: center; }
+.cfwc-span { display: grid; grid-template-columns: minmax(0, 1fr) minmax(1.75rem, 0.4fr) minmax(0, 1fr); align-items: center; }
 .cfwc-cluster-shapes { position: relative; z-index: 1; justify-self: center; display: flex; gap: var(--space-2); padding: var(--space-3); border: 1.5px dashed var(--fg-2); border-radius: var(--radius-md); }
 .cfwc-shape { display: block; width: 16px; height: 16px; border-width: 1.5px; border-style: solid; }   /* neutral fill */
 .cfwc-shape[data-shape="circle"] { border-radius: 50%; }
@@ -95,12 +134,15 @@
 .cfwc-chain-head { grid-column: 2; margin: 0; }
 .cfwc-chain-gap { grid-column: 1; height: 44px; }
 .cfwc-chain-ex { grid-column: 2; margin: 0; }
+@container cfwfig (max-width: 336px) {
+  .cfwc-chain-head { grid-column: 1 / -1; margin-bottom: var(--space-2); }
+}
 
 /* ---- one interface, five claims ----
    The parent sits in the THIRD child's row ("I want to continue"), centered in it, so
    centerY(parent) = centerY(third child) whatever the five children wrap to. Centering it on the
    whole stack instead would drift from the third child when the children wrap unequally. */
-.cfwc-interface { display: grid; grid-template-columns: 104px 30px minmax(0, 1fr); row-gap: var(--space-2); align-items: center; }
+.cfwc-interface { display: grid; grid-template-columns: minmax(80px, 1fr) minmax(24px, 0.45fr) minmax(0, 2.1fr); row-gap: var(--space-2); align-items: center; }
 .cfwc-interface-center { grid-column: 1; grid-row: 3; align-self: center; text-align: center; padding: var(--space-3) var(--space-2); border-radius: var(--radius-md); }
 .cfwc-interface-claim { grid-column: 3; border-radius: var(--radius-md); }
 /* one interface: a word longer than its box's line breaks inside the box instead of crossing its border;
@@ -113,6 +155,7 @@
 .cfwc-fields-labels { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
 .cfwc-fields-labels > p { margin: 0; }
 .cfwc-fields-labels > p:last-child { text-align: end; }
+.cfwc-venn, .cfwc-fields-labels { width: 100%; max-width: 480px; margin-inline: auto; }
 .cfwc-venn { position: relative; }
 .cfwc-venn > svg { display: block; width: 100%; height: auto; }
 .cfwc-venn > p { position: absolute; margin: 0; transform: translate(-50%, -50%); text-align: center; white-space: nowrap; }
@@ -155,11 +198,10 @@
 .cfwa-key-down { flex-basis: 100%; }
 .cfwa-key .cfwfig-fn-neutral-swatch { width: var(--surface-marker-size-lg); height: var(--surface-marker-size-lg); border-width: 1.5px; border-style: solid; border-radius: var(--radius-xs); }   /* the downstream part's neutral fill */
 
-/* ---- guide page: each article composition at its own figure width (the composition width less two
-   16 px pads), so the guide shows it unchanged: 358 px, or 288 px for a 320 px composition ---- */
-.cfw-guide-section > .cfwfig--article { max-width: 358px; }
-.cfw-guide-section > .cfwfig--article.cfwfig--w320 { max-width: 288px; }
-/* guide page, a column narrower than 288 px: each figure takes up to 16 px of the shell's inline
-   padding on each side, so a 320 px composition keeps its 288 px figure box, its stacks unscaled,
-   and every figure frame sits on the same edges. Zero wherever the column is 288 px or wider. */
-.cfw-guide-section > .cfwfig { margin-inline: clamp(calc(-1 * var(--space-4)), calc((100% - 288px) / 2), 0px); }
+/* Sparse drawings use a readable measure on a wide page. Below it their
+   grid tracks and labels follow the available column. */
+.cfwc-probes, .cfwc-chain, .cfwc-interface {
+  width: 100%; max-width: 576px; margin-inline: auto;
+}
+.cfwc-supports { width: 100%; max-width: 672px; margin-inline: auto; }
+.cfwc-views { width: 100%; }

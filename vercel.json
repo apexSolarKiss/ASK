@@ -3,6 +3,8 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/apex-solar-kiss/consciousness-free-will/guides", "destination": "/apex-solar-kiss/consciousness-free-will/figures", "permanent": true },
+    { "source": "/apex-solar-kiss/consciousness-free-will/diagrams", "destination": "/apex-solar-kiss/consciousness-free-will/figures", "permanent": true },
     { "source": "/asymptotic", "destination": "/asymptotic-system-key", "permanent": true },
     { "source": "/asymptotic/:path*", "destination": "/asymptotic-system-key/:path*", "permanent": true }
   ],
