@@ -55,7 +55,7 @@ creates no exemption for ordinary non-home content pages.
 
 The route root, `/apex-solar-kiss/consciousness-free-will/`, is an **ordinary
 conclusions shell page**: it adopts `surface-shell` and the shell's navigation
-like every other subpage, and links to the map and to the full collection at
+like every other subpage, and links to the Radial map, Recorded relationships and the full collection at
 `figures/`. Three essay figures also appear beside the passages they illustrate. It carries three distinct
 things — a structured survey over that atlas, a separately labelled ASK-authored
 conclusion derived from the operator-side family hub, and a separately labelled
@@ -202,6 +202,7 @@ apex-solar-kiss/design/{voltaire,rqwst,bonami,cryptoeats,nisei,systamental}/  de
 apex-solar-kiss/consciousness-free-will/  CFW conclusions — the structured survey over the typed relation atlas, a distinct ASK-authored conclusion + an ASK prospective axis; an ordinary shell page
 apex-solar-kiss/consciousness-free-will/figures/  the complete collection of 12 essay figures, grouped by essay, with one worked example; the conclusions page imports three of these same figures at their corresponding passages
 apex-solar-kiss/consciousness-free-will/guides/  stable asset URLs for both pages; the former page address redirects to Figures. ASK owns the responsive geometry and connector code. The figures use the pinned diagram-static-H stylesheet (diagrams.css) for node type and line and surface-treatments.css for neutral entity fill. Only the worked example uses three-functions.css, vendored at the CFW root
+apex-solar-kiss/consciousness-free-will/relationships/  Recorded relationships — the interactive network pattern inside the ordinary shell. The route reads the released atlas and two saved layouts. Run its build.cjs --check before publishing an atlas update.
 apex-solar-kiss/consciousness-free-will/map/  the interactive CFW mind map — the one named full-viewport interactive-application exception to the shell; drawn by the design-system interactive radial pattern (diagram-interactive-radial: its stylesheet, modules, pointer controller and fit helper diagrams-fit.js) with spectral-state.css, all vendored in the route folder from design-system-ASK, pinned + byte-identical; the map's own code is cfw-map-adapter.js, cfw-map.js and cfw-map.css
 apex-solar-kiss/sociedade/  sociedade mecânica de futebol — an earlier collaborative project (2022), outside the design portfolio; ASK's personal series from it, sociedadeMecanicaASK, is a section of the asymptotic system key page
 askproduktion/        native creative-production subpage (Track A.1)
@@ -231,7 +232,8 @@ The shared page chrome is owned upstream, not here. The CFW map named above is
 the one full-viewport application exception to that chrome, and it vendors the
 design-system interactive radial pattern that draws it,
 `diagram-interactive-radial`, and one further primitive, `spectral-state.css`,
-on the same terms. Both CFW reading pages use the pinned `diagram-static-H` stylesheet for
+on the same terms. The Recorded relationships page vendors the three runtime files of
+`diagram-interactive-network` and supplies its own adapter. The conclusions and Figures pages use the pinned `diagram-static-H` stylesheet for
 their essay figures. The worked example on Figures also uses the pinned
 `three-functions.css` primitive. ASK owns the compositions.
 

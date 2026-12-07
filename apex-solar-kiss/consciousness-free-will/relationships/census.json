@@ -1,0 +1,450 @@
+{
+  "atlasSHA256": "934985209cc35f21b7efd71d242f66f453c780857dd4c51a9f594237e1457639",
+  "bases": {
+    "expanded": {
+      "all": {
+        "componentSizes": [
+          519,
+          18,
+          5,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "componentsMixingNonHubPrimaryRegions": 1,
+        "linkedPrimary": 378,
+        "linkedSources": 218,
+        "pairSetSHA256": "76ffc18fe073fe80daae13fb4afb93278d6d41f1251b3e47b1ae6451a30f7732",
+        "pairs": 997,
+        "rows": 1102,
+        "sourcesOutsidePlacementPopulation": 0,
+        "unlinkedPrimary": 170,
+        "unlinkedSources": 289
+      },
+      "controls": {
+        "namedDegrees": {
+          "CFW-N-121": 2,
+          "CFW-N-272": 3,
+          "CFW-Q-001": 87,
+          "CFW-S-232": 46,
+          "CFW-T-020": 0
+        },
+        "openingPairs": 11,
+        "openingRows": 12
+      },
+      "geometry": {
+        "bounds": [
+          0.0,
+          0.0,
+          2489.836,
+          2156.942
+        ],
+        "components": [
+          {
+            "changedStartSeed": {
+              "relativeDistanceRMSE": 0.26954,
+              "seed": 71,
+              "top5EuclideanNeighborsMeanRetention": 0.4274,
+              "top5EuclideanNeighborsRetentionAt": {
+                "CFW-C-001": 0.4,
+                "CFW-N-272": 0.8,
+                "CFW-Q-001": 0.2,
+                "CFW-S-232": 1.0
+              }
+            },
+            "firstID": "CFW-A-001",
+            "relativeDistanceRMSE": 0.27174,
+            "size": 519
+          },
+          {
+            "firstID": "CFW-N-395",
+            "relativeDistanceRMSE": 0.21443,
+            "size": 18
+          },
+          {
+            "firstID": "CFW-N-268",
+            "relativeDistanceRMSE": 0.0646,
+            "size": 5
+          },
+          {
+            "firstID": "CFW-N-386",
+            "relativeDistanceRMSE": 0.3501,
+            "size": 4
+          },
+          {
+            "firstID": "CFW-N-121",
+            "relativeDistanceRMSE": 0.00618,
+            "size": 3
+          },
+          {
+            "firstID": "CFW-N-378",
+            "relativeDistanceRMSE": 0.00618,
+            "size": 3
+          },
+          {
+            "firstID": "CFW-N-380",
+            "relativeDistanceRMSE": 0.00531,
+            "size": 3
+          },
+          {
+            "firstID": "CFW-N-381",
+            "relativeDistanceRMSE": 0.00618,
+            "size": 3
+          },
+          {
+            "firstID": "CFW-N-388",
+            "relativeDistanceRMSE": 0.00618,
+            "size": 3
+          },
+          {
+            "firstID": "CFW-N-393",
+            "relativeDistanceRMSE": 0.00531,
+            "size": 3
+          },
+          {
+            "firstID": "CFW-N-402",
+            "relativeDistanceRMSE": 0.00618,
+            "size": 3
+          },
+          {
+            "firstID": "CFW-N-407",
+            "relativeDistanceRMSE": 0.00531,
+            "size": 3
+          },
+          {
+            "firstID": "CFW-C-008",
+            "relativeDistanceRMSE": 0.0,
+            "size": 2
+          },
+          {
+            "firstID": "CFW-N-241",
+            "relativeDistanceRMSE": 0.0,
+            "size": 2
+          },
+          {
+            "firstID": "CFW-N-300",
+            "relativeDistanceRMSE": 0.0,
+            "size": 2
+          },
+          {
+            "firstID": "CFW-N-347",
+            "relativeDistanceRMSE": 0.0,
+            "size": 2
+          },
+          {
+            "firstID": "CFW-N-379",
+            "relativeDistanceRMSE": 0.0,
+            "size": 2
+          },
+          {
+            "firstID": "CFW-N-385",
+            "relativeDistanceRMSE": 0.0,
+            "size": 2
+          },
+          {
+            "firstID": "CFW-N-389",
+            "relativeDistanceRMSE": 0.0,
+            "size": 2
+          },
+          {
+            "firstID": "CFW-N-390",
+            "relativeDistanceRMSE": 0.0,
+            "size": 2
+          },
+          {
+            "firstID": "CFW-N-391",
+            "relativeDistanceRMSE": 0.0,
+            "size": 2
+          },
+          {
+            "firstID": "CFW-N-392",
+            "relativeDistanceRMSE": 0.0,
+            "size": 2
+          },
+          {
+            "firstID": "CFW-N-401",
+            "relativeDistanceRMSE": 0.0,
+            "size": 2
+          },
+          {
+            "firstID": "CFW-N-403",
+            "relativeDistanceRMSE": 0.0,
+            "size": 2
+          },
+          {
+            "firstID": "CFW-N-410",
+            "relativeDistanceRMSE": 0.0,
+            "size": 2
+          }
+        ],
+        "edgeLengthHopUnitsP05MedianP95": [
+          0.44421,
+          1.17993,
+          1.62868
+        ],
+        "nodeCenterPairsBelowFiveCanvasUnits": 0,
+        "nonsemanticGap": 110.0,
+        "properCrossingsIfAllUniquePairsDrawn": 3082,
+        "relativeDistanceRMSE": 0.27163,
+        "unitsPerGraphHop": 100,
+        "withinComponentPairDistances": 134627
+      },
+      "questionsSuppressed": {
+        "componentSizes": [
+          327,
+          23,
+          18,
+          14,
+          7,
+          7,
+          5,
+          5,
+          5,
+          5,
+          5,
+          4,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "componentsMixingNonHubPrimaryRegions": 0,
+        "linkedPrimary": 370,
+        "linkedSources": 187,
+        "pairSetSHA256": "b8c51eec9ff594ece47597e23888fd32896f106da28ba327633d6ff3295fe53d",
+        "pairs": 754,
+        "rows": 854,
+        "sourcesOutsidePlacementPopulation": 0,
+        "unlinkedPrimary": 178,
+        "unlinkedSources": 320
+      },
+      "registeredOnly": {
+        "componentSizes": [
+          6,
+          2,
+          2,
+          2
+        ],
+        "componentsMixingNonHubPrimaryRegions": 0,
+        "linkedPrimary": 12,
+        "linkedSources": 0,
+        "pairSetSHA256": "fb29e98df5cf57df86194ff9fde30c9f71b44b1324446beffa95a78280eb2382",
+        "pairs": 8,
+        "rows": 8,
+        "sourcesOutsidePlacementPopulation": 0,
+        "unlinkedPrimary": 536,
+        "unlinkedSources": 507
+      }
+    },
+    "primary": {
+      "all": {
+        "componentSizes": [
+          124,
+          2
+        ],
+        "componentsMixingNonHubPrimaryRegions": 1,
+        "linkedPrimary": 126,
+        "linkedSources": 0,
+        "pairSetSHA256": "1eeec6c20a97dcb769e3981a3dd7f395ea4fbfd55d138a49def7b3d544a6397a",
+        "pairs": 212,
+        "rows": 217,
+        "sourcesOutsidePlacementPopulation": 507,
+        "unlinkedPrimary": 422,
+        "unlinkedSources": null
+      },
+      "controls": {
+        "namedDegrees": {
+          "CFW-N-121": 0,
+          "CFW-N-272": 0,
+          "CFW-Q-001": 51,
+          "CFW-S-232": 0,
+          "CFW-T-020": 0
+        },
+        "openingPairs": 11,
+        "openingRows": 12
+      },
+      "geometry": {
+        "bounds": [
+          0.0,
+          0.0,
+          944.468,
+          638.71
+        ],
+        "components": [
+          {
+            "changedStartSeed": {
+              "relativeDistanceRMSE": 0.325,
+              "seed": 71,
+              "top5EuclideanNeighborsMeanRetention": 0.3984,
+              "top5EuclideanNeighborsRetentionAt": {
+                "CFW-C-001": 0.0,
+                "CFW-Q-001": 0.8
+              }
+            },
+            "firstID": "CFW-A-001",
+            "relativeDistanceRMSE": 0.32346,
+            "size": 124
+          },
+          {
+            "firstID": "CFW-C-008",
+            "relativeDistanceRMSE": 0.0,
+            "size": 2
+          }
+        ],
+        "edgeLengthHopUnitsP05MedianP95": [
+          0.54706,
+          1.20554,
+          1.81156
+        ],
+        "nodeCenterPairsBelowFiveCanvasUnits": 0,
+        "nonsemanticGap": 110.0,
+        "properCrossingsIfAllUniquePairsDrawn": 557,
+        "relativeDistanceRMSE": 0.32344,
+        "unitsPerGraphHop": 100,
+        "withinComponentPairDistances": 7627
+      },
+      "questionsSuppressed": {
+        "componentSizes": [
+          23,
+          5,
+          5,
+          4,
+          4,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "componentsMixingNonHubPrimaryRegions": 0,
+        "linkedPrimary": 96,
+        "linkedSources": 0,
+        "pairSetSHA256": "021ea8de09904638636c277c8558a47652915b3e970c1572bea11429bc1f8111",
+        "pairs": 68,
+        "rows": 68,
+        "sourcesOutsidePlacementPopulation": 507,
+        "unlinkedPrimary": 452,
+        "unlinkedSources": null
+      },
+      "registeredOnly": {
+        "componentSizes": [
+          6,
+          2,
+          2,
+          2
+        ],
+        "componentsMixingNonHubPrimaryRegions": 0,
+        "linkedPrimary": 12,
+        "linkedSources": 0,
+        "pairSetSHA256": "fb29e98df5cf57df86194ff9fde30c9f71b44b1324446beffa95a78280eb2382",
+        "pairs": 8,
+        "rows": 8,
+        "sourcesOutsidePlacementPopulation": 507,
+        "unlinkedPrimary": 536,
+        "unlinkedSources": null
+      }
+    }
+  },
+  "familyGeneration": "v33",
+  "planes": {
+    "primaryRecorded": 209,
+    "primaryToSource": 786,
+    "recorded": 1094,
+    "registered": 8,
+    "sourceToPrimary": 99,
+    "sourceToSource": 0,
+    "unedged": 11
+  },
+  "population": {
+    "primary": 548,
+    "sources": 507,
+    "total": 1055
+  }
+}
