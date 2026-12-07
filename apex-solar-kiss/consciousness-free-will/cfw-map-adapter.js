@@ -42,7 +42,7 @@
   var A = root.CFW_ATLAS;
   if (!A || !Array.isArray(A.objects)) throw new Error('cfw-map: the published payload (atlas-data.public.js) is not loaded');
 
-  /* the plate's stamp: the application bar's release stamp, as the page shows it (uppercase there) */
+  /* the exported plate carries the map toolbar’s release and generation */
   var STAMP = 'RELEASE 1.9 STRUCTURED SURVEY // FAMILY GENERATION V33';
 
   /* ------------------------------------------------------------ the tables -- */
@@ -328,7 +328,7 @@
     name: 'inspector',
     controls: { collapse: 'collapse the inspector', expand: 'expand the inspector' },
     idle: 'Hover a concept to preview it. Click to lock. Evidence owners, quotation fidelity and authority detail ' +
-          'resolve here \u2014 never in hue, and never in position.\n\nUse atlas in the top bar to search all ' +
+          'resolve here \u2014 never in hue, and never in position.\n\nUse atlas in the map toolbar to search all ' +
           n(A.objects.length) + ' objects by name or exact identifier, or to bound the map to a section.',
     back: '\u2190 back to {label}',
     backMax: 52,

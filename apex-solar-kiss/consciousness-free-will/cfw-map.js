@@ -13,7 +13,7 @@
 
    ARRIVAL FOCUS. A link lands the reader on the panel it opened, as the map always has: once the
    target the address names has actually opened, a placed object selected or an evidence owner's
-   record shown, focus moves to the inspector, without scrolling and without moving the camera. Only
+   record shown, focus moves to the inspector and the page reveals it in the viewport. Only
    an arrival does this: the first, which the pattern makes while it mounts, and every later one,
    from a changed address or from history. An empty, malformed or unknown address, an ordinary
    anchor, and every selection, hover, render or resize leave focus where it is.
@@ -58,7 +58,8 @@
   }
   function land(id) {
     if (!inspector || !opened(id)) return;
-    try { inspector.focus({ preventScroll: true }); } catch (e) { inspector.focus(); }
+    inspector.focus({ preventScroll: true });
+    inspector.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
   var initial = map.report().arrival;                  /* made while the pattern mounted */
   if (initial) land(initial.id);

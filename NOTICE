@@ -190,21 +190,12 @@ keeps its own composition and does not consume the shell or its runtime, though
 it does consume the panel and compact-action visual rules — its footer
 destinations are compact actions like every other footer on the site.
 
-One further page is a named exception: the CFW mind map at
-apex-solar-kiss/consciousness-free-will/map/ is a fixed full-viewport
-interactive application, not a scrolling document, and does not consume the
-shell. It carries ASK Tier 3 in its application bar and follows the
-design-system interactive-diagram family grammar. It is drawn by the vendored
-interactive radial pattern, whose panels, inspector and controls are the
-pattern's: its inspector's collapse control, and the About and Legend triggers
-used where the canvas cannot hold its caption and legend open, take the
-disclosure grammar of surface-treatments.css, loaded after surface-panel.css as
-that rule requires. The map adopts neither the document register nor its
-overflow helper. The exception is specific to
-that page: the CFW conclusions at apex-solar-kiss/consciousness-free-will/ and
-the CFW Figures page at apex-solar-kiss/consciousness-free-will/figures/ are
-ordinary shell pages and consume the shell and its navigation runtime, as
-every other non-home content page continues to do.
+The four CFW pages consume surface-shell and its navigation runtime. The
+Radial map mounts the vendored interactive radial pattern in the shell's main
+payload. Its panels, inspector, atlas, theme and export controls come from the
+radial pattern. The inspector, About and Legend controls use the disclosure
+grammar of surface-treatments.css, loaded after surface-panel.css. ASK supplies
+the page composition, mark, destinations, release stamp and atlas content.
 
 When this site and design-system-ASK disagree on a foundation value, on the
 shell, or on a vendored visual rule, the canonical design-system-ASK file
