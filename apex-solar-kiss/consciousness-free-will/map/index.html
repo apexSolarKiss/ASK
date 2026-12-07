@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>map // consciousness + free will // A-S-K.studio</title>
+  <title>consciousness + free will // radial map // A-S-K.studio</title>
   <meta name="description" content="Consciousness + free will — the interactive mind map over a typed relation atlas. Release 1.9: 548 primary objects, 507 evidence owners, and the governed relations between them. The conclusions are a separate page.">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://a-s-k.studio/apex-solar-kiss/consciousness-free-will/map">
-  <meta property="og:title" content="consciousness + free will // the mind map">
+  <meta property="og:title" content="consciousness + free will // radial map">
   <meta property="og:description" content="The interactive mind map over a typed relation atlas. Release 1.9 — 548 primary objects, 507 evidence owners, and the governed relations between them.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://a-s-k.studio/apex-solar-kiss/consciousness-free-will/map">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="Consciousness + Free Will mind map // structured survey + ASK conclusion">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://a-s-k.studio/apex-solar-kiss/consciousness-free-will/social-preview-v4.png">
-  <meta name="twitter:title" content="consciousness + free will // the mind map">
+  <meta name="twitter:title" content="consciousness + free will // radial map">
   <meta name="twitter:description" content="The interactive mind map over a typed relation atlas. Release 1.9 — 548 primary objects, 507 evidence owners, and the governed relations between them.">
   <!-- Foundations come from the ASK root, already vendored there from design-system-ASK; this
        route adds NO second copy of the tokens, the fonts or the surface rules. The map is drawn by
@@ -67,15 +67,17 @@
   </header>
   <hr class="surface-rule">
   <main class="surface-payload">
-    <nav aria-label="Companion map">
-      <p><a data-cfw-companion class="surface-action surface-action--secondary" href="/apex-solar-kiss/consciousness-free-will/relationships">Recorded relationships</a></p>
+    <nav class="cfw-view-links" aria-label="CFW views">
+      <a data-cfw-companion class="surface-action surface-action--secondary" href="/apex-solar-kiss/consciousness-free-will/relationships">Recorded relationships</a>
+      <a class="surface-action surface-action--secondary" href="/apex-solar-kiss/consciousness-free-will">Conclusions</a>
     </nav>
+    <h2 id="viewtitle" class="cfw-map-title">Radial map</h2>
     <div class="cfw-radial-tools" role="group" aria-label="Radial map tools">
       <div data-radial-slot="actions"></div>
       <p class="cfw-radial-stamp">Release 1.9 // structured survey // family generation v33</p>
     </div>
     <div class="cfw-radial-workspace">
-      <section class="radial-canvas" id="canvaswrap" aria-label="Radial map" tabindex="-1" data-radial-slot="canvas">
+      <section class="radial-canvas" id="canvaswrap" aria-labelledby="viewtitle" tabindex="-1" data-radial-slot="canvas">
         <p class="radial-sr-only">The mind map is a visual projection. Every object it draws is
         reachable in text: use the atlas control to search all 1,055 objects by name or by
         exact identifier, and the inspector reports the selected object in full. A search result

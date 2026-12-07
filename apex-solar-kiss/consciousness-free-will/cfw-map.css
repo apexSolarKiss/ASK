@@ -1,3 +1,19 @@
+.cfw-view-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-end: var(--space-4);
+}
+.network-viewer .view-bar + .workspace {
+  margin-block-start: var(--space-4);
+}
+.cfw-map-title {
+  margin-block-end: var(--space-3);
+}
+@media (max-width: 820px) {
+  .cfw-map-title { font-size: var(--fs-h3); }
+}
+
 /* The shell supplies page identity and navigation. Each themed image also
    occupies the radial export slot for the ASK mark displayed on the page. */
 .surface-mark [data-radial-slot] > img {
@@ -22,7 +38,7 @@
 }
 .cfw-radial-tools {
   justify-content: space-between;
-  padding-block: var(--space-3);
+  padding-block-end: var(--space-3);
   border-block-end: 1px solid var(--line-1);
 }
 .cfw-radial-stamp {

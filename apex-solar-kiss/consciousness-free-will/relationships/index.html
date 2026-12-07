@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="/surface-treatments.css">
   <link rel="stylesheet" href="/apex-solar-kiss/consciousness-free-will/spectral-state.css">
   <link rel="stylesheet" href="/apex-solar-kiss/consciousness-free-will/relationships/network.css">
+  <link rel="stylesheet" href="/apex-solar-kiss/consciousness-free-will/cfw-map.css">
 </head>
 <body class="network-viewer">
 <div class="surface">
@@ -47,14 +48,16 @@
   </header>
   <hr class="surface-rule">
   <main class="surface-payload">
-    <nav aria-label="Companion map">
-      <p><a data-cfw-companion class="surface-action surface-action--secondary" href="/apex-solar-kiss/consciousness-free-will/map">Radial map</a></p>
+    <nav class="cfw-view-links" aria-label="CFW views">
+      <a data-cfw-companion class="surface-action surface-action--secondary" href="/apex-solar-kiss/consciousness-free-will/map">Radial map</a>
+      <a class="surface-action surface-action--secondary" href="/apex-solar-kiss/consciousness-free-will">Conclusions</a>
     </nav>
     <section aria-labelledby="viewtitle">
+      <h2 id="viewtitle" class="cfw-map-title">Recorded relationships</h2>
       <noscript><p>Enable JavaScript to explore the relationship map and its records.</p></noscript>
       <div class="field-heading">
         <div class="field-title">
-          <h2 id="viewtitle">Whole map</h2>
+          <span id="reading-context" class="count">Whole map</span>
           <p class="field-count" id="viewkind"></p>
         </div>
         <div class="field-controls">
@@ -85,7 +88,7 @@
         <section class="field" aria-label="Map and relationship list">
           <div id="source-arrival"></div>
           <div id="drawing">
-            <svg id="graph" role="group" aria-label="Relationship map"></svg>
+            <svg id="graph" role="group" aria-label="Recorded relationships"></svg>
             <div class="map-foot">
               <div class="zoom" role="group" aria-label="Map camera">
                 <button class="surface-action" id="smaller" aria-label="Zoom out">−</button>
