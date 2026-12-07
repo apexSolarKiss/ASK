@@ -1,0 +1,22 @@
+name: CFW relationship release
+
+on:
+  pull_request:
+    paths:
+      - 'apex-solar-kiss/consciousness-free-will/atlas-data.public.js'
+      - 'apex-solar-kiss/consciousness-free-will/cfw-map-adapter.js'
+      - 'apex-solar-kiss/consciousness-free-will/relationships/**'
+      - '.github/workflows/cfw-relationship-release.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Verify atlas, saved layouts and qualifications
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: node apex-solar-kiss/consciousness-free-will/relationships/build.cjs --check

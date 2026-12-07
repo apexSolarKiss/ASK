@@ -4,7 +4,7 @@ Copyright 2026 Andrew S Klug // ASK
 The ASK meta-brand public landing site — a reference implementation of the
 ASK design family.
 
-This product vendors foundations, two patterns and the stylesheet of a third,
+This product vendors foundations, three patterns and the stylesheet of a fourth,
 six visual rules with one optional helper, the spectral-state primitive the CFW
 mind map carries, the Three Functions primitive the CFW Figures page carries,
 and the canonical browser-icon set from design-system-ASK
@@ -42,6 +42,12 @@ and the canonical browser-icon set from design-system-ASK
                                  The map's adapter, instance and page layer
                                  (cfw-map-adapter.js, cfw-map.js, cfw-map.css)
                                  are this site's code, not vendored
+  - diagram-interactive-network — the recorded-relationship viewer in
+                                 apex-solar-kiss/consciousness-free-will/relationships/.
+                                 network-map.js, network-view.js and network.css
+                                 are verbatim copies of the design-system-ASK
+                                 pattern. ASK supplies the atlas adapter,
+                                 qualifications, layouts and reading presets.
   - three-functions.css        — the Three Functions primitive, vendored as a
                                  pinned byte-identical copy and not modified
                                  here, in apex-solar-kiss/consciousness-free-will/.
@@ -66,7 +72,8 @@ and the canonical browser-icon set from design-system-ASK
                                  cfw-figure-native.css,
                                  cfw-figure-compositions.css,
                                  cfw-figure-links.js) are this site's code
-  - surface-action.css         — the shared compact-action visual contract,
+  - surface-action.css         — the shared compact action and choice contract
+                                 from design-system-ASK revision 88bf7400,
                                  vendored as a pinned byte-identical copy and
                                  not modified here. It owns the base surface,
                                  foreground, border, geometry and interaction;

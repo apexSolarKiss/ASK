@@ -46,6 +46,10 @@ existing closing destinations
 
 Editorial prominence does not create a new technical hierarchy. AP is the current flagship; the supporting repositories remain independently owned reusable systems, and UO remains other active work. Menus retain the complete sibling inventory. No route, project status, design-system tier or brand assignment changes with this positioning update.
 
+## CFW atlas routes
+
+The conclusions and Figures pages link to both views of the released atlas. The **Radial map** at `/apex-solar-kiss/consciousness-free-will/map` follows the authored hierarchy. **Recorded relationships** at `/apex-solar-kiss/consciousness-free-will/relationships` draws the released relationship rows at saved positions and opens on the whole field with sources. Its inspector can open the same record in the radial. Both use the atlas beside the conclusions page. When updating the atlas, run `node apex-solar-kiss/consciousness-free-will/relationships/build.cjs --check` and reconcile the layouts and census for that release.
+
 ## Authoring posture (Phase-2 decision, TBD)
 
 - Start **static-authored** (hand-written pages) for the easy-static bulk; introduce a generator only if/when volume warrants. Any generator/renderer is **ASK-repo-owned** (control-surface supplies requirements/templates only).
