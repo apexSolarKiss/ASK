@@ -39,6 +39,7 @@
        from here at all. -->
   <link rel="stylesheet" href="/colors_and_type.css">
   <link rel="stylesheet" href="/apex-solar-kiss/consciousness-free-will/spectral-state.css">
+  <link rel="stylesheet" href="/surface-shell.css">
   <link rel="stylesheet" href="/surface-panel.css">
   <link rel="stylesheet" href="/surface-treatments.css">
   <link rel="stylesheet" href="/surface-action.css">
@@ -47,84 +48,99 @@
   <link rel="stylesheet" href="/apex-solar-kiss/consciousness-free-will/diagrams-radial.css">
   <link rel="stylesheet" href="/apex-solar-kiss/consciousness-free-will/cfw-map.css">
 </head>
-<body class="radial-page">
-<!-- A skip link skips WITHIN this page. The map is the payload, so it targets the
-     map region — which opens with the text account of how the projection is reached
-     without the graph. It deliberately does NOT point at the conclusions: that is a
-     different route now, and a skip link that navigates away is not a skip link. -->
-<a class="radial-skip" href="#canvaswrap" id="skip">skip to the map</a>
-<div class="radial-shell" data-radial>
-
-  <header class="radial-bar">
-    <a class="mark" href="/" aria-label="Back to A-S-K.studio">
-      <span data-radial-slot="mark-light"><img src="/assets/logo-ASK-white.png" alt="" aria-hidden="true" width="2160" height="974"></span>
-      <span data-radial-slot="mark-dark"><img src="/assets/logo-ASK-lavender-ASK.png" alt="" aria-hidden="true" width="2160" height="974"></span>
-    </a>
-    <div class="title-block" data-radial-slot="title">
-      <h1 class="t">consciousness + free will</h1>
-      <p class="s">Radial map // typed relation atlas</p>
-    </div>
-    <div class="spacer"></div>
-    <!-- The bar's control group. The page links come first. The pattern adds the atlas
-         trigger, the two PNG controls and the theme control after them, in that order. -->
-    <div data-radial-slot="actions">
-      <a class="surface-action" href="/apex-solar-kiss/consciousness-free-will/">conclusions</a>
-      <a class="surface-action" href="/apex-solar-kiss/consciousness-free-will/relationships">Recorded relationships</a>
-    </div>
-    <div class="stamp">
-      <span class="k">release 1.9</span><br>
-      structured survey // family generation v33
+<body>
+<a class="radial-skip" href="#canvaswrap" id="skip">Skip to the map</a>
+<!-- The shell is the common radial host so the exporter can read the same
+     theme-matched mark as the navigation control. Only the canvas handles gestures. -->
+<div class="surface" data-radial>
+  <header class="surface-head">
+    <div class="surface-head-main">
+      <a class="surface-mark" href="/" aria-label="Back to A-S-K.studio">
+        <span class="surface-mark-light" data-radial-slot="mark-light"><img src="/assets/logo-ASK-white.png" alt="" aria-hidden="true" width="2160" height="974"></span>
+        <span class="surface-mark-dark" data-radial-slot="mark-dark"><img src="/assets/logo-ASK-lavender-ASK.png" alt="" aria-hidden="true" width="2160" height="974"></span>
+      </a>
+      <nav class="surface-breadcrumb" aria-label="Breadcrumb">
+        <h1 class="surface-title"><a class="org" href="/">ASK</a> <span class="sep" aria-hidden="true">//</span> <a href="/apex-solar-kiss">apex solar kiss</a> <span class="sep" aria-hidden="true">//</span> <a href="/apex-solar-kiss/consciousness-free-will">consciousness + free will</a> <span class="sep" aria-hidden="true">//</span> <span class="page" aria-current="page">radial map</span></h1>
+      </nav>
+      <p class="surface-lede">Explore the survey by region and branch, or use the atlas to find a record.</p>
     </div>
   </header>
-
-  <main class="radial-canvas" id="canvaswrap" tabindex="-1" data-radial-slot="canvas">
-    <p class="radial-sr-only">The mind map is a visual projection. Every object it draws is
-    reachable in text: use the atlas control to search all 1,055 objects by name or by
-    exact identifier, and the inspector reports the selected object in full. A search result
-    tagged object is a map object: choosing it selects it. A result tagged source is a source
-    record: it is not plotted, and choosing it opens its details in the inspector with nothing
-    selected.</p>
-    <div class="radial-stage" id="radial-stage" data-radial-slot="stage"></div>
-
-    <div class="radial-tick tl" aria-hidden="true"></div><div class="radial-tick tr" aria-hidden="true"></div>
-    <div class="radial-tick bl" aria-hidden="true"></div><div class="radial-tick br" aria-hidden="true"></div>
-
-    <!-- chrome the Fit reserves declares its edge; the pattern reads data-diagram-fit-edge -->
-    <div class="radial-hud radial-glass" data-radial-slot="hud" data-diagram-fit-edge="bottom">
-      <button type="button" data-radial-control="zoom-out">&minus;</button>
-      <span class="readout" data-radial-readout="zoom">100%</span>
-      <button type="button" data-radial-control="zoom-in">+</button>
-      <button type="button" data-radial-control="fit">&#10530;</button>
-      <span class="readout readout--tier" data-radial-readout="tier"></span>
-      <span class="readout readout--filter" data-radial-readout="filter" role="status"></span>
+  <hr class="surface-rule">
+  <main class="surface-payload">
+    <nav aria-label="Companion map">
+      <p><a data-cfw-companion class="surface-action surface-action--secondary" href="/apex-solar-kiss/consciousness-free-will/relationships">Recorded relationships</a></p>
+    </nav>
+    <div class="cfw-radial-tools" role="group" aria-label="Radial map tools">
+      <div data-radial-slot="actions"></div>
+      <p class="cfw-radial-stamp">Release 1.9 // structured survey // family generation v33</p>
     </div>
+    <div class="cfw-radial-workspace">
+      <section class="radial-canvas" id="canvaswrap" aria-label="Radial map" tabindex="-1" data-radial-slot="canvas">
+        <p class="radial-sr-only">The mind map is a visual projection. Every object it draws is
+        reachable in text: use the atlas control to search all 1,055 objects by name or by
+        exact identifier, and the inspector reports the selected object in full. A search result
+        tagged object is a map object: choosing it selects it. A result tagged source is a source
+        record: it is not plotted, and choosing it opens its details in the inspector with nothing
+        selected.</p>
+        <div class="radial-stage" id="radial-stage" data-radial-slot="stage"></div>
 
-    <div class="radial-inspector radial-glass" data-radial-slot="inspector"></div>
+        <div class="radial-tick tl" aria-hidden="true"></div><div class="radial-tick tr" aria-hidden="true"></div>
+        <div class="radial-tick bl" aria-hidden="true"></div><div class="radial-tick br" aria-hidden="true"></div>
 
-    <div class="radial-panel radial-glass" data-radial-slot="legend" data-diagram-fit-edge="right" role="note"
-         aria-label="map legend — color, line and shape encoding"></div>
+        <!-- chrome the Fit reserves declares its edge; the pattern reads data-diagram-fit-edge -->
+        <div class="radial-hud radial-glass" data-radial-slot="hud" data-diagram-fit-edge="bottom">
+          <button type="button" data-radial-control="zoom-out">&minus;</button>
+          <span class="readout" data-radial-readout="zoom">100%</span>
+          <button type="button" data-radial-control="zoom-in">+</button>
+          <button type="button" data-radial-control="fit">&#10530;</button>
+          <span class="readout readout--tier" data-radial-readout="tier"></span>
+          <span class="readout readout--filter" data-radial-readout="filter" role="status"></span>
+        </div>
 
-    <div class="radial-panel radial-glass" data-radial-slot="caption" data-diagram-fit-edge="bottom">
-      The mind map is the reading surface; the typed relation atlas is the machinery
-      underneath it.<br>
-      <b>What the geometry does not claim.</b> Radial distance encodes projection level
-      only; sector width encodes corpus weight only, never importance and never
-      authority; angular placement is compositional, and two sectors that touch carry
-      <b>no</b> relation to each other. Governed edges are the only relation lines on
-      this surface. A source record opened on its own frames each object it links to:
-      a link, not support or a ruling.<br>
-      <b>Level of detail is not filtering.</b> Zoom reveals concept names, then
-      identifiers; all 548 primary objects stay on the map. A filter is explicit, bounds
-      the map to a section, and reports its census. The 507 evidence owners are source
-      records: they open in the inspector from <b>atlas</b>, by name or identifier, and
-      never enter the graph.
+        <div class="radial-inspector radial-glass" data-radial-slot="inspector"></div>
+
+        <div class="radial-panel radial-glass" data-radial-slot="legend" data-diagram-fit-edge="right" role="note"
+             aria-label="map legend — color, line and shape encoding"></div>
+
+        <div class="radial-panel radial-glass" data-radial-slot="caption" data-diagram-fit-edge="bottom">
+          The mind map is the reading surface; the typed relation atlas is the machinery
+          underneath it.<br>
+          <b>What the geometry does not claim.</b> Radial distance encodes projection level
+          only; sector width encodes corpus weight only, never importance and never
+          authority; angular placement is compositional, and two sectors that touch carry
+          <b>no</b> relation to each other. Governed edges are the only relation lines on
+          this surface. A source record opened on its own frames each object it links to:
+          a link, not support or a ruling.<br>
+          <b>Level of detail is not filtering.</b> Zoom reveals concept names, then
+          identifiers; all 548 primary objects stay on the map. A filter is explicit, bounds
+          the map to a section, and reports its census. The 507 evidence owners are source
+          records: they open in the inspector from <b>atlas</b>, by name or identifier, and
+          never enter the graph.
+        </div>
+
+        <div class="radial-sr-only" data-radial-slot="live" aria-live="polite"></div>
+      </section>
     </div>
-
-    <div class="radial-sr-only" data-radial-slot="live" aria-live="polite"></div>
   </main>
-
+  <footer class="surface-footer">
+    <a class="surface-action surface-action--secondary" href="/apex-solar-kiss/consciousness-free-will">CFW conclusions</a>
+    <a class="surface-action surface-action--secondary" href="/apex-solar-kiss/consciousness-free-will/relationships">Recorded relationships</a>
+    <a class="surface-action surface-action--secondary" href="/">A-S-K.studio</a>
+  </footer>
+  <template class="surface-nav-source">
+    <ul class="surface-nav-local">
+      <li><a href="/apex-solar-kiss/consciousness-free-will">Conclusions</a></li>
+      <li><a href="/apex-solar-kiss/consciousness-free-will/figures">Figures</a></li>
+      <li data-surface-nav-current></li>
+      <li><a href="/apex-solar-kiss/consciousness-free-will/relationships">Recorded relationships</a></li>
+    </ul>
+    <p class="surface-nav-utilities">
+      <a class="surface-action surface-action--secondary" href="https://design-system.a-s-k.studio/">design-system-ASK</a>
+      <a class="surface-action surface-action--secondary" href="/apex-solar-kiss/design">design</a>
+    </p>
+  </template>
 </div>
-
+<script src="/surface-shell.js"></script>
 <!-- the published payload, then this map's adapter -->
 <script src="/apex-solar-kiss/consciousness-free-will/atlas-data.public.js"></script>
 <script src="/apex-solar-kiss/consciousness-free-will/cfw-map-adapter.js"></script>

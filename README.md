@@ -42,16 +42,11 @@ The 68 p5 sketch runners under `assets/asymptotic/p5/gallery/` are not content
 pages and are outside the shell: they are full-viewport canvas embeds loaded in
 iframes, with no site chrome by design.
 
-One page is a **named full-viewport interactive-application exception**:
-`/apex-solar-kiss/consciousness-free-will/map/`, the CFW mind map over its typed
-relation atlas. The map is a fixed full-viewport application rather than a
-scrolling document, so it does not consume `surface-shell`; it follows the
-design-system interactive-diagram family grammar and carries ASK Tier 3 in its
-application bar. It is drawn by the design-system interactive radial pattern,
-`diagram-interactive-radial`, vendored beside the route, pinned and
-byte-identical; the map's own adapter, instance and page layer supply its
-content, its links and its bar. The exception applies only to that one page and
-creates no exemption for ordinary non-home content pages.
+Both CFW maps use the site's shell. The radial mounts the pinned
+`diagram-interactive-radial` pattern inside a wide, sized workspace. Each map
+links to its companion overview just below the shell header. Recorded
+relationships also lets a reader open the selected record in the radial. The
+four CFW destinations appear together in the navigation opened by the ASK mark.
 
 The route root, `/apex-solar-kiss/consciousness-free-will/`, is an **ordinary
 conclusions shell page**: it adopts `surface-shell` and the shell's navigation
@@ -115,11 +110,8 @@ keeps its text roles and field layout and takes no surface of its own. The map's
 inspector, atlas drawer, controls and their coordination are the vendored radial
 pattern's, and the map adopts neither the register nor its overflow cue. The
 drawer's search field takes the shared text input, `surface-input.css`, vendored
-the same way. The map's own
-layer, `cfw-map.css`, composes only the application bar: the ASK mark, the title
-block and the release stamp, and on a short landscape touch screen one row of
-controls, so the drawing keeps the height. Where the bar's controls do not all
-fit, in portrait as on a short landscape screen, their row scrolls sideways. The
+the same way. The map's own layer, `cfw-map.css`, sizes the embedded
+workspace and arranges its tools and release information. The
 pattern takes two grammars from the treatments rule. One is its **fill paint**,
 which the pattern applies to every mark that asserts a governed state; a mark
 that asserts none keeps the pattern's own neutral wash. The other is the
@@ -154,10 +146,8 @@ visual rules.
 
 On ordinary ASK pages, light/dark follows the system preference
 (`prefers-color-scheme`) with no toggle or theming JS; the two diagonal
-gradients switch with the OS. The named
-`/apex-solar-kiss/consciousness-free-will/map/` full-viewport application is the
-local exception: it carries a non-persistent `auto / light / dark` selector,
-the vendored radial pattern's theme control. The design system's style-guide
+gradients switch with the OS. The CFW radial adds the diagram pattern's non-persistent
+`auto / light / dark` control, which sets the theme for its entire page. The design system's style-guide
 theme selector is **not** vendored here.
 
 ## Structure — three-tier front door
@@ -203,7 +193,7 @@ apex-solar-kiss/consciousness-free-will/  CFW conclusions — the structured sur
 apex-solar-kiss/consciousness-free-will/figures/  the complete collection of 12 essay figures, grouped by essay, with one worked example; the conclusions page imports three of these same figures at their corresponding passages
 apex-solar-kiss/consciousness-free-will/guides/  stable asset URLs for both pages; the former page address redirects to Figures. ASK owns the responsive geometry and connector code. The figures use the pinned diagram-static-H stylesheet (diagrams.css) for node type and line and surface-treatments.css for neutral entity fill. Only the worked example uses three-functions.css, vendored at the CFW root
 apex-solar-kiss/consciousness-free-will/relationships/  Recorded relationships — the interactive network pattern inside the ordinary shell. The route reads the released atlas and two saved layouts. Run its build.cjs --check before publishing an atlas update.
-apex-solar-kiss/consciousness-free-will/map/  the interactive CFW mind map — the one named full-viewport interactive-application exception to the shell; drawn by the design-system interactive radial pattern (diagram-interactive-radial: its stylesheet, modules, pointer controller and fit helper diagrams-fit.js) with spectral-state.css, all vendored in the route folder from design-system-ASK, pinned + byte-identical; the map's own code is cfw-map-adapter.js, cfw-map.js and cfw-map.css
+apex-solar-kiss/consciousness-free-will/map/  the interactive CFW mind map in the site shell, drawn by the design-system interactive radial pattern (diagram-interactive-radial: its stylesheet, modules, pointer controller and fit helper diagrams-fit.js) with spectral-state.css, all vendored in the route folder from design-system-ASK, pinned + byte-identical; the map's own code is cfw-map-adapter.js, cfw-map.js and cfw-map.css
 apex-solar-kiss/sociedade/  sociedade mecânica de futebol — an earlier collaborative project (2022), outside the design portfolio; ASK's personal series from it, sociedadeMecanicaASK, is a section of the asymptotic system key page
 askproduktion/        native creative-production subpage (Track A.1)
 asymptotic-system-key/  native artistic-practice subpage (Track A.2; per-category p5.js pages)
@@ -228,8 +218,7 @@ set, **the `surface-shell` pattern**, and **six visual rules** — `surface-pane
 `surface-action`, `surface-text-link`, `surface-document` (the document register,
 with its optional overflow helper), `surface-treatments` and `surface-input` —
 then adds its own payload layout and instance adaptations around them.
-The shared page chrome is owned upstream, not here. The CFW map named above is
-the one full-viewport application exception to that chrome, and it vendors the
+The shared page chrome is owned upstream, not here. The Radial map also vendors the
 design-system interactive radial pattern that draws it,
 `diagram-interactive-radial`, and one further primitive, `spectral-state.css`,
 on the same terms. The Recorded relationships page vendors the three runtime files of
