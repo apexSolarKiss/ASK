@@ -258,7 +258,7 @@
     orientation,
     landmarks: landmarks.keys(),
     ariaLabel:
-      'Recorded relationship map. Select a mark or its name to inspect it. With map focus use arrow keys to pan, plus or minus to zoom, and Home to fit.',
+      'Recorded relationships. Select a mark or its name to inspect it. With map focus use arrow keys to pan, plus or minus to zoom, and Home to fit.',
     order: (id) => Math.imul(id.charCodeAt(4) * 997 + Number(id.slice(6)), 2654435761) >>> 0,
     edge: (row) => ({
       key: row.plane,
@@ -522,7 +522,7 @@
     $('next-step').textContent = outside
       ? short(state.id) + ' has no position in this basis. Its released record is available in the inspector.'
       : readingInstruction(ids, pairs);
-    $('viewtitle').textContent = state.view === 'opening'
+    $('reading-context').textContent = state.view === 'opening'
       ? 'Routes into one question'
       : state.view === 'conflict'
       ? 'Two claims in dispute'
