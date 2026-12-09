@@ -51,12 +51,11 @@ four CFW destinations appear together in the navigation opened by the ASK mark.
 The route root, `/apex-solar-kiss/consciousness-free-will/`, is an **ordinary
 conclusions shell page**: it adopts `surface-shell` and the shell's navigation
 like every other subpage, and links to the Radial map, Recorded relationships and the full collection at
-`figures/`. Three essay figures also appear beside the passages they illustrate. It carries three distinct
-things — a structured survey over that atlas, a separately labelled ASK-authored
-conclusion derived from the operator-side family hub, and a separately labelled
-ASK prospective axis: the question-space that research opened and did not survey.
-Neither ASK section is a survey finding, and neither settles any of the survey's
-held questions. The prospective axis is not a seventh held question either. The orientation
+`figures/`. Three essay figures also appear beside the passages they illustrate.
+It opens with three ASK sections derived from the family hub: the Cogito conclusion,
+a prospective axis on individuation and persistence, and an exploratory hypothesis
+about consciousness as simulation. The structured survey follows with its own
+evidence and dispositions on six held questions. The orientation
 overlay that used to hold the conclusions inside the application, and its
 footer, no longer exist.
 
@@ -89,9 +88,9 @@ design.
 between them, the hierarchy rail, quotation and structured text),
 `surface-treatments.css` (the shared surface treatments, of which the page uses
 the disclosure for the thirteen blocks that open on request, the surface axes
-for those blocks and its five panels —
-the framing openings of the ASK conclusion and the ASK prospective axis, the
-conclusion of its section 8 and its two compressions —
+for those blocks and its six panels —
+the three ASK framing openings, the conclusion of Cogito section 8 and the
+two closing compressions —
 the emphasis rail for its authorial callouts and attention passage, and the
 emphasis label) and `surface-document-overflow.js` (the register's optional
 overflow cue) are vendored the same way — pinned, byte-identical, never
@@ -171,7 +170,7 @@ index.html            the homepage (inline logo-ASK wordmark; three tier panels;
 site.css              ASK payload layout + shell instance adaptations, on top of the tokens (no new tokens)
 site-gallery.js       ASK-local gallery dialog (not vendored) — shared by the ASKproduKtion production portfolio, the design portfolio and the sociedade mecânica de futebol page
 surface-shell.css     vendored from design-system-ASK — the surface-shell PATTERN, pinned + byte-identical; every non-home content page consumes it
-surface-panel.css     vendored from design-system-ASK — the live-content-panel VISUAL RULE, pinned + byte-identical; the homepage tier panels consume it (presentation only — ASK keeps its own markup, semantics, and support foreground), as do the asymptotic-system-key and studioLeoV pages' external cards, the asymptotic-system-key page's nine disclosures and its lineage page's six for their panel material and free corners, and the CFW conclusions page, for the panel material and free corners of its thirteen disclosures and its five panels (the framing openings of the ASK conclusion and the ASK prospective axis, the conclusion of its section 8 and its two compressions) and for each held-question ruling's title; the CFW Figures page takes it for the panel material and free corners of its three disclosures; the CFW map loads it ahead of surface-treatments.css, the order that rule requires, and applies none of its classes
+surface-panel.css     vendored from design-system-ASK — the live-content-panel VISUAL RULE, pinned + byte-identical; the homepage tier panels consume it (presentation only — ASK keeps its own markup, semantics, and support foreground), as do the asymptotic-system-key and studioLeoV pages' external cards, the asymptotic-system-key page's nine disclosures and its lineage page's six for their panel material and free corners, and the CFW conclusions page, for the panel material and free corners of its thirteen disclosures and its six panels (the three framing openings, the conclusion of Cogito section 8 and the two closing compressions) and for each held-question ruling's title; the CFW Figures page takes it for the panel material and free corners of its three disclosures; the CFW map loads it ahead of surface-treatments.css, the order that rule requires, and applies none of its classes
 surface-shell.js      vendored from design-system-ASK — the shell's optional NAVIGATION RUNTIME, pinned + byte-identical; opt-in per page through template.surface-nav-source
 surface-text-link.css vendored from design-system-ASK — the unboxed-textual-link VISUAL RULE, pinned + byte-identical; opt-in by class; the homepage does not consume it
 surface-action.css    vendored from design-system-ASK — the compact-action VISUAL RULE, pinned + byte-identical; every page's compact controls consume it (the owner owns the base surface, foreground, border, geometry and interaction; ASK keeps the element semantics, destination, copy, row and placement); the gallery cards and thumbnails, video facades, p5 launch cards and gallery dialog controls take only its attention edge, by class
@@ -189,7 +188,7 @@ apple-touch-icon.png  vendored from design-system-ASK — the iOS home-screen ic
 apex-solar-kiss/      native builder subpage — current AP-ASK focus, supporting systems, method + grounding, other active work, research and earlier work
 apex-solar-kiss/design/  native design gateway — live design-system surfaces, and the design portfolio: each entry of the ASK-approved selection as a card, under UI/UX or branding/identity + graphic design
 apex-solar-kiss/design/{voltaire,rqwst,bonami,cryptoeats,nisei,systamental}/  design portfolio project pages — the entries that carry text or links; the other entries open as galleries on the gateway
-apex-solar-kiss/consciousness-free-will/  CFW conclusions — the structured survey over the typed relation atlas, a distinct ASK-authored conclusion + an ASK prospective axis; an ordinary shell page
+apex-solar-kiss/consciousness-free-will/  CFW conclusions — the structured survey over the typed relation atlas, the ASK conclusion, prospective axis + simulation hypothesis; an ordinary shell page
 apex-solar-kiss/consciousness-free-will/figures/  the complete collection of 12 essay figures, grouped by essay, with one worked example; the conclusions page imports three of these same figures at their corresponding passages
 apex-solar-kiss/consciousness-free-will/guides/  stable asset URLs for both pages; the former page address redirects to Figures. ASK owns the responsive geometry and connector code. The figures use the pinned diagram-static-H stylesheet (diagrams.css) for node type and line and surface-treatments.css for neutral entity fill. Only the worked example uses three-functions.css, vendored at the CFW root
 apex-solar-kiss/consciousness-free-will/relationships/  Recorded relationships — the interactive network pattern inside the ordinary shell. The route reads the released atlas and two saved layouts. Run its build.cjs --check before publishing an atlas update.
