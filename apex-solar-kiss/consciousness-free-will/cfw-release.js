@@ -1,8 +1,8 @@
 /* cfw-release.js — ASK-local release behavior for the conclusions page.
  *
  * It renders the conclusions FROM THE PUBLISHED PAYLOAD, so the six rulings
- * cannot drift from the data they describe: the rulings, ASK's conclusion and
- * prospective axis, the counts, and the search over every object. A search
+ * cannot drift from the data they describe: the rulings, ASK's conclusion,
+ * prospective axis and simulation hypothesis, the counts, and the search over every object. A search
  * result opens on the map, which is a separate route drawn by the
  * design-system interactive radial pattern (map/, cfw-map.js); this file no
  * longer loads there and reaches nothing in it. A result says which of two
@@ -92,15 +92,11 @@
      compression is:"), the conclusion of one analysis (the simulation
      contrast), a posed question (conclusion 9's, and the next axis's closing
      one) and the next axis's proposal each state one part of the argument,
-     not what the sections before it come to, and stay callouts; each part's
-     compression is its closing synthesis. PULL_ROLE assigns the opening
-     statement of each part — the ASK conclusion and the ASK prospective axis.
-     Both are "framing": the statement that frames a whole part, set out
-     before the sections that argue or ask it — the conclusion's thesis and
-     the next axis's question-space. A framing opening takes the same panel as
-     a synthesis, its chip naming its own role ("thesis", "question-space"):
-     the panel sets the passage apart as its part's frame, and the chip keeps
-     the two roles distinct. A framing opening is not a synthesis — it frames
+     not what the sections before it come to, and stay callouts. PULL_ROLE
+     assigns the opening frame of each part: the conclusion's thesis, the next
+     axis's question-space and the simulation hypothesis's exploratory statement.
+     A framing opening takes the same panel as a synthesis; its chip names
+     its role ("thesis", "question-space" or "hypothesis"). A framing opening is not a synthesis — it frames
      the sections after it rather than concluding the sections before it — and
      the panel does not raise its status: the chip and the part's own wording
      carry that. No passage inside a section is framing. "framing" is the
@@ -109,15 +105,15 @@
      unchanged, whose classes the panel rule and the surface treatments own,
      with the chip naming the framing — and keeps a thesis, question or
      contrast set apart inside the argument an authorial callout. This page
-     owns which passages take the role — PULL_ROLE gives it the two part
+     owns which passages take the role — PULL_ROLE gives it the three part
      openings, each of which frames a whole part, not one point in a section
      — and the chip's word. PASSAGE_POPULATION records how
      many of each role, the framing openings included, and how many attention
      passages, each payload holds.
      ATTENTION. The magenta attention rail is assigned to the asymmetry passage:
      its lead-in and its diagram, as one unit.
-     THE COMPRESSION of each section is a section synthesis: one flat summary
-     panel — the panel material, free corners, flush elevation, document
+     THE CLOSING COMPRESSIONS of the conclusion and the axis each form a
+     section synthesis: one flat summary panel — the panel material, free corners, flush elevation, document
      grouping — with a chip whose border alone takes the magenta accent, and the
      compression on document body. The two compressions take the same
      composition; their wording, and so their different status, is the payload's.
@@ -208,15 +204,18 @@
     ask_next_axis: {
       "ask-next-axis-7": { 9: ["callout", "Copyability does not negate rights.", "The proposal, stated once:"] },
       "ask-next-axis-9": { 1: ["callout", "What is the morally + legally relevant unit of identity", "The conclusion ends by asking who has authority"] }
-    }
+    },
+    ask_simulation: {}
   };
   var PULL_ROLE = {
     ask_conclusion: ["framing", "Consciousness may be directly known with certainty only from the first-person position.", "thesis"],
-    ask_next_axis:  ["framing", "The ASK conclusion asks whether anyone is home.", "question-space"]
+    ask_next_axis:  ["framing", "The ASK conclusion asks whether anyone is home.", "question-space"],
+    ask_simulation: ["framing", "Perhaps everything we call consciousness is exhausted", "hypothesis"]
   };
   var PASSAGE_POPULATION = {
     ask_conclusion: { voice: 1, callout: 6, synthesis: 1, framing: 1, attention: 1 },
-    ask_next_axis:  { voice: 0, callout: 2, synthesis: 0, framing: 1, attention: 0 }
+    ask_next_axis:  { voice: 0, callout: 2, synthesis: 0, framing: 1, attention: 0 },
+    ask_simulation: { voice: 0, callout: 0, synthesis: 0, framing: 1, attention: 0 }
   };
   var ATTENTION = {
     ask_conclusion: {
@@ -253,8 +252,8 @@
   var GROUPED = { ask_conclusion: { "ask-conclusion-6": { 11: ["substrate-bound", 3] } }, ask_next_axis: {} };
 
   /* ---- ASK structured-text sections ------------------------------------
-     ONE renderer, two payload objects. Both the ASK conclusion and the ASK
-     prospective next axis are built from the generated payload — there is NO second
+     One renderer builds the ASK conclusion, prospective axis and simulation
+     hypothesis from the generated payload — there is NO second
      prose copy in index.html — via textContent only, so nothing in the payload can
      inject markup.
 
@@ -273,10 +272,8 @@
      whole body validates. A failed section keeps its generic fallback heading rather
      than advertising a payload title for content that never arrived.
 
-     THE TWO SECTIONS FAIL INDEPENDENTLY. Each resolves its own container, builds its
-     own fragment, and catches its own error. A malformed or missing ask_next_axis
-     cannot erase, truncate or suppress a valid ask_conclusion, and the reverse holds
-     equally. The absence of one is not the absence of the other. */
+     Each section resolves its own container, builds its own fragment and catches
+     its own error. A reader can still use the other sections when one fails. */
   var figuresPath = "/apex-solar-kiss/consciousness-free-will/figures";
   var illustrations = {
     "ask-conclusion-7": {
@@ -626,8 +623,42 @@
       return panel;
     }
 
+    function acCommitmentsTable(b) {
+      if (Object.keys(b).sort().join(",") !== "headers,rows,type" ||
+          !Array.isArray(b.headers) || b.headers.length !== 2 ||
+          !Array.isArray(b.rows) || b.rows.length !== 4)
+        acFail("expected a commitments table with two headers and four rows");
+
+      var scroll = el("div", "doc-table-scroll");
+      scroll.tabIndex = 0;
+      scroll.setAttribute("role", "region");
+      scroll.setAttribute("aria-labelledby", "ask-simulation-2-heading");
+      var table = scroll.appendChild(el("table", "doc-table"));
+      table.setAttribute("aria-labelledby", "ask-simulation-2-heading");
+
+      function appendRow(group, cells, isHeader) {
+        if (!Array.isArray(cells) || cells.length !== b.headers.length)
+          acFail("commitments table row has the wrong width");
+        var row = group.appendChild(el("tr"));
+        cells.forEach(function (spans) {
+          if (!Array.isArray(spans) || !spans.length ||
+              spans.some(function (span) { return !span || Object.keys(span).sort().join(",") !== "t,v"; }))
+            acFail("malformed commitments table cell");
+          var cell = row.appendChild(isHeader ? el("th", "doc-label") : el("td", "doc-body"));
+          if (isHeader) cell.scope = "col";
+          acSpans(cell, spans);
+        });
+      }
+      appendRow(table.appendChild(el("thead")), b.headers, true);
+      var body = table.appendChild(el("tbody"));
+      b.rows.forEach(function (cells) { appendRow(body, cells, false); });
+      return scroll;
+    }
+
     function acBlock(b, role, compact, named, where) {
       if (!b || typeof b.type !== "string") acFail("malformed block");
+      if (b.type === "table" && key === "ask_simulation" && where === "ask-simulation-2[1]")
+        return acCommitmentsTable(b);
       if (b.type === "paragraph") return acSpans(el("p", "askc-p doc-body"), b.spans);
       if (b.type === "quote") return acPassage(b.spans, role, "askc-q", "askc-p");
       if (b.type === "code") {
@@ -700,11 +731,15 @@
     try {
       if (!AC) acFail("payload object absent");
       if (typeof AC.title !== "string" || !AC.title) acFail("missing title");
+      var hypothesis = key === "ask_simulation";
+      if (hypothesis && (Object.keys(AC).sort().join(",") !== "introduction,pull_quote,sections,title" ||
+          !Array.isArray(AC.sections) || AC.sections.length !== 3))
+        acFail("malformed simulation hypothesis");
       acCompactCheck(AC);
       acPassageCheck(AC);
       acSpans(frag.appendChild(el("p", "askc-intro doc-lede")), AC.introduction);
       frag.appendChild(acPassage(AC.pull_quote, PULL_ROLE[key][0], "askc-pull", "askc-pull", PULL_ROLE[key][2]));
-      acAppend(frag, AC.distinctions, key + "-distinctions");
+      if (!hypothesis) acAppend(frag, AC.distinctions, key + "-distinctions");
 
       if (!Array.isArray(AC.sections) || AC.sections.length === 0) acFail("no sections");
       AC.sections.forEach(function (s, i) {
@@ -712,16 +747,24 @@
           acFail("malformed section at index " + i);
         var sec = el("section", "askc-sec doc-section");
         sec.id = s.id;
-        sec.appendChild(text(el("h3", "askc-h doc-subsection-title"), String(s.number) + " // " + s.heading));
+        var heading = sec.appendChild(text(el("h3", "askc-h doc-subsection-title"), String(s.number) + " // " + s.heading));
+        if (hypothesis) {
+          var blockCounts = [5, 3, 1];
+          if (s.id !== "ask-simulation-" + s.number || !Array.isArray(s.blocks) || s.blocks.length !== blockCounts[i])
+            acFail("incomplete hypothesis subsection " + s.number);
+          s.blocks.forEach(function (block, j) {
+            var expected = s.number === 2 && j === 1 ? "table" : "paragraph";
+            if (!block || block.type !== expected) acFail("expected " + expected + " in " + s.id + "[" + j + "]");
+          });
+          if (s.number === 2) heading.id = s.id + "-heading";
+        }
         acAppend(sec, s.blocks, s.id);
         frag.appendChild(sec);
       });
 
-      /* The compression is the section's synthesis: one flat summary panel, the
-         same composition for both sections, not a quotation, not a heading and
-         not a rail. "compression" names what kind of passage it is, so it is a
-         label: the chip, whose border alone takes the magenta accent. */
-      frag.appendChild(acPanel("section", "askc-sec askc-compress", "compression", AC.compression));
+      // The conclusion and axis each close with a compression. The hypothesis
+      // carries its compression once, in its opening frame.
+      if (!hypothesis) frag.appendChild(acPanel("section", "askc-sec askc-compress", "compression", AC.compression));
 
       /* Everything validated. Only now does the real name replace the fallback. */
       var h2 = document.getElementById(titleId);
@@ -735,14 +778,13 @@
   }
 
   renderStructuredSection("ask_conclusion", "askc", "askc-title",
-    "The ASK conclusion could not be displayed: this page received it in a form it does " +
-    "not recognize, or did not receive it at all. Nothing partial is shown, because part " +
-    "of a conclusion is not the conclusion. The research findings above are unaffected.");
+    "The ASK conclusion could not be displayed because its content is missing or unrecognized.");
 
   renderStructuredSection("ask_next_axis", "nextaxis", "nextaxis-title",
-    "The ASK prospective axis could not be displayed: this page received it in a form it " +
-    "does not recognize, or did not receive it at all. Nothing partial is shown. The " +
-    "research findings and the ASK conclusion above are unaffected.");
+    "The ASK prospective axis could not be displayed because its content is missing or unrecognized.");
+
+  renderStructuredSection("ask_simulation", "simulation", "simulation-title",
+    "The simulation hypothesis could not be displayed because its content is missing or unrecognized.");
 
   mountIllustrations();
 

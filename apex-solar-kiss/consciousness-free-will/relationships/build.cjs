@@ -54,7 +54,11 @@ for (const basis of ['expanded', 'primary']) {
     assert.equal(sha(JSON.stringify(sortedPairs, null, 2) + '\n'), count.pairSetSHA256);
     const linkedSources = [...ids].filter(source).length;
     assert.equal(linkedSources, count.linkedSources);
-    assert.equal(ids.size - linkedSources, count.linkedPrimary);
+    const linkedPrimary = ids.size - linkedSources;
+    assert.equal(linkedPrimary, count.linkedPrimary);
+    assert.equal(count.unlinkedPrimary, audit.population.primary - linkedPrimary);
+    assert.equal(count.unlinkedSources, basis === 'expanded' ? sourceCount - linkedSources : null);
+    assert.equal(count.sourcesOutsidePlacementPopulation, basis === 'primary' ? sourceCount : 0);
     if (name === 'all') {
       assert.deepEqual(Object.keys(coordinates[basis]).sort(), [...ids].sort(), 'Saved coordinates must cover the full positioned field.');
       for (const point of Object.values(coordinates[basis])) assert(point.length === 2 && point.every(Number.isFinite));
