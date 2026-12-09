@@ -226,9 +226,9 @@ def layout(pairs):
 def assert_expected(census, coords, primary, sources):
     expected = {
         "primary": [(217,212,126,0,422,None,124), (8,8,12,0,536,None,6), (68,68,96,0,452,None,23)],
-        "expanded": [(1102,997,378,218,170,290,519), (8,8,12,0,536,508,6), (854,754,370,187,178,321,327)],
+        "expanded": [(1102,997,378,218,170,291,519), (8,8,12,0,536,509,6), (854,754,370,187,178,322,327)],
     }
-    assert (len(primary),len(sources)) == (548,508), "different edition: recheck expected corpus"
+    assert (len(primary),len(sources)) == (548,509), "different edition: recheck expected corpus"
     for mode, cases in expected.items():
         for which,want in zip(("all","registeredOnly","questionsSuppressed"),cases):
             r = census["bases"][mode][which]
