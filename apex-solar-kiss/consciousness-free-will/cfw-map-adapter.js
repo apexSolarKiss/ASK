@@ -43,7 +43,7 @@
   if (!A || !Array.isArray(A.objects)) throw new Error('cfw-map: the published payload (atlas-data.public.js) is not loaded');
 
   /* the exported plate carries the map toolbar’s release and generation */
-  var STAMP = 'RELEASE 1.10 STRUCTURED SURVEY // FAMILY GENERATION V38';
+  var STAMP = 'RELEASE 1.11 STRUCTURED SURVEY // FAMILY GENERATION V41';
 
   /* ------------------------------------------------------------ the tables -- */
   var REGION_LABEL = {
