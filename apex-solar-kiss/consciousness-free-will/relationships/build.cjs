@@ -16,7 +16,7 @@ const audit = JSON.parse(read('census.json'));
 const coordinates = JSON.parse(read('coordinates.json'));
 assert.equal(sha(raw), audit.atlasSHA256, 'Regenerate the layouts for this atlas release.');
 assert.equal(atlas.meta.family_generation, audit.familyGeneration);
-assert.equal(sha(read('coordinates.json')), '2d36388a261cee8de2e147c62de28dd93fb13db08b1a51d741cbb573c0edcd6a', 'Unexpected layout revision. Regenerate and review the coordinate sets.');
+assert.equal(sha(read('coordinates.json')), '86337dcea6555cd31e3d7d2d8096e58fa511b1f2661cc8834ab70a43fa8c5592', 'Unexpected layout revision. Regenerate and review the coordinate sets.');
 
 const records = new Map(atlas.objects.map(record => [record.id, record]));
 assert.equal(records.size, atlas.objects.length);
@@ -67,17 +67,18 @@ for (const basis of ['expanded', 'primary']) {
 }
 
 const adapter = read('../cfw-map-adapter.js');
-const begin = adapter.indexOf('  var ADOPTED_FIELD =');
+const begin = adapter.indexOf('  var ADOPTED_FIELDS =');
 const end = adapter.indexOf('  /* the adopted references, per object/source pair', begin);
 assert(begin !== -1 && end > begin, 'The radial adapter qualification table has changed.');
 const sourceScope = {};
 vm.runInNewContext(adapter.slice(begin, end), sourceScope);
-const qualified = atlas.recorded.filter(row => row.source_field === sourceScope.ADOPTED_FIELD);
+const qualified = atlas.recorded.filter(row => sourceScope.ADOPTED_FIELDS.has(row.source_field));
 const keyFor = row => [row.from, row.to, row.note].join('|');
 assert.deepEqual([...qualified.map(keyFor)].sort(), Object.keys(sourceScope.ADOPTED).sort(), 'Each adopted proposition needs its own qualification.');
 const limits = Object.fromEntries(qualified.map(row => {
   const key = keyFor(row);
-  return [key, {...sourceScope.ADOPTED[key], quotation: sourceScope.ADOPTED_QUOTATION}];
+  const wording = sourceScope.ADOPTED[key];
+  return [key, {...wording, quotation: wording.quotation || sourceScope.ADOPTED_QUOTATION}];
 }));
 const output = JSON.stringify(limits, null, 2) + '\n';
 if (process.argv.includes('--check')) {

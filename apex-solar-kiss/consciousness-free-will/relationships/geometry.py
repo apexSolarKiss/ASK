@@ -226,9 +226,9 @@ def layout(pairs):
 def assert_expected(census, coords, primary, sources):
     expected = {
         "primary": [(217,212,126,0,422,None,124), (8,8,12,0,536,None,6), (68,68,96,0,452,None,23)],
-        "expanded": [(1102,997,378,218,170,291,519), (8,8,12,0,536,509,6), (854,754,370,187,178,322,327)],
+        "expanded": [(1106,999,380,219,168,294,519), (8,8,12,0,536,513,6), (858,756,372,188,176,325,327)],
     }
-    assert (len(primary),len(sources)) == (548,509), "different edition: recheck expected corpus"
+    assert (len(primary),len(sources)) == (548,513), "different edition: recheck expected corpus"
     for mode, cases in expected.items():
         for which,want in zip(("all","registeredOnly","questionsSuppressed"),cases):
             r = census["bases"][mode][which]
@@ -274,6 +274,10 @@ def build():
         assert all(tuple(sorted(ab)) not in pairs for ab in controls), "forbidden geometry edge"
         assert {"CFW-C-008","CFW-C-009"} in [set(c) for c in comps if len(c)==2], "missing unresolved conflict component"
         assert pairs[("CFW-C-001","CFW-Q-001")] == 2
+        if source_basis:
+            assert {"CFW-N-099", "CFW-T-006", "CFW-S-111"} in [set(c) for c in comps if len(c) == 3]
+            for record in ("CFW-N-099", "CFW-T-006"):
+                assert pairs[tuple(sorted((record, "CFW-S-111")))] == 2
         opening_rows = [e for e in rows if e["from"] in opening and e["to"] in opening]
         assert len(opening_rows)==12 and len({pair(e) for e in opening_rows})==11
         deg = {n:len(neighbors.get(n,[])) for n in ("CFW-Q-001","CFW-S-232","CFW-N-272","CFW-T-020","CFW-N-121")}

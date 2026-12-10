@@ -144,11 +144,18 @@
   }
   const orientation = (id) => witness[short(id)];
   const presets = { opening, conflict };
+  const boundaryAccounts = new Set(['CFW-N-099', 'CFW-T-006', 'CFW-S-086', 'CFW-S-111',
+                                    'CFW-S-510', 'CFW-S-511', 'CFW-S-512', 'CFW-S-513']);
+  const boundarySearch = {
+    'CFW-N-099': 'Friston Seth self-consciousness possible action',
+    'CFW-T-006': 'Friston Deane Solms Markov blanket boundary self-maintenance felt need',
+  };
   const lookupText = new Map(
     atlas.objects.map(
       (o) => [
         o.id,
-        [o.id, o.label, nameFor(o), orientation(o.id), o.author, o.work, o.section, o.region, o.ask_slot]
+        [o.id, o.label, nameFor(o), orientation(o.id), o.author, o.work, o.section, o.region, o.ask_slot,
+         boundarySearch[o.id]]
           .filter(Boolean).join(' ').toLowerCase(),
       ],
     ),
@@ -424,6 +431,11 @@
     radial.target = '_blank';
     radial.rel = 'noopener';
     actions.append(radial);
+    if (boundaryAccounts.has(id)) {
+      const reading = elem('a', 'Read the Friston, Deane and Solms accounts', 'surface-action');
+      reading.href = '/apex-solar-kiss/consciousness-free-will/#boundary-self-maintenance-and-felt-need';
+      actions.append(reading);
+    }
     if (linked.length) actions.append(recordAction('Explore neighbors', () => explore(id)));
     box.append(actions);
     if (state.view === 'opening') {

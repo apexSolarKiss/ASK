@@ -2,7 +2,7 @@
  *
  * It renders the conclusions FROM THE PUBLISHED PAYLOAD, so the six rulings
  * cannot drift from the data they describe: the rulings, ASK's conclusion,
- * prospective axis and simulation hypothesis, the counts, and the search over every object. A search
+ * prospective axis, simulation hypothesis and boundary account, the counts, and the search over every object. A search
  * result opens on the map, which is a separate route drawn by the
  * design-system interactive radial pattern (map/, cfw-map.js); this file no
  * longer loads there and reaches nothing in it. A result says which of two
@@ -786,6 +786,62 @@
   renderStructuredSection("ask_simulation", "simulation", "simulation-title",
     "The simulation hypothesis could not be displayed because its content is missing or unrecognized.");
 
+  function renderBoundary(account) {
+    var root = document.getElementById("boundary-account");
+    if (!root) return;
+    if (!account) {
+      root.appendChild(text(el("p", "askc-error"), "The boundary account is unavailable in this atlas."));
+      return;
+    }
+
+    function paragraph(parent, value, cls) {
+      parent.appendChild(text(el("p", cls || "doc-body"), value));
+    }
+    function section(parent, heading) {
+      var group = parent.appendChild(el("section", "doc-prose"));
+      group.appendChild(text(el("h3", "doc-subsection-title"), heading));
+      return group;
+    }
+    function references(parent, refs) {
+      var row = parent.appendChild(el("p", "doc-meta"));
+      refs.forEach(function (ref, i) {
+        if (i) row.appendChild(document.createTextNode(" · "));
+        var link = row.appendChild(text(el("a", "surface-text-link"), ref.title));
+        link.href = ref.href;
+      });
+    }
+
+    text(document.getElementById("boundary-title"), account.title);
+    paragraph(root, account.thesis, "doc-lede");
+    paragraph(root, account.questions);
+    account.sections.forEach(function (part) {
+      var group = section(root, part.heading);
+      paragraph(group, part.body);
+      references(group, part.refs);
+    });
+    paragraph(section(root, "Which system does the work?"), account.application);
+
+    var details = root.appendChild(el("details", "surface-disclosure surface-material-panel surface-attach-free surface-elevation-flush"));
+    var summary = details.appendChild(el("summary"));
+    summary.appendChild(text(el("span", "surface-disclosure-label"), "Compare Friston, Deane and Solms"));
+    var indicator = summary.appendChild(text(el("span", "surface-disclosure-indicator"), "▼"));
+    indicator.setAttribute("aria-hidden", "true");
+    var content = details.appendChild(el("div", "surface-disclosure-body doc-section"));
+    account.treatments.forEach(function (treatment) {
+      var group = section(content, treatment.title);
+      paragraph(group, treatment.body);
+      paragraph(group, treatment.support);
+      references(group, treatment.refs);
+    });
+
+    var scope = section(root, "What counts as self-consciousness or sentience?");
+    paragraph(scope, account.scope);
+    paragraph(scope, account.seth);
+    var link = scope.appendChild(text(el("a", "surface-text-link"), "Explore the theory record on the radial map"));
+    link.href = "/apex-solar-kiss/consciousness-free-will/map/#CFW-T-006";
+  }
+
+  renderBoundary(D.ask_boundary);
   mountIllustrations();
 
   /* ---- counts ---------------------------------------------------------- */
@@ -796,7 +852,7 @@
   }, 0);
   var COUNTS = [
     [primary, "primary objects on the map"],
-    [byClass["CFW-S"] || 0, "evidence owners: source records, never plotted, opened by name or identifier"],
+    [byClass["CFW-S"] || 0, "evidence owners: searchable source records, opened in the radial map’s inspector"],
     [D.registered.length, "registered relations: the only relation lines always drawn"],
     [D.recorded.length, "recorded references between objects and evidence"],
     [D.unedged.length, "explicit non-linkages: recorded as NOT a relation"],
@@ -813,7 +869,11 @@
   /* ---- conclusions search ----------------------------------------------- */
   var oq = document.getElementById("oq"), ores = document.getElementById("ores");
   var INDEX = D.objects.map(function (o) {
-    return { o: o, hay: ((o.id || "") + " " + (o.label || "") + " " + (o.work || "") + " " + (o.author || "")).toLowerCase() };
+    var topics = o.id === "CFW-T-006" && D.ask_boundary
+      ? D.ask_boundary.treatments.map(function (t) { return t.title; }).join(" ") + " Markov blanket"
+      : "";
+    if (o.id === "CFW-N-099") topics = "Friston Seth aliveness self-consciousness";
+    return { o: o, hay: [o.id, o.label, o.work, o.author, topics].join(" ").toLowerCase() };
   });
   /* a label as one spoken clause: cut on a word and marked as cut, or closed once */
   function spoken(s, k) {

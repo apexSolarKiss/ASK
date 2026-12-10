@@ -1,5 +1,5 @@
 {
-  "atlasSHA256": "cdfc4cfe5710b7e9fe4c75b0a24aca75edea2a80c38750af5435a86d94ac889c",
+  "atlasSHA256": "cc5e29b070c8131e1dfed768c59729ce1b2219b407980b142562ad8dff5f1445",
   "bases": {
     "expanded": {
       "all": {
@@ -8,6 +8,7 @@
           18,
           5,
           4,
+          3,
           3,
           3,
           3,
@@ -31,14 +32,14 @@
           2
         ],
         "componentsMixingNonHubPrimaryRegions": 1,
-        "linkedPrimary": 378,
-        "linkedSources": 218,
-        "pairSetSHA256": "76ffc18fe073fe80daae13fb4afb93278d6d41f1251b3e47b1ae6451a30f7732",
-        "pairs": 997,
-        "rows": 1102,
+        "linkedPrimary": 380,
+        "linkedSources": 219,
+        "pairSetSHA256": "212f5228a6eefbe893d72f39715b2b64794b152b78528c2e5ad0f598864d76a1",
+        "pairs": 999,
+        "rows": 1106,
         "sourcesOutsidePlacementPopulation": 0,
-        "unlinkedPrimary": 170,
-        "unlinkedSources": 291
+        "unlinkedPrimary": 168,
+        "unlinkedSources": 294
       },
       "controls": {
         "namedDegrees": {
@@ -55,8 +56,8 @@
         "bounds": [
           0.0,
           0.0,
-          2489.836,
-          2156.942
+          2502.783,
+          2159.002
         ],
         "components": [
           {
@@ -89,6 +90,11 @@
             "firstID": "CFW-N-386",
             "relativeDistanceRMSE": 0.3501,
             "size": 4
+          },
+          {
+            "firstID": "CFW-N-099",
+            "relativeDistanceRMSE": 0.00605,
+            "size": 3
           },
           {
             "firstID": "CFW-N-121",
@@ -197,16 +203,16 @@
           }
         ],
         "edgeLengthHopUnitsP05MedianP95": [
-          0.44421,
-          1.17993,
-          1.62868
+          0.44433,
+          1.17979,
+          1.6282
         ],
         "nodeCenterPairsBelowFiveCanvasUnits": 0,
         "nonsemanticGap": 110.0,
         "properCrossingsIfAllUniquePairsDrawn": 3082,
         "relativeDistanceRMSE": 0.27163,
         "unitsPerGraphHop": 100,
-        "withinComponentPairDistances": 134627
+        "withinComponentPairDistances": 134630
       },
       "questionsSuppressed": {
         "componentSizes": [
@@ -251,6 +257,7 @@
           3,
           3,
           3,
+          3,
           2,
           2,
           2,
@@ -274,14 +281,14 @@
           2
         ],
         "componentsMixingNonHubPrimaryRegions": 0,
-        "linkedPrimary": 370,
-        "linkedSources": 187,
-        "pairSetSHA256": "b8c51eec9ff594ece47597e23888fd32896f106da28ba327633d6ff3295fe53d",
-        "pairs": 754,
-        "rows": 854,
+        "linkedPrimary": 372,
+        "linkedSources": 188,
+        "pairSetSHA256": "8d0c6d6da4a8b14ebecf6da8abc083eab743e9ad7bcf3af592a4778c8d86b35a",
+        "pairs": 756,
+        "rows": 858,
         "sourcesOutsidePlacementPopulation": 0,
-        "unlinkedPrimary": 178,
-        "unlinkedSources": 322
+        "unlinkedPrimary": 176,
+        "unlinkedSources": 325
       },
       "registeredOnly": {
         "componentSizes": [
@@ -298,7 +305,7 @@
         "rows": 8,
         "sourcesOutsidePlacementPopulation": 0,
         "unlinkedPrimary": 536,
-        "unlinkedSources": 509
+        "unlinkedSources": 513
       }
     },
     "primary": {
@@ -313,7 +320,7 @@
         "pairSetSHA256": "1eeec6c20a97dcb769e3981a3dd7f395ea4fbfd55d138a49def7b3d544a6397a",
         "pairs": 212,
         "rows": 217,
-        "sourcesOutsidePlacementPopulation": 509,
+        "sourcesOutsidePlacementPopulation": 513,
         "unlinkedPrimary": 422,
         "unlinkedSources": null
       },
@@ -409,7 +416,7 @@
         "pairSetSHA256": "021ea8de09904638636c277c8558a47652915b3e970c1572bea11429bc1f8111",
         "pairs": 68,
         "rows": 68,
-        "sourcesOutsidePlacementPopulation": 509,
+        "sourcesOutsidePlacementPopulation": 513,
         "unlinkedPrimary": 452,
         "unlinkedSources": null
       },
@@ -426,17 +433,17 @@
         "pairSetSHA256": "fb29e98df5cf57df86194ff9fde30c9f71b44b1324446beffa95a78280eb2382",
         "pairs": 8,
         "rows": 8,
-        "sourcesOutsidePlacementPopulation": 509,
+        "sourcesOutsidePlacementPopulation": 513,
         "unlinkedPrimary": 536,
         "unlinkedSources": null
       }
     }
   },
-  "familyGeneration": "v41",
+  "familyGeneration": "v44",
   "planes": {
     "primaryRecorded": 209,
-    "primaryToSource": 786,
-    "recorded": 1094,
+    "primaryToSource": 790,
+    "recorded": 1098,
     "registered": 8,
     "sourceToPrimary": 99,
     "sourceToSource": 0,
@@ -444,7 +451,7 @@
   },
   "population": {
     "primary": 548,
-    "sources": 509,
-    "total": 1057
+    "sources": 513,
+    "total": 1061
   }
 }
