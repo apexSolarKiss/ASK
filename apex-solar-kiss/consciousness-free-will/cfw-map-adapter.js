@@ -20,7 +20,7 @@
    holds more than one. And an explicit NONE in a source record's "bears on" or "relation IDs" field
    reads as words. The payload keeps every row and every value.
 
-   Fourth, a recorded reference adopted after extraction (from Release 1.8, the three on CFW-N-121)
+   Fourth, a recorded reference adopted after extraction (on N-121, N-099 or T-006)
    names its read event and grades in its note, and its proposition's numeral where its edge line
    numbers its propositions. For each, the table ADOPTED below states in
    public words what it grounds, how much of the source its read covered, its quotation restriction
@@ -43,7 +43,7 @@
   if (!A || !Array.isArray(A.objects)) throw new Error('cfw-map: the published payload (atlas-data.public.js) is not loaded');
 
   /* the exported plate carries the map toolbar’s release and generation */
-  var STAMP = 'RELEASE 1.11 STRUCTURED SURVEY // FAMILY GENERATION V41';
+  var STAMP = 'RELEASE 1.12 STRUCTURED SURVEY // FAMILY GENERATION V44';
 
   /* ------------------------------------------------------------ the tables -- */
   var REGION_LABEL = {
@@ -238,7 +238,11 @@
      pins the record each entry renders, so a changed record stops the build until its entry is
      re-read. A reference with no entry shows its read event and says its wording is missing, and the
      console reports it. */
-  var ADOPTED_FIELD = 'node.EXACT SOURCE LINKAGE (adopted after extraction, v29)';
+  var ADOPTED_FIELDS = new Set([
+    'node.EXACT SOURCE LINKAGE (adopted after extraction, v29)',
+    'node.EXACT SOURCE LINKAGE (adopted after extraction, v44)',
+    'card.EXACT SOURCE LINKAGE (adopted after extraction, v44)'
+  ]);
   var ADOPTED_QUOTATION = 'paraphrase, not verified against the source’s wording // no quotation permission';
   var ADOPTED_ELSEWHERE = 'Nothing else CFW-N-121 states is grounded by this link, and nothing on Orch-OR’s own ' +
                           'theory card, CFW-T-020.';
@@ -274,10 +278,29 @@
                           'formal analogy, and any decoherence, termination or regulation claim. ' + ADOPTED_ELSEWHERE
     }
   };
+  /* Two propositions from one reading, displayed at both of their recorded addresses. */
+  var FRISTON_EVENT = 'event 3 · CONTENT-VERIFIED · RE-VERIFY-BEFORE-QUOTE';
+  var FRISTON_SCOPE = 'Abstract, introduction, “Thick and deep models” and conclusion of Friston’s 2018 article.';
+  var FRISTON_QUOTATION = 'Verify the source wording before quoting.';
+  ['CFW-N-099', 'CFW-T-006'].forEach(function (id) {
+    var pair = id + '|CFW-S-111|';
+    ADOPTED[pair + 'proposition (i) · ' + FRISTON_EVENT] = {
+      grounds: 'Friston argues that consciousness requires self-consciousness in the specific sense of inferring the consequences of one’s own possible actions.',
+      read_limit: FRISTON_SCOPE,
+      quotation: FRISTON_QUOTATION,
+      does_not_establish: 'Whether this capacity is necessary in other accounts, or whether a system that plans experiences anything.'
+    };
+    ADOPTED[pair + 'proposition (ii) · ' + FRISTON_EVENT] = {
+      grounds: 'Friston proposes that conscious processing consists in temporally deep inference about the outcomes of one’s own possible actions.',
+      read_limit: FRISTON_SCOPE,
+      quotation: FRISTON_QUOTATION,
+      does_not_establish: 'An independently validated identification of consciousness, a test of feeling, or support for the other claims in this record.'
+    };
+  });
   /* the adopted references, per object/source pair in payload order, so either list can find them */
   var adopted = new Map();
   (A.recorded || []).forEach(function (e) {
-    if (e.source_field !== ADOPTED_FIELD) return;
+    if (!ADOPTED_FIELDS.has(e.source_field)) return;
     var a = byId.get(e.from), b = byId.get(e.to);
     if (!a || !b || (a['class'] === RECORD_CLASS) === (b['class'] === RECORD_CLASS)) return;
     var k = a['class'] === RECORD_CLASS ? b.id + '|' + a.id : a.id + '|' + b.id;
@@ -324,6 +347,10 @@
   function stateOf(role) { for (var i = 0; i < STATES.length; i++) if (STATES[i].role === role) return STATES[i]; return null; }
 
   /* ---------------------------------------------------------- the inspector -- */
+  var boundarySearch = {
+    'CFW-N-099': 'Friston Seth self-consciousness possible action',
+    'CFW-T-006': 'Friston Deane Solms Markov blanket boundary self-maintenance felt need'
+  };
   var inspector = {
     name: 'inspector',
     controls: { collapse: 'collapse the inspector', expand: 'expand the inspector' },
@@ -444,7 +471,7 @@
         out.push({ label: e.other.id + (qs.length > 1 ? ' // reference ' + (k + 1) + ' of ' + qs.length : ''),
                    format: 'structured',
                    value: w ? { grounds: w.grounds, read_event: readEventOf(r.note), read_limit: w.read_limit,
-                                quotation: ADOPTED_QUOTATION, does_not_establish: w.does_not_establish }
+                                quotation: w.quotation || ADOPTED_QUOTATION, does_not_establish: w.does_not_establish }
                             : { read_event: readEventOf(r.note),
                                 wording: 'missing from this page: this link is shown without what it grounds' } });
       });
@@ -593,7 +620,8 @@
           return g.kind === 'region' ? e.label + ' ' + g.region : e.label + ' ' + g.rawLabel + ' ' + g.region.label;
         }
         var o = e.node.data;
-        return [o.id, o.label, o.section, o.node_type, o.field_domain, o.author, o.work, o.question, o.region, o.evidence_class]
+        return [o.id, o.label, o.section, o.node_type, o.field_domain, o.author, o.work, o.question, o.region, o.evidence_class,
+                boundarySearch[o.id]]
           .filter(Boolean).join(' ');
       },
       /* the tag says what a result is: an object the map draws, a source record it does not, or a section by its kind */

@@ -1,4 +1,28 @@
 {
+  "CFW-T-006|CFW-S-111|proposition (i) · event 3 · CONTENT-VERIFIED · RE-VERIFY-BEFORE-QUOTE": {
+    "grounds": "Friston argues that consciousness requires self-consciousness in the specific sense of inferring the consequences of one’s own possible actions.",
+    "read_limit": "Abstract, introduction, “Thick and deep models” and conclusion of Friston’s 2018 article.",
+    "quotation": "Verify the source wording before quoting.",
+    "does_not_establish": "Whether this capacity is necessary in other accounts, or whether a system that plans experiences anything."
+  },
+  "CFW-T-006|CFW-S-111|proposition (ii) · event 3 · CONTENT-VERIFIED · RE-VERIFY-BEFORE-QUOTE": {
+    "grounds": "Friston proposes that conscious processing consists in temporally deep inference about the outcomes of one’s own possible actions.",
+    "read_limit": "Abstract, introduction, “Thick and deep models” and conclusion of Friston’s 2018 article.",
+    "quotation": "Verify the source wording before quoting.",
+    "does_not_establish": "An independently validated identification of consciousness, a test of feeling, or support for the other claims in this record."
+  },
+  "CFW-N-099|CFW-S-111|proposition (i) · event 3 · CONTENT-VERIFIED · RE-VERIFY-BEFORE-QUOTE": {
+    "grounds": "Friston argues that consciousness requires self-consciousness in the specific sense of inferring the consequences of one’s own possible actions.",
+    "read_limit": "Abstract, introduction, “Thick and deep models” and conclusion of Friston’s 2018 article.",
+    "quotation": "Verify the source wording before quoting.",
+    "does_not_establish": "Whether this capacity is necessary in other accounts, or whether a system that plans experiences anything."
+  },
+  "CFW-N-099|CFW-S-111|proposition (ii) · event 3 · CONTENT-VERIFIED · RE-VERIFY-BEFORE-QUOTE": {
+    "grounds": "Friston proposes that conscious processing consists in temporally deep inference about the outcomes of one’s own possible actions.",
+    "read_limit": "Abstract, introduction, “Thick and deep models” and conclusion of Friston’s 2018 article.",
+    "quotation": "Verify the source wording before quoting.",
+    "does_not_establish": "An independently validated identification of consciousness, a test of feeling, or support for the other claims in this record."
+  },
   "CFW-N-121|CFW-S-052|proposition (i) · event 2 · CONTENT-VERIFIED · RE-VERIFY-BEFORE-QUOTE": {
     "grounds": "Orch-OR’s locus as the originators give it in their abstract: quantum coherence, orchestrated by biology, in the microtubules of neurons; and the theory’s attribution to Penrose and Hameroff.",
     "read_limit": "the abstract only // the body was not read",

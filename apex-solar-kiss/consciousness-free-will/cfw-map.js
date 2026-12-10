@@ -51,6 +51,22 @@
   /* the target opened is the one the arrival named: a record in the inspector, or a placed object
      selected and shown there */
   var inspector = host.querySelector('[data-radial-slot="inspector"]');
+  var readingTargets = new Set(["CFW-N-099", "CFW-T-006", "CFW-S-086", "CFW-S-111",
+                                "CFW-S-510", "CFW-S-511", "CFW-S-512", "CFW-S-513"]);
+  var reading = document.createElement("a");
+  reading.className = "surface-text-link";
+  reading.href = "/apex-solar-kiss/consciousness-free-will/#boundary-self-maintenance-and-felt-need";
+  reading.textContent = "Read the Friston, Deane and Solms accounts";
+  function syncReadingLink() {
+    var current = map.state().inspector;
+    if (current && current.expanded && readingTargets.has(current.target)) {
+      if (!reading.isConnected) inspector.appendChild(reading);
+    } else {
+      reading.remove();
+    }
+  }
+  syncReadingLink();
+  ["inspector", "obstacle", "preview"].forEach(function (event) { map.on(event, syncReadingLink); });
   function opened(id) {
     var s = map.state(), insp = s.inspector;
     if (!id || !insp || insp.target !== id) return false;
