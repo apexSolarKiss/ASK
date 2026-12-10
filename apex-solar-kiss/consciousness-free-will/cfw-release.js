@@ -65,7 +65,7 @@
       li.appendChild(dl);
     }
     li.appendChild(text(el("p", "ask-note doc-meta"),
-      "Fields above are ASK's rulings of 2026-08-23. Rationale ASK did not rule is not published."));
+      "The fields above record ASK’s rulings of August 23, 2026. Only rationales expressly adopted by ASK are published here."));
     (slot || list).appendChild(li);
   });
 
