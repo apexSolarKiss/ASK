@@ -141,7 +141,7 @@
      PASSAGE_ROLE and ATTENTION are keyed by payload, then section; PULL_ROLE
      and PASSAGE_POPULATION by payload alone. All four FAIL CLOSED, as COMPACT
      does: before anything renders, every section they name must be in the
-     payload; every PASSAGE_ROLE entry must name a quote block at its index that
+     payload; every PASSAGE_ROLE entry must name a quote or labeled turn at its index that
      opens with its words, the block before it must open with its lead-in (or,
      where the entry names none, the passage must open its run); every quote
      block the payload holds must be named; the number of each role must be
@@ -157,7 +157,8 @@
      passage's text keeps its reviewed voice and is not detected here. The
      check proves the table still covers the payload; it does not decide who
      is speaking — that decision is the table's, and it is reviewed with it.
-     Each entry is [role, opening words, lead-in words or null]; the
+     Each entry is [role, opening words, lead-in words or null]. A fourth
+     field names the speaker of a dialogue turn carried as a plain paragraph. The
      conclusion's distinctions run, which has no section id, is keyed
      "ask_conclusion-distinctions". A PULL_ROLE entry is [role, opening
      words], and a framing opening's adds its chip.
@@ -205,7 +206,16 @@
       "ask-next-axis-7": { 9: ["callout", "Copyability does not negate rights.", "The proposal, stated once:"] },
       "ask-next-axis-9": { 1: ["callout", "What is the morally + legally relevant unit of identity", "The conclusion ends by asking who has authority"] }
     },
-    ask_simulation: {}
+    ask_simulation: {
+      "ask-simulation-4": {
+        9: ["voice", "Would that discovery establish that a wave is water?", "Suppose someone discovered exactly how water molecules interact", "Reader"],
+        10: ["callout", "No. The water can be there when the wave is gone.", "Would that discovery establish that a wave is water?", "ASK"],
+        11: ["voice", "Would it establish that water is necessary for waves in general?", "No. The water can be there when the wave is gone.", "Reader"],
+        12: ["callout", "No. There are waves in other media.", "Would it establish that water is necessary for waves in general?", "ASK"],
+        13: ["voice", "If I describe the motion of the water molecules and you describe the wave,", "No. There are waves in other media.", "Reader"],
+        14: ["callout", "Absolutely. What I’m describing is the pattern of disturbance", "If I describe the motion of the water molecules and you describe the wave,", "ASK"]
+      }
+    }
   };
   var PULL_ROLE = {
     ask_conclusion: ["framing", "Consciousness may be directly known with certainty only from the first-person position.", "thesis"],
@@ -215,7 +225,7 @@
   var PASSAGE_POPULATION = {
     ask_conclusion: { voice: 1, callout: 6, synthesis: 1, framing: 1, attention: 1 },
     ask_next_axis:  { voice: 0, callout: 2, synthesis: 0, framing: 1, attention: 0 },
-    ask_simulation: { voice: 0, callout: 0, synthesis: 0, framing: 1, attention: 0 }
+    ask_simulation: { voice: 3, callout: 3, synthesis: 0, framing: 1, attention: 0 }
   };
   var ATTENTION = {
     ask_conclusion: {
@@ -482,7 +492,8 @@
         if (!Array.isArray(runs[sid])) acFail("PASSAGE_ROLE names " + sid + ", which is not in the payload");
         Object.keys(table[sid]).forEach(function (j) {
           var e = table[sid][j], b = runs[sid][j], i = Number(j);
-          if (!b || b.type !== "quote") acFail("PASSAGE_ROLE " + sid + "[" + j + "] is not a quote block");
+          var expectedType = e[3] ? "paragraph" : "quote";
+          if (!b || b.type !== expectedType) acFail("PASSAGE_ROLE " + sid + "[" + j + "] requires a " + expectedType);
           if (!acOpens(b, e[1])) acFail("PASSAGE_ROLE " + sid + "[" + j + "] no longer opens with its words");
           if (e[2] === null ? i !== 0 : !acOpens(runs[sid][i - 1], e[2]))
             acFail("PASSAGE_ROLE " + sid + "[" + j + "]'s lead-in no longer opens with its words");
@@ -718,6 +729,15 @@
       }
       acFail("a set-apart passage has no assigned voice");
     }
+    function acDialogueTurn(pair, id, entry, spans) {
+      var turn = pair.appendChild(el("div", "wave-turn"));
+      var label = turn.appendChild(text(el("span", "doc-label"), entry[3]));
+      label.id = id + "-speaker";
+      turn.setAttribute("role", "group");
+      turn.setAttribute("aria-labelledby", label.id);
+      var passage = turn.appendChild(acPassage(spans, entry[0], "askc-q", "askc-p"));
+      passage.id = id;
+    }
     function acAppend(target, blocks, sectionId) {
       if (!Array.isArray(blocks)) acFail("block run is not an array");
       var roles = (sectionId && (PASSAGE_ROLE[key] || {})[sectionId]) || {};
@@ -732,12 +752,30 @@
           b.lines.every(function (line, n) { return line === item.lines[n]; });
       }) : [];
       if (item && matches.length !== 1) console.warn("Diagram placement is ambiguous or missing: " + sectionId);
-      var into = target;
+      var into = target, exchange = null, pair = null;
       blocks.forEach(function (b, j) {
         if (att && j === att.from) {
           into = target.appendChild(el("div", "askc-attention doc-group surface-emphasis-rail surface-emphasis--" + att.accent));
         }
         var entry = roles[j];
+        if (entry && entry[3]) {
+          var turnId = sectionId + "-turn-" + j;
+          if (!exchange) {
+            exchange = into.appendChild(el("div", "doc-flow"));
+            exchange.id = "wave-exchange";
+            exchange.setAttribute("role", "group");
+            exchange.setAttribute("aria-label", "Three questions about an ocean wave");
+          }
+          if (entry[0] === "voice") {
+            pair = exchange.appendChild(el("div", "wave-pair"));
+            pair.setAttribute("role", "group");
+            pair.setAttribute("aria-labelledby", turnId);
+          }
+          if (!pair) acFail("a reply has no opening turn in " + sectionId);
+          acDialogueTurn(pair, turnId, entry, b.spans);
+          if (entry[0] === "callout") pair = null;
+          return;
+        }
         into.appendChild(acBlock(b, entry && acOpens(b, entry[1]) ? entry[0] : null, Object.prototype.hasOwnProperty.call(compact, j),
           Object.prototype.hasOwnProperty.call(grouped, j) ? grouped[j] : null, sectionId + "[" + j + "]"));
         if (att && j === att.to) into = target;
@@ -768,7 +806,7 @@
         sec.id = s.id;
         var heading = sec.appendChild(text(el("h3", "askc-h doc-subsection-title"), String(s.number) + " // " + s.heading));
         if (hypothesis) {
-          var blockCounts = [13, 3, 2, 18];
+          var blockCounts = [16, 3, 3, 18];
           if (s.id !== "ask-simulation-" + s.number || !Array.isArray(s.blocks) || s.blocks.length !== blockCounts[i])
             acFail("incomplete hypothesis subsection " + s.number);
           s.blocks.forEach(function (block, j) {
