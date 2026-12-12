@@ -210,7 +210,7 @@
   var PULL_ROLE = {
     ask_conclusion: ["framing", "Consciousness may be directly known with certainty only from the first-person position.", "thesis"],
     ask_next_axis:  ["framing", "The ASK conclusion asks whether anyone is home.", "question-space"],
-    ask_simulation: ["framing", "Perhaps everything we call consciousness is exhausted", "hypothesis"]
+    ask_simulation: ["framing", "Perhaps the illusion of consciousness is the emergent property.", "hypothesis"]
   };
   var PASSAGE_POPULATION = {
     ask_conclusion: { voice: 1, callout: 6, synthesis: 1, framing: 1, attention: 1 },
@@ -623,27 +623,46 @@
       return panel;
     }
 
-    function acCommitmentsTable(b) {
+    // Only these three positions in the simulation hypothesis may contain tables.
+    var simulationTables = {
+      "ask-simulation-2[1]": {
+        name: "Separate commitments",
+        headers: ["Claim", "What it commits you to"]
+      },
+      "ask-simulation-4[1]": {
+        name: "Four questions about consciousness",
+        headers: ["Question", "What it concerns"]
+      },
+      "ask-simulation-4[7]": {
+        name: "An ocean wave and consciousness",
+        headers: ["Question", "Wave", "Consciousness, under my hypothesis"]
+      }
+    };
+    function acSimulationTable(b, spec) {
       if (Object.keys(b).sort().join(",") !== "headers,rows,type" ||
-          !Array.isArray(b.headers) || b.headers.length !== 2 ||
+          !Array.isArray(b.headers) || b.headers.length !== spec.headers.length ||
           !Array.isArray(b.rows) || b.rows.length !== 4)
-        acFail("expected a commitments table with two headers and four rows");
+        acFail("unexpected table shape for " + spec.name);
+      b.headers.forEach(function (cell, i) {
+        if (!Array.isArray(cell) || acOpening({ spans: cell }) !== spec.headers[i])
+          acFail("unexpected column heading in " + spec.name);
+      });
 
       var scroll = el("div", "doc-table-scroll");
       scroll.tabIndex = 0;
       scroll.setAttribute("role", "region");
-      scroll.setAttribute("aria-labelledby", "ask-simulation-2-heading");
+      scroll.setAttribute("aria-label", spec.name + " / scrollable table");
       var table = scroll.appendChild(el("table", "doc-table"));
-      table.setAttribute("aria-labelledby", "ask-simulation-2-heading");
+      table.setAttribute("aria-label", spec.name);
 
       function appendRow(group, cells, isHeader) {
         if (!Array.isArray(cells) || cells.length !== b.headers.length)
-          acFail("commitments table row has the wrong width");
+          acFail("table row has the wrong width in " + spec.name);
         var row = group.appendChild(el("tr"));
         cells.forEach(function (spans) {
           if (!Array.isArray(spans) || !spans.length ||
               spans.some(function (span) { return !span || Object.keys(span).sort().join(",") !== "t,v"; }))
-            acFail("malformed commitments table cell");
+            acFail("malformed table cell in " + spec.name);
           var cell = row.appendChild(isHeader ? el("th", "doc-label") : el("td", "doc-body"));
           if (isHeader) cell.scope = "col";
           acSpans(cell, spans);
@@ -657,8 +676,8 @@
 
     function acBlock(b, role, compact, named, where) {
       if (!b || typeof b.type !== "string") acFail("malformed block");
-      if (b.type === "table" && key === "ask_simulation" && where === "ask-simulation-2[1]")
-        return acCommitmentsTable(b);
+      if (b.type === "table" && key === "ask_simulation" && simulationTables[where])
+        return acSimulationTable(b, simulationTables[where]);
       if (b.type === "paragraph") return acSpans(el("p", "askc-p doc-body"), b.spans);
       if (b.type === "quote") return acPassage(b.spans, role, "askc-q", "askc-p");
       if (b.type === "code") {
@@ -733,7 +752,7 @@
       if (typeof AC.title !== "string" || !AC.title) acFail("missing title");
       var hypothesis = key === "ask_simulation";
       if (hypothesis && (Object.keys(AC).sort().join(",") !== "introduction,pull_quote,sections,title" ||
-          !Array.isArray(AC.sections) || AC.sections.length !== 3))
+          !Array.isArray(AC.sections) || AC.sections.length !== 4))
         acFail("malformed simulation hypothesis");
       acCompactCheck(AC);
       acPassageCheck(AC);
@@ -749,11 +768,11 @@
         sec.id = s.id;
         var heading = sec.appendChild(text(el("h3", "askc-h doc-subsection-title"), String(s.number) + " // " + s.heading));
         if (hypothesis) {
-          var blockCounts = [5, 3, 1];
+          var blockCounts = [13, 3, 2, 18];
           if (s.id !== "ask-simulation-" + s.number || !Array.isArray(s.blocks) || s.blocks.length !== blockCounts[i])
             acFail("incomplete hypothesis subsection " + s.number);
           s.blocks.forEach(function (block, j) {
-            var expected = s.number === 2 && j === 1 ? "table" : "paragraph";
+            var expected = simulationTables[s.id + "[" + j + "]"] ? "table" : "paragraph";
             if (!block || block.type !== expected) acFail("expected " + expected + " in " + s.id + "[" + j + "]");
           });
           if (s.number === 2) heading.id = s.id + "-heading";
