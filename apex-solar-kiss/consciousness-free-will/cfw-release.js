@@ -689,7 +689,11 @@
       if (!b || typeof b.type !== "string") acFail("malformed block");
       if (b.type === "table" && key === "ask_simulation" && simulationTables[where])
         return acSimulationTable(b, simulationTables[where]);
-      if (b.type === "paragraph") return acSpans(el("p", "askc-p doc-body"), b.spans);
+      if (b.type === "paragraph") {
+        var paragraph = acSpans(el("p", "askc-p doc-body"), b.spans);
+        if (where === "ask-simulation-4[8]") paragraph.id = "wave-exchange";
+        return paragraph;
+      }
       if (b.type === "quote") return acPassage(b.spans, role, "askc-q", "askc-p");
       if (b.type === "code") {
         if (!Array.isArray(b.lines)) acFail("code block without lines");
@@ -762,7 +766,6 @@
           var turnId = sectionId + "-turn-" + j;
           if (!exchange) {
             exchange = into.appendChild(el("div", "doc-flow"));
-            exchange.id = "wave-exchange";
             exchange.setAttribute("role", "group");
             exchange.setAttribute("aria-label", "Three questions about an ocean wave");
           }
