@@ -6,7 +6,7 @@ The front door is a build artifact (proof), not a brochure.
 
 The repo is named `ASK` (no category suffix) deliberately: this is the one
 surface that *is* ASK-the-entity — it carries ASK's own Tier 3 (the `ASK` name
-+ the `logo-ASK` wordmark). Category-suffix grammar (`asset-pipeline-ASK`,
++ the `logo-ASK` wordmark). Category-suffix grammar (`method-ASK`,
 `design-system-ASK`) names artifacts *inside* the ecology; this is not one of
 those. The domain `A-S-K.studio` uses the `A-S-K.` URL workaround; the artifact
 identity does not.
@@ -159,11 +159,11 @@ theme selector is **not** vendored here.
 
 | Tier | Surface | Links to |
 | --- | --- | --- |
-| builder | **apex solar kiss** | AP-ASK at `https://asset-pipeline.a-s-k.studio/` (direct project destination) + native `/apex-solar-kiss/` (the object map) + GitHub `@apexSolarKiss` + native `/apex-solar-kiss/design/` (live design-system surfaces + the design portfolio) |
+| builder | **apex solar kiss** | **pipeline** at `https://pipeline.a-s-k.studio/` (direct project destination) + native `/apex-solar-kiss/` (the object map) + GitHub `@apexSolarKiss` + native `/apex-solar-kiss/design/` (live design-system surfaces + the design portfolio) |
 | artistic practice | **asymptotic system key** | native `/asymptotic-system-key/` (Lightroom stills + YouTube motion as named external media) + the hosted instruments at `https://mazes.a-s-k.studio/`, `https://cubes.a-s-k.studio/`, and `https://2-beginnings.a-s-k.studio/` (each card shows a preview image served by its instrument) |
 | creative production | **ASKproduKtion** | native `/askproduktion/` (Timberland films = named external-video exception) |
 
-The homepage leads with systems for creative operations + commercial visual production. Its apex solar kiss card names information architecture + workflow systems and links directly to AP-ASK. The builder page presents AP first, then the supporting method, execution-protocol + visual-system layers, the underlying method, other active work, research and earlier work. The other two practices retain their own identities and portfolios; UO remains active and reachable.
+The homepage leads with systems for creative operations + commercial visual production. Its apex solar kiss card names information architecture + workflow systems and links directly to **pipeline**. The builder page presents *Ceci n’est pas une pipeline* first, then the supporting method, execution-protocol + visual-system layers, the underlying method, other active work, research and earlier work. The other two practices retain their own identities and portfolios; UO remains active and reachable.
 
 Native repo surfaces (`/apex-solar-kiss/`, `/askproduktion/`, `/asymptotic-system-key/`) are the public canonical. **Notion is retired as a public source.** Every former ASK public Notion surface has been migrated or retired, and none is a source of truth, a staging surface or a maintained mirror. The sole retained ASK public media-hosting exception is ASKproduKtion's Timberland video page, which hosts those films; it carries no other part of ASKproduKtion. The sociedade mecânica de futebol page separately retains links to that collaborative project's historical external records; these are not maintained ASK mirrors or pending migration work. Former Notion pages that are still reachable are historical and are not maintained. The apex solar kiss **design portfolio** is native at `/apex-solar-kiss/design/` and the builder **object map** at `/apex-solar-kiss/`; the **UI/UX** and **logo/branding comp boards** are retired. Asymptotic system key uses named external media sources (Lightroom stills + YouTube motion) through ASK-native facades.
 
@@ -191,7 +191,7 @@ favicon.svg           vendored from design-system-ASK — canonical browser icon
 favicon-32.png        vendored from design-system-ASK — 32px raster browser icon, pinned + byte-identical
 favicon.ico           vendored from design-system-ASK — the root-probe fallback browsers request unasked
 apple-touch-icon.png  vendored from design-system-ASK — the iOS home-screen icon, pinned + byte-identical
-apex-solar-kiss/      native builder subpage — current AP-ASK focus, supporting systems, method + grounding, other active work, research and earlier work
+apex-solar-kiss/      native builder subpage — current pipeline focus, supporting systems, method + grounding, other active work, research and earlier work
 apex-solar-kiss/design/  native design gateway — live design-system surfaces, and the design portfolio: each entry of the ASK-approved selection as a card, under UI/UX or branding/identity + graphic design
 apex-solar-kiss/design/{voltaire,rqwst,bonami,cryptoeats,nisei,systamental}/  design portfolio project pages — the entries that carry text or links; the other entries open as galleries on the gateway
 apex-solar-kiss/consciousness-free-will/  CFW conclusions — the structured survey over the typed relation atlas, the ASK conclusion, prospective axis + simulation hypotheses; an ordinary shell page
