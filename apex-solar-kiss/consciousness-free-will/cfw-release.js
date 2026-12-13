@@ -94,8 +94,8 @@
      one) and the next axis's proposal each state one part of the argument,
      not what the sections before it come to, and stay callouts. PULL_ROLE
      assigns two opening frames, the conclusion's thesis and the next axis's
-     question-space. Both simulation hypotheses are authorial callouts inside
-     the argument. A framing opening takes the same panel as a synthesis;
+     question-space. The two named hypotheses each take a comparison panel.
+     Its chip identifies the branch, and its heading names the proposal. A framing opening takes the same panel as a synthesis;
      its chip names its role ("thesis" or "question-space"). The chip and
      the part’s own wording establish the status of that opening. No passage inside a section is framing. "framing" is the
      vendored register's section framing: its catalog (surface-document.css)
@@ -139,7 +139,7 @@
      PASSAGE_ROLE and ATTENTION are keyed by payload, then section; PULL_ROLE
      and PASSAGE_POPULATION by payload alone. All four FAIL CLOSED, as COMPACT
      does: before anything renders, every section they name must be in the
-     payload; every PASSAGE_ROLE entry must name a quote or labeled turn at its index that
+     payload; every PASSAGE_ROLE entry must name a quote, hypothesis or labeled turn at its index that
      opens with its words, the block before it must open with its lead-in (or,
      where the entry names none, the passage must open its run); every quote
      block the payload holds must be named; the number of each role must be
@@ -206,16 +206,16 @@
     },
     ask_simulation: {
       "ask-simulation-opening": {
-        4: ["callout", "Perhaps everything we call consciousness is exhausted", "Suppose for the moment that I’m right about the sensation."],
-        21: ["callout", "Perhaps the illusion of consciousness is the emergent property.", "When I ask how experience emerges from modeling,"]
+        4: ["hypothesis", "Perhaps everything we call consciousness is exhausted", "Suppose for the moment that I’m right about the sensation."],
+        21: ["hypothesis", "Perhaps the illusion of consciousness is the emergent property.", "When I ask how experience emerges from modeling,"]
       },
       "ask-simulation-4": {
         3: ["voice", "Would that discovery establish that a wave is water?", "Suppose someone discovered exactly how water molecules interact", "Reader", 9],
         4: ["callout", "No. The water can be there when the wave is gone.", "Would that discovery establish that a wave is water?", "ASK", 10],
         5: ["voice", "Would it establish that water is necessary for waves in general?", "No. The water can be there when the wave is gone.", "Reader", 11],
         6: ["callout", "No. There are waves in other media.", "Would it establish that water is necessary for waves in general?", "ASK", 12],
-        7: ["voice", "If I describe the motion of the water molecules and you describe the wave,", "No. There are waves in other media.", "Reader", 13],
-        8: ["callout", "Absolutely. What I’m describing is the pattern of disturbance", "If I describe the motion of the water molecules and you describe the wave,", "ASK", 14]
+        7: ["voice", "If I describe the motion of the water molecules and you describe the wave, then could we both be describing the same physical event?", "No. There are waves in other media.", "Reader", 13],
+        8: ["callout", "Absolutely. What I’m describing is the pattern of disturbance", "If I describe the motion of the water molecules and you describe the wave, then could we both be describing the same physical event?", "ASK", 14]
       }
     }
   };
@@ -226,7 +226,7 @@
   var PASSAGE_POPULATION = {
     ask_conclusion: { voice: 1, callout: 6, synthesis: 1, framing: 1, attention: 1 },
     ask_next_axis:  { voice: 0, callout: 2, synthesis: 0, framing: 1, attention: 0 },
-    ask_simulation: { voice: 3, callout: 5, synthesis: 0, framing: 0, attention: 0 }
+    ask_simulation: { hypothesis: 2, voice: 3, callout: 3, synthesis: 0, framing: 0, attention: 0 }
   };
   var ATTENTION = {
     ask_conclusion: {
@@ -484,7 +484,7 @@
        renders; see their note above. */
     function acPassageCheck(AC) {
       var table = PASSAGE_ROLE[key] || {}, attention = ATTENTION[key] || {};
-      var count = { voice: 0, callout: 0, synthesis: 0 };
+      var count = { hypothesis: 0, voice: 0, callout: 0, synthesis: 0 };
       var want = PASSAGE_POPULATION[key] || { voice: 0, callout: 0, synthesis: 0, framing: 0, attention: 0 };
       var runs = {};
       runs[key + "-distinctions"] = AC.distinctions;
@@ -499,17 +499,21 @@
           if (!acOpens(b, e[1])) acFail("PASSAGE_ROLE " + sid + "[" + j + "] no longer opens with its words");
           if (e[2] === null ? i !== 0 : !acOpens(runs[sid][i - 1], e[2]))
             acFail("PASSAGE_ROLE " + sid + "[" + j + "]'s lead-in no longer opens with its words");
-          if (e[0] !== "voice" && e[0] !== "callout" && e[0] !== "synthesis") acFail("PASSAGE_ROLE " + sid + "[" + j + "] names no known role");
+          if (!Object.prototype.hasOwnProperty.call(count, e[0]) ||
+              (e[0] === "hypothesis") !== (b.type === "hypothesis"))
+            acFail("unexpected passage role at " + sid + "[" + j + "]");
           count[e[0]]++;
         });
       });
       Object.keys(runs).forEach(function (sid) {
         if (!Array.isArray(runs[sid])) return;
         runs[sid].forEach(function (b, j) {
-          if (b && b.type === "quote" && !(table[sid] && Object.prototype.hasOwnProperty.call(table[sid], String(j))))
+          if (b && (b.type === "quote" || b.type === "hypothesis") && !(table[sid] && Object.prototype.hasOwnProperty.call(table[sid], String(j))))
             acFail("the payload holds a set-apart passage PASSAGE_ROLE does not name: " + sid + "[" + j + "]");
         });
       });
+      if (count.hypothesis !== (want.hypothesis || 0))
+        acFail("unexpected number of hypothesis panels");
       if (count.voice !== want.voice || count.callout !== want.callout || count.synthesis !== (want.synthesis || 0))
         acFail("PASSAGE_ROLE names " + count.voice + " voice, " + count.callout + " callout and " + count.synthesis +
           " synthesis passages where " + want.voice + ", " + want.callout + " and " + (want.synthesis || 0) + " are expected");
@@ -672,6 +676,21 @@
       });
     }
 
+    // The figure and the two addressed panels identify the same comparison.
+    function acHypothesis(block, branch) {
+      var panel = el("section", "askc-sec askc-hypothesis surface-separate surface-material-panel surface-attach-free surface-elevation-flush doc-group");
+      panel.id = block.id;
+      panel.setAttribute("aria-labelledby", block.id + "-title");
+      var heading = panel.appendChild(el("h3", "doc-labeled"));
+      heading.id = block.id + "-title";
+      heading.setAttribute("aria-label", block.heading);
+      heading.appendChild(text(el("span", "askc-label surface-emphasis-chip surface-emphasis--magenta"), branch.label));
+      heading.appendChild(text(el("span"), " // ")).hidden = true;
+      heading.appendChild(text(el("span", "doc-subsection-title"), branch.title));
+      acSpans(panel.appendChild(el("p", "askc-p doc-body")), block.spans);
+      return panel;
+    }
+
     function acSimulationOpening(AC) {
       var nodes = acRoot.children;
       if (document.getElementById(titleId).textContent !== AC.title ||
@@ -682,11 +701,20 @@
         var node = nodes[i + 1];
         if (i === 9) return acQuestions(node, block, AC.opening);
         if (i === 4 || i === 21) {
-          var role = PASSAGE_ROLE.ask_simulation["ask-simulation-opening"][i][0];
+          var branch = AC.opening[9].branches[i === 4 ? 0 : 1];
+          var label = i === 4 ? "Hypothesis A" : "Hypothesis B";
           if (block.id !== (i === 4 ? "hypothesis-a" : "hypothesis-b") ||
-              !node.matches("section") || node.id !== block.id || node.children.length !== 2 ||
-              node.firstElementChild.textContent !== block.heading ||
-              !node.lastElementChild.isEqualNode(acPassage(block.spans, role, "askc-q", "askc-p")))
+              branch.label !== label || block.heading !== label + " // " + branch.title ||
+              block.spans.length !== 1 || block.spans[0].t !== "strong" ||
+              !node.matches("section") || node.children.length !== 2 ||
+              !Array.prototype.every.call(node.childNodes, function (child) {
+                return child.nodeType === 1 || (child.nodeType === 3 && !child.textContent.trim());
+              }))
+            acFail("invalid hypothesis structure at " + i);
+          var expected = acHypothesis(block, branch);
+          var actual = node.cloneNode(false);
+          Array.prototype.forEach.call(node.children, function (child) { actual.appendChild(child.cloneNode(true)); });
+          if (!actual.isEqualNode(expected))
             acFail("mismatched hypothesis at " + i);
         } else {
           if (block.type !== "paragraph") acFail("unexpected opening block at " + i);
@@ -922,7 +950,7 @@
       parent.appendChild(text(el("p", cls || "doc-body"), value));
     }
     function section(parent, heading) {
-      var group = parent.appendChild(el("section", "doc-prose"));
+      var group = parent.appendChild(el("section", "doc-section"));
       group.appendChild(text(el("h3", "doc-subsection-title"), heading));
       return group;
     }
@@ -939,9 +967,9 @@
     paragraph(root, account.thesis, "doc-lede");
     paragraph(root, account.questions);
     account.sections.forEach(function (part) {
-      var group = section(root, part.heading);
-      paragraph(group, part.body);
-      references(group, part.refs);
+      var cited = section(root, part.heading).appendChild(el("div", "doc-labeled"));
+      paragraph(cited, part.body);
+      references(cited, part.refs);
     });
     paragraph(section(root, "Which system does the work?"), account.application);
 
@@ -952,15 +980,17 @@
     indicator.setAttribute("aria-hidden", "true");
     var content = details.appendChild(el("div", "surface-disclosure-body doc-section"));
     account.treatments.forEach(function (treatment) {
-      var group = section(content, treatment.title);
-      paragraph(group, treatment.body);
-      paragraph(group, treatment.support);
-      references(group, treatment.refs);
+      var cited = section(content, treatment.title).appendChild(el("div", "doc-labeled"));
+      var prose = cited.appendChild(el("div", "doc-prose"));
+      paragraph(prose, treatment.body);
+      paragraph(prose, treatment.support);
+      references(cited, treatment.refs);
     });
 
     var scope = section(root, "What counts as self-consciousness or sentience?");
-    paragraph(scope, account.scope);
-    paragraph(scope, account.seth);
+    var scopeText = scope.appendChild(el("div", "doc-prose"));
+    paragraph(scopeText, account.scope);
+    paragraph(scopeText, account.seth);
     var link = scope.appendChild(text(el("a", "surface-text-link"), "Explore the theory record on the radial map"));
     link.href = "/apex-solar-kiss/consciousness-free-will/map/#CFW-T-006";
   }

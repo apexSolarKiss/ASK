@@ -93,10 +93,10 @@ design.
 between them, the hierarchy rail, quotation and structured text),
 `surface-treatments.css` (the shared surface treatments, of which the page uses
 the disclosure for the fourteen blocks that open on request, the surface axes
-for those blocks and its five panels —
-the two ASK framing openings, the conclusion of Cogito section 8 and the
+for those blocks and its seven panels —
+the two ASK framing openings, two named hypotheses, the conclusion of Cogito section 8 and the
 two closing compressions —
-the emphasis rail for both hypotheses, its other authorial callouts and its attention passage, and the
+the emphasis rail for authorial callouts and the attention passage, and the
 emphasis label) and `surface-document-overflow.js` (the register's optional
 overflow cue) are vendored the same way — pinned, byte-identical, never
 hand-edited here. The conclusions page consumes all three, and the panel rule
@@ -104,8 +104,9 @@ for the material and free corners of its disclosures and panels and for each
 held-question ruling's title; its own layer,
 `cfw-conclusions.css`, keeps only the reading measure, rows and grids, count
 figures, the search field's width and its results, section error line and the
-space the register's compositions do
-not set after a list and before each compression panel. The CFW Figures page
+spacing around lists, panels and their headings. In the wave comparison,
+short keys stay whole while the explanatory columns wrap. Each trailing
+source row in the boundary account sits with the passage it supports. The CFW Figures page
 adopts the same three, and the panel rule for its three disclosures; its own
 layers are listed in the file map below. Six of the fourteen
 disclosures, each labeled "the ruling as recorded", hold the held-question
@@ -175,7 +176,7 @@ index.html            the homepage (inline logo-ASK wordmark; three tier panels;
 site.css              ASK payload layout + shell instance adaptations, on top of the tokens (no new tokens)
 site-gallery.js       ASK-local gallery dialog (not vendored) — shared by the ASKproduKtion production portfolio, the design portfolio and the sociedade mecânica de futebol page
 surface-shell.css     vendored from design-system-ASK — the surface-shell PATTERN, pinned + byte-identical; every non-home content page consumes it
-surface-panel.css     vendored from design-system-ASK — the live-content-panel VISUAL RULE, pinned + byte-identical; the homepage tier panels consume it (presentation only — ASK keeps its own markup, semantics, and support foreground), as do the asymptotic-system-key and studioLeoV pages' external cards, the asymptotic-system-key page's nine disclosures and its lineage page's six for their panel material and free corners, and the CFW conclusions page, for the panel material and free corners of its fourteen disclosures and its five panels (the two framing openings, the conclusion of Cogito section 8 and the two closing compressions) and for each held-question ruling's title; the CFW Figures page takes it for the panel material and free corners of its three disclosures; the CFW map loads it ahead of surface-treatments.css, the order that rule requires, and applies none of its classes
+surface-panel.css     vendored from design-system-ASK — the live-content-panel VISUAL RULE, pinned + byte-identical; the homepage tier panels consume it (presentation only — ASK keeps its own markup, semantics, and support foreground), as do the asymptotic-system-key and studioLeoV pages' external cards, the asymptotic-system-key page's nine disclosures and its lineage page's six for their panel material and free corners, and the CFW conclusions page, for the panel material and free corners of its fourteen disclosures and its seven panels (the two framing openings, two named hypotheses, the conclusion of Cogito section 8 and the two closing compressions) and for each held-question ruling's title; the CFW Figures page takes it for the panel material and free corners of its three disclosures; the CFW map loads it ahead of surface-treatments.css, the order that rule requires, and applies none of its classes
 surface-shell.js      vendored from design-system-ASK — the shell's optional NAVIGATION RUNTIME, pinned + byte-identical; opt-in per page through template.surface-nav-source
 surface-text-link.css vendored from design-system-ASK — the unboxed-textual-link VISUAL RULE, pinned + byte-identical; opt-in by class; the homepage does not consume it
 surface-action.css    vendored from design-system-ASK — the compact-action VISUAL RULE, pinned + byte-identical; every page's compact controls consume it (the owner owns the base surface, foreground, border, geometry and interaction; ASK keeps the element semantics, destination, copy, row and placement); the gallery cards and thumbnails, video facades, p5 launch cards and gallery dialog controls take only its attention edge, by class
