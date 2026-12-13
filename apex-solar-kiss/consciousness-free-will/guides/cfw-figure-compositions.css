@@ -1,6 +1,9 @@
 /* ASK-owned responsive CFW figure geometry. The DS module supplies node type
    and line. Entity shapes use the neutral surface fill; the worked example's
    three function roles use their foundation paints. */
+/* Keep the breadcrumb and long headings inside the reading column at enlarged type. */
+.surface-title, .cfw-guides { overflow-wrap: anywhere; }
+
 /* ---- article plate ---- */
 .cfwfig--article .cfwfig-plate { padding: var(--space-4); gap: var(--space-4); }
 .cfwfig--article .cfwfig-foot { padding-top: var(--space-3); gap: var(--space-2); }
@@ -159,6 +162,11 @@
 .cfwc-venn { position: relative; }
 .cfwc-venn > svg { display: block; width: 100%; height: auto; }
 .cfwc-venn > p { position: absolute; margin: 0; transform: translate(-50%, -50%); text-align: center; white-space: nowrap; }
+@container cfwfig (max-width: 10em) {
+  .cfwc-venn > p { white-space: normal; }
+  .cfwc-venn > .doc-meta { position: static; transform: none; }
+  .cfwc-venn > .cfwfig-strong { width: 27%; }
+}
 .cfwc-legend { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .cfwc-legend > li { margin: 0; }
 
@@ -205,3 +213,110 @@
 }
 .cfwc-supports { width: 100%; max-width: 672px; margin-inline: auto; }
 .cfwc-views { width: 100%; }
+
+/* Four questions. The bracket joins only organization and constitution. */
+.cfw-four { min-width:0; margin-block:var(--space-4); }
+.cfw-four .cfwfig-plate { gap:var(--space-4); padding:var(--space-5); }
+.cfw-four .cfwfig-head { gap:var(--space-2); }
+.cfw-four .cfwfig-head h3 { font-weight:var(--fw-regular); text-wrap:balance; }
+.cfw-four .cfwfig-head .doc-label { color:var(--fg-2); }
+.four-diagram { --arm:var(--space-5); --row-gap:var(--space-2); }
+.four-list {
+  list-style:none; margin:0; padding:0 0 0 var(--arm);
+  display:grid; grid-auto-rows:1fr; gap:var(--row-gap);
+}
+.four-list > li { display:grid; position:relative; min-width:0; }
+.four-list .cfwc-box {
+  display:grid; grid-template-columns:2.4ch 13.5ch minmax(0,1fr); gap:var(--space-4);
+  padding:var(--space-3) var(--space-4); align-items:center;
+  font-size:var(--fs-small);
+}
+.four-list .four-term { font-weight:var(--fw-medium); }
+.four-list .four-prompt {
+  padding-left:var(--space-4); position:relative;
+  line-height:1.3; font-weight:var(--fw-regular);
+}
+.four-prompt::before {
+  content:""; position:absolute; left:0; top:0; bottom:0;
+  border-left:1px solid currentColor; opacity:.35;
+}
+.four-list li:nth-child(n + 3)::before,
+.four-list li:nth-child(n + 3)::after {
+  content:""; position:absolute; left:calc(-1 * var(--arm)); top:50%;
+  width:var(--arm); box-sizing:border-box; border-top:1px solid var(--diagram-line);
+}
+.four-list li:nth-child(n + 3)::after {
+  height:calc(100% + var(--row-gap)); border-top:0; border-left:1px solid var(--diagram-line);
+}
+.four-list li:last-child::after { height:50%; }
+.four-pivot {
+  margin:0 0 0 var(--arm); padding:var(--space-5) 0 var(--space-4);
+  text-align:center; text-wrap:balance; position:relative;
+  display:flex; flex-direction:column; align-items:center; gap:var(--space-1);
+}
+.four-pivot p, .four-branches p { margin:0; }
+.four-pivot .four-key { position:relative; max-width:100%; width:fit-content; font-weight:var(--fw-regular); }
+/* Carry the bracket to the first question, allowing it to wrap. */
+.four-pivot .four-key::before {
+  content:""; position:absolute; right:calc(100% + var(--space-3)); top:50%;
+  width:calc((100cqi - 2 * var(--space-5) - 2px - var(--arm) - 100%) / 2 + var(--arm) - var(--space-3));
+  border-top:1px solid var(--diagram-line);
+}
+.four-pivot .four-key::after {
+  content:""; position:absolute; top:calc(-1 * var(--space-5)); bottom:50%;
+  right:calc(100% + (100cqi - 2 * var(--space-5) - 2px - var(--arm) - 100%) / 2 + var(--arm) - 1px);
+  border-left:1px solid var(--diagram-line);
+}
+.four-branches {
+  position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  margin-left:var(--arm); padding-top:var(--space-3); text-align:center;
+}
+.four-branches::before {
+  content:""; position:absolute; left:50%; top:0;
+  height:var(--space-3); border-left:1px solid var(--diagram-line);
+}
+.four-option {display:flex; flex-direction:column; gap:var(--space-2); min-width:0;
+  position:relative; padding:var(--space-6) var(--space-3) var(--space-1); text-wrap:balance;}
+.four-option::before {
+  content:""; position:absolute; inset:0 0 auto 50%; height:var(--space-4);
+  border-top:1px solid var(--diagram-line); border-left:1px solid var(--diagram-line);
+}
+.four-option + .four-option::before {
+  inset:0 50% auto 0; border-left:0; border-right:1px solid var(--diagram-line);
+}
+.four-option h4 {margin:0; display:flex; flex-direction:column; gap:var(--space-2);}
+.four-option h4 .doc-label {color:var(--fg-2);}
+.four-option h4 a {font-size:var(--fs-small); font-weight:var(--fw-medium); line-height:var(--lh-body);}
+.cfw-four .cfwfig-foot {text-align:center; text-wrap:balance}
+@container cfwfig (max-width: 28em) {
+  .cfw-four .cfwfig-plate {padding:var(--space-4);}
+  .four-diagram {--arm:var(--space-4);}
+  .four-list .cfwc-box {grid-template-columns:2.2ch minmax(0,1fr);gap:var(--space-1) var(--space-2);padding:var(--space-3);}
+  .four-list .four-prompt {grid-column:1/-1; padding-left:0;}
+  .four-list .four-prompt::before {display:none;}
+  .four-pivot .four-key::before {width:var(--arm);right:calc(100% + var(--space-2));}
+  .four-pivot .four-key::after {right:calc(100% + var(--space-2) + var(--arm) - 1px);}
+  .four-pivot {align-items:flex-start; text-align:start; gap:var(--space-2); padding-left:var(--space-2);}
+  .four-pivot .doc-body {font-size:var(--fs-small);line-height:var(--lh-body);}
+  .four-branches {display:flex; flex-direction:column; text-align:start; padding:0; margin:0;}
+  .four-branches::before {display:none;}
+  .four-option {padding:var(--space-4) 0 var(--space-2) calc(var(--arm) + var(--space-2));text-wrap:pretty;}
+  .four-option::before, .four-option + .four-option::before {
+    inset:0 auto auto 0; width:var(--arm); height:calc(var(--space-4) + .5 * var(--lh-tight) * var(--fs-caption));
+    border:0; border-left:1px solid var(--diagram-line);border-bottom:1px solid var(--diagram-line);
+  }
+  .four-option:first-child::after {
+    content:""; position:absolute; left:0; top:0; height:100%; border-left:1px solid var(--diagram-line);
+  }
+  .cfw-four .cfwfig-foot {text-align:start;text-wrap:pretty;}
+}
+@container cfwfig (max-width: 15em) {
+  .cfw-four .cfwfig-plate {padding:var(--space-3);}
+  .four-diagram {--arm:var(--space-3);}
+  .four-list .cfwc-box {padding:var(--space-2);}
+}
+.cfw-four { overflow-wrap: anywhere; }
+.cfw-four, #from-conclusions { scroll-margin-top: var(--space-3); }
+:root[data-surface-nav-mode="desktop"] :is(.cfw-four, #from-conclusions) {
+  scroll-margin-top: calc(var(--surface-nav-top-depth) + var(--surface-nav-gap));
+}

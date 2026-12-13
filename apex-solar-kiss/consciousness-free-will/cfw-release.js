@@ -2,7 +2,7 @@
  *
  * It renders the conclusions FROM THE PUBLISHED PAYLOAD, so the six rulings
  * cannot drift from the data they describe: the rulings, ASK's conclusion,
- * prospective axis, simulation hypothesis and boundary account, the counts, and the search over every object. A search
+ * prospective axis, simulation hypotheses and boundary account, the counts, and the search over every object. A search
  * result opens on the map, which is a separate route drawn by the
  * design-system interactive radial pattern (map/, cfw-map.js); this file no
  * longer loads there and reaches nothing in it. A result says which of two
@@ -93,19 +93,17 @@
      contrast), a posed question (conclusion 9's, and the next axis's closing
      one) and the next axis's proposal each state one part of the argument,
      not what the sections before it come to, and stay callouts. PULL_ROLE
-     assigns the opening frame of each part: the conclusion's thesis, the next
-     axis's question-space and the simulation hypothesis's exploratory statement.
-     A framing opening takes the same panel as a synthesis; its chip names
-     its role ("thesis", "question-space" or "hypothesis"). A framing opening is not a synthesis — it frames
-     the sections after it rather than concluding the sections before it — and
-     the panel does not raise its status: the chip and the part's own wording
-     carry that. No passage inside a section is framing. "framing" is the
+     assigns two opening frames, the conclusion's thesis and the next axis's
+     question-space. Both simulation hypotheses are authorial callouts inside
+     the argument. A framing opening takes the same panel as a synthesis;
+     its chip names its role ("thesis" or "question-space"). The chip and
+     the part’s own wording establish the status of that opening. No passage inside a section is framing. "framing" is the
      vendored register's section framing: its catalog (surface-document.css)
      owns the role and its composition — a section synthesis's panel,
      unchanged, whose classes the panel rule and the surface treatments own,
      with the chip naming the framing — and keeps a thesis, question or
      contrast set apart inside the argument an authorial callout. This page
-     owns which passages take the role — PULL_ROLE gives it the three part
+     owns which passages take the role — PULL_ROLE gives it the two part
      openings, each of which frames a whole part, not one point in a section
      — and the chip's word. PASSAGE_POPULATION records how
      many of each role, the framing openings included, and how many attention
@@ -158,7 +156,7 @@
      check proves the table still covers the payload; it does not decide who
      is speaking — that decision is the table's, and it is reviewed with it.
      Each entry is [role, opening words, lead-in words or null]. A fourth
-     field names the speaker of a dialogue turn carried as a plain paragraph. The
+     field names the speaker of a dialogue turn and a fifth preserves its link number. The
      conclusion's distinctions run, which has no section id, is keyed
      "ask_conclusion-distinctions". A PULL_ROLE entry is [role, opening
      words], and a framing opening's adds its chip.
@@ -207,25 +205,28 @@
       "ask-next-axis-9": { 1: ["callout", "What is the morally + legally relevant unit of identity", "The conclusion ends by asking who has authority"] }
     },
     ask_simulation: {
+      "ask-simulation-opening": {
+        4: ["callout", "Perhaps everything we call consciousness is exhausted", "Suppose for the moment that I’m right about the sensation."],
+        21: ["callout", "Perhaps the illusion of consciousness is the emergent property.", "When I ask how experience emerges from modeling,"]
+      },
       "ask-simulation-4": {
-        9: ["voice", "Would that discovery establish that a wave is water?", "Suppose someone discovered exactly how water molecules interact", "Reader"],
-        10: ["callout", "No. The water can be there when the wave is gone.", "Would that discovery establish that a wave is water?", "ASK"],
-        11: ["voice", "Would it establish that water is necessary for waves in general?", "No. The water can be there when the wave is gone.", "Reader"],
-        12: ["callout", "No. There are waves in other media.", "Would it establish that water is necessary for waves in general?", "ASK"],
-        13: ["voice", "If I describe the motion of the water molecules and you describe the wave,", "No. There are waves in other media.", "Reader"],
-        14: ["callout", "Absolutely. What I’m describing is the pattern of disturbance", "If I describe the motion of the water molecules and you describe the wave,", "ASK"]
+        3: ["voice", "Would that discovery establish that a wave is water?", "Suppose someone discovered exactly how water molecules interact", "Reader", 9],
+        4: ["callout", "No. The water can be there when the wave is gone.", "Would that discovery establish that a wave is water?", "ASK", 10],
+        5: ["voice", "Would it establish that water is necessary for waves in general?", "No. The water can be there when the wave is gone.", "Reader", 11],
+        6: ["callout", "No. There are waves in other media.", "Would it establish that water is necessary for waves in general?", "ASK", 12],
+        7: ["voice", "If I describe the motion of the water molecules and you describe the wave,", "No. There are waves in other media.", "Reader", 13],
+        8: ["callout", "Absolutely. What I’m describing is the pattern of disturbance", "If I describe the motion of the water molecules and you describe the wave,", "ASK", 14]
       }
     }
   };
   var PULL_ROLE = {
     ask_conclusion: ["framing", "Consciousness may be directly known with certainty only from the first-person position.", "thesis"],
-    ask_next_axis:  ["framing", "The ASK conclusion asks whether anyone is home.", "question-space"],
-    ask_simulation: ["framing", "Perhaps the illusion of consciousness is the emergent property.", "hypothesis"]
+    ask_next_axis:  ["framing", "The ASK conclusion asks whether anyone is home.", "question-space"]
   };
   var PASSAGE_POPULATION = {
     ask_conclusion: { voice: 1, callout: 6, synthesis: 1, framing: 1, attention: 1 },
     ask_next_axis:  { voice: 0, callout: 2, synthesis: 0, framing: 1, attention: 0 },
-    ask_simulation: { voice: 3, callout: 3, synthesis: 0, framing: 1, attention: 0 }
+    ask_simulation: { voice: 3, callout: 5, synthesis: 0, framing: 0, attention: 0 }
   };
   var ATTENTION = {
     ask_conclusion: {
@@ -262,10 +263,10 @@
   var GROUPED = { ask_conclusion: { "ask-conclusion-6": { 11: ["substrate-bound", 3] } }, ask_next_axis: {} };
 
   /* ---- ASK structured-text sections ------------------------------------
-     One renderer builds the ASK conclusion, prospective axis and simulation
-     hypothesis from the generated payload — there is NO second
-     prose copy in index.html — via textContent only, so nothing in the payload can
-     inject markup.
+     One renderer builds the conclusion, prospective axis and simulation
+     sections from the generated payload. The simulation opening is also
+     generated into the page so its questions and links work without scripts.
+     Validate that HTML against the payload before adding the four sections.
 
      THE VOCABULARY IS CLOSED AT RUNTIME. An unrecognized inline kind, block kind or
      malformed section FAILS THAT SECTION COMPLETELY: the section is built into a
@@ -487,12 +488,13 @@
       var want = PASSAGE_POPULATION[key] || { voice: 0, callout: 0, synthesis: 0, framing: 0, attention: 0 };
       var runs = {};
       runs[key + "-distinctions"] = AC.distinctions;
+      if (key === "ask_simulation") runs["ask-simulation-opening"] = AC.opening;
       if (Array.isArray(AC.sections)) AC.sections.forEach(function (s) { if (s && s.id) runs[s.id] = s.blocks; });
       Object.keys(table).forEach(function (sid) {
         if (!Array.isArray(runs[sid])) acFail("PASSAGE_ROLE names " + sid + ", which is not in the payload");
         Object.keys(table[sid]).forEach(function (j) {
           var e = table[sid][j], b = runs[sid][j], i = Number(j);
-          var expectedType = e[3] ? "paragraph" : "quote";
+          var expectedType = sid === "ask-simulation-opening" ? "hypothesis" : e[3] ? "paragraph" : "quote";
           if (!b || b.type !== expectedType) acFail("PASSAGE_ROLE " + sid + "[" + j + "] requires a " + expectedType);
           if (!acOpens(b, e[1])) acFail("PASSAGE_ROLE " + sid + "[" + j + "] no longer opens with its words");
           if (e[2] === null ? i !== 0 : !acOpens(runs[sid][i - 1], e[2]))
@@ -511,13 +513,17 @@
       if (count.voice !== want.voice || count.callout !== want.callout || count.synthesis !== (want.synthesis || 0))
         acFail("PASSAGE_ROLE names " + count.voice + " voice, " + count.callout + " callout and " + count.synthesis +
           " synthesis passages where " + want.voice + ", " + want.callout + " and " + (want.synthesis || 0) + " are expected");
-      var pull = PULL_ROLE[key];
-      if (!pull || (pull[0] !== "voice" && pull[0] !== "callout" && pull[0] !== "framing")) acFail("the opening statement has no role");
-      if (pull[0] === "framing" ? !(typeof pull[2] === "string" && pull[2]) : pull.length > 2)
-        acFail(pull[0] === "framing" ? "the framing opening names no chip" : "the opening statement names a chip but is not framing");
-      if ((pull[0] === "framing" ? 1 : 0) !== (want.framing || 0))
-        acFail("PULL_ROLE names " + (pull[0] === "framing" ? 1 : 0) + " framing opening where " + (want.framing || 0) + " is expected");
-      if (!acOpens({ spans: AC.pull_quote }, pull[1])) acFail("the opening statement no longer opens with its words");
+      if (key === "ask_simulation") {
+        if (PULL_ROLE[key] || want.framing || AC.pull_quote) acFail("unexpected simulation frame");
+      } else {
+        var pull = PULL_ROLE[key];
+        if (!pull || (pull[0] !== "voice" && pull[0] !== "callout" && pull[0] !== "framing")) acFail("the opening statement has no role");
+        if (pull[0] === "framing" ? !(typeof pull[2] === "string" && pull[2]) : pull.length > 2)
+          acFail(pull[0] === "framing" ? "the framing opening names no chip" : "the opening statement names a chip but is not framing");
+        if ((pull[0] === "framing" ? 1 : 0) !== (want.framing || 0))
+          acFail("PULL_ROLE names " + (pull[0] === "framing" ? 1 : 0) + " framing opening where " + (want.framing || 0) + " is expected");
+        if (!acOpens({ spans: AC.pull_quote }, pull[1])) acFail("the opening statement no longer opens with its words");
+      }
       if (Object.keys(attention).length !== want.attention)
         acFail("ATTENTION names " + Object.keys(attention).length + " passages where " + want.attention + " are expected");
       Object.keys(attention).forEach(function (sid) {
@@ -634,19 +640,72 @@
       return panel;
     }
 
-    // Only these three positions in the simulation hypothesis may contain tables.
+    // The figure is native HTML on both pages. Its bracket and fork add no
+    // words, and the branch links must reach the two complete propositions.
+    function acQuestions(node, fig, opening) {
+      function check(selector, expected) {
+        var fields = node.querySelectorAll(selector);
+        if (fields.length !== expected.length || expected.some(function (value, i) {
+          return typeof value !== "string" || !value || fields[i].textContent !== value;
+        })) acFail("the four-question figure differs at " + selector);
+      }
+      if (fig.type !== "figure" || fig.id !== "fig-four-questions-about-consciousness" ||
+          node.id !== fig.id || !node.matches("figure.cfw-four") ||
+          !Array.isArray(fig.questions) || fig.questions.length !== 4 ||
+          !Array.isArray(fig.pivot) || fig.pivot.length !== 2 ||
+          !Array.isArray(fig.branches) || fig.branches.length !== 2)
+        acFail("malformed four-question figure");
+      check("h3", [fig.heading]);
+      check("ol li .four-term", fig.questions.map(function (row) { return row.term; }));
+      check("ol li .four-prompt", fig.questions.map(function (row) { return row.prompt; }));
+      check(".four-pivot p", fig.pivot);
+      check(".four-option .doc-label", fig.branches.map(function (b) { return b.label; }));
+      check(".four-option a", fig.branches.map(function (b) { return b.title; }));
+      check(".four-option p", fig.branches.map(function (b) { return b.prompt; }));
+      check(".cfwfig-foot p", [fig.caption]);
+      var links = node.querySelectorAll(".four-option a");
+      fig.branches.forEach(function (branch, i) {
+        var statement = opening[i ? 21 : 4];
+        if (branch.target !== statement.id || links[i].getAttribute("href") !== "#" + statement.id ||
+            statement.heading !== branch.label + " // " + branch.title)
+          acFail("the figure does not lead to the corresponding hypothesis");
+      });
+    }
+
+    function acSimulationOpening(AC) {
+      var nodes = acRoot.children;
+      if (document.getElementById(titleId).textContent !== AC.title ||
+          !Array.isArray(AC.opening) || AC.opening.length !== 22 || nodes.length !== AC.opening.length + 1 ||
+          !nodes[0].isEqualNode(acSpans(el("p", "askc-intro doc-lede"), AC.introduction)))
+        acFail("incomplete simulation opening");
+      AC.opening.forEach(function (block, i) {
+        var node = nodes[i + 1];
+        if (i === 9) return acQuestions(node, block, AC.opening);
+        if (i === 4 || i === 21) {
+          var role = PASSAGE_ROLE.ask_simulation["ask-simulation-opening"][i][0];
+          if (block.id !== (i === 4 ? "hypothesis-a" : "hypothesis-b") ||
+              !node.matches("section") || node.id !== block.id || node.children.length !== 2 ||
+              node.firstElementChild.textContent !== block.heading ||
+              !node.lastElementChild.isEqualNode(acPassage(block.spans, role, "askc-q", "askc-p")))
+            acFail("mismatched hypothesis at " + i);
+        } else {
+          if (block.type !== "paragraph") acFail("unexpected opening block at " + i);
+          var paragraph = acSpans(el("p", "askc-p doc-body"), block.spans);
+          if (i === 13) paragraph.id = "wave-analogy";
+          if (!node.isEqualNode(paragraph)) acFail("mismatched opening paragraph at " + i);
+        }
+      });
+    }
+
+    // Only these two positions in the simulation section may contain tables.
     var simulationTables = {
       "ask-simulation-2[1]": {
         name: "Separate commitments",
         headers: ["Claim", "What it commits you to"]
       },
       "ask-simulation-4[1]": {
-        name: "Four questions about consciousness",
-        headers: ["Question", "What it concerns"]
-      },
-      "ask-simulation-4[7]": {
         name: "An ocean wave and consciousness",
-        headers: ["Question", "Wave", "Consciousness, under my hypothesis"]
+        headers: ["Question", "Wave", "Consciousness as simulation"]
       }
     };
     function acSimulationTable(b, spec) {
@@ -691,7 +750,7 @@
         return acSimulationTable(b, simulationTables[where]);
       if (b.type === "paragraph") {
         var paragraph = acSpans(el("p", "askc-p doc-body"), b.spans);
-        if (where === "ask-simulation-4[8]") paragraph.id = "wave-exchange";
+        if (where === "ask-simulation-4[2]") paragraph.id = "wave-exchange";
         return paragraph;
       }
       if (b.type === "quote") return acPassage(b.spans, role, "askc-q", "askc-p");
@@ -763,7 +822,7 @@
         }
         var entry = roles[j];
         if (entry && entry[3]) {
-          var turnId = sectionId + "-turn-" + j;
+          var turnId = sectionId + "-turn-" + entry[4];
           if (!exchange) {
             exchange = into.appendChild(el("div", "doc-flow"));
             exchange.setAttribute("role", "group");
@@ -786,20 +845,24 @@
       });
     }
 
-    /* Built into a DETACHED fragment: nothing reaches the page unless all of it does. */
+    /* Commit the detached fragment only after the whole section validates. */
     var frag = document.createDocumentFragment();
     try {
       if (!AC) acFail("payload object absent");
       if (typeof AC.title !== "string" || !AC.title) acFail("missing title");
       var hypothesis = key === "ask_simulation";
-      if (hypothesis && (Object.keys(AC).sort().join(",") !== "introduction,pull_quote,sections,title" ||
+      if (hypothesis && (Object.keys(AC).sort().join(",") !== "introduction,opening,sections,title" ||
           !Array.isArray(AC.sections) || AC.sections.length !== 4))
-        acFail("malformed simulation hypothesis");
+        acFail("malformed simulation hypotheses");
       acCompactCheck(AC);
       acPassageCheck(AC);
-      acSpans(frag.appendChild(el("p", "askc-intro doc-lede")), AC.introduction);
-      frag.appendChild(acPassage(AC.pull_quote, PULL_ROLE[key][0], "askc-pull", "askc-pull", PULL_ROLE[key][2]));
-      if (!hypothesis) acAppend(frag, AC.distinctions, key + "-distinctions");
+      if (hypothesis) {
+        acSimulationOpening(AC);
+      } else {
+        acSpans(frag.appendChild(el("p", "askc-intro doc-lede")), AC.introduction);
+        frag.appendChild(acPassage(AC.pull_quote, PULL_ROLE[key][0], "askc-pull", "askc-pull", PULL_ROLE[key][2]));
+        acAppend(frag, AC.distinctions, key + "-distinctions");
+      }
 
       if (!Array.isArray(AC.sections) || AC.sections.length === 0) acFail("no sections");
       AC.sections.forEach(function (s, i) {
@@ -809,7 +872,7 @@
         sec.id = s.id;
         var heading = sec.appendChild(text(el("h3", "askc-h doc-subsection-title"), String(s.number) + " // " + s.heading));
         if (hypothesis) {
-          var blockCounts = [16, 3, 3, 18];
+          var blockCounts = [9, 3, 3, 12];
           if (s.id !== "ask-simulation-" + s.number || !Array.isArray(s.blocks) || s.blocks.length !== blockCounts[i])
             acFail("incomplete hypothesis subsection " + s.number);
           s.blocks.forEach(function (block, j) {
@@ -822,15 +885,16 @@
         frag.appendChild(sec);
       });
 
-      // The conclusion and axis each close with a compression. The hypothesis
-      // carries its compression once, in its opening frame.
+      // Only the conclusion and axis close with a compression.
       if (!hypothesis) frag.appendChild(acPanel("section", "askc-sec askc-compress", "compression", AC.compression));
 
       /* Everything validated. Only now does the real name replace the fallback. */
       var h2 = document.getElementById(titleId);
       if (h2) text(h2, AC.title);
-      acRoot.replaceChildren(frag);
+      if (hypothesis) acRoot.appendChild(frag);
+      else acRoot.replaceChildren(frag);
     } catch (e) {
+      if (hypothesis) text(document.getElementById(titleId), "ASK hypotheses");
       while (acRoot.firstChild) acRoot.removeChild(acRoot.firstChild);
       acRoot.appendChild(text(el("p", "askc-error"), failLine));
       if (window.console && console.error) console.error(e);
@@ -844,7 +908,7 @@
     "The ASK prospective axis could not be displayed because its content is missing or unrecognized.");
 
   renderStructuredSection("ask_simulation", "simulation", "simulation-title",
-    "The simulation hypothesis could not be displayed because its content is missing or unrecognized.");
+    "The simulation hypotheses could not be displayed because their content is missing or unrecognized.");
 
   function renderBoundary(account) {
     var root = document.getElementById("boundary-account");
