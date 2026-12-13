@@ -9,7 +9,7 @@
  * PRESENTATION COMES FROM THE VENDORED RULES. Every heading, paragraph, label,
  * quotation and preformatted block takes a role from surface-document.css, and
  * the space between roles comes from its compositions; the disclosure a
- * held-question ruling sits in and the panels of each part's framing opening, section 8's conclusion
+ * held-question ruling sits in and the panels of the two framing openings, section 8's conclusion
  * and each compression come from surface-panel.css and surface-treatments.css, as do the authorial
  * callout and attention rails.
  * index.html and cfw-release.js apply those classes beside the historical
@@ -29,12 +29,12 @@
 /* The shell declares no payload layout by contract, so the measure is this
    route's to set. No padding and no auto margin: .surface already owns the
    page's edge inset and its centering. */
-.cfw-conclusions { max-width: 68ch; }
+.cfw-conclusions { max-width: 68ch; overflow-wrap: anywhere; }
 
 /* Readers can enter either argument directly. Desktop navigation has a fixed
    top mark and fade, while the narrow layout seats its navigation below. */
-#conclusion, #consciousness-as-simulation, #wave-exchange { scroll-margin-top: var(--space-3); }
-:root[data-surface-nav-mode="desktop"] :is(#conclusion, #consciousness-as-simulation, #wave-exchange) {
+#conclusion, #consciousness-as-simulation, #simulation :is(section, p, blockquote)[id] { scroll-margin-top: var(--space-3); }
+:root[data-surface-nav-mode="desktop"] :is(#conclusion, #consciousness-as-simulation, #simulation :is(section, p, blockquote)[id]) {
   scroll-margin-top: calc(var(--surface-nav-top-depth) + var(--surface-nav-gap));
 }
 
@@ -52,6 +52,7 @@
 /* ---- counts ------------------------------------------------------------- */
 .counts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
 .counts li { display: flex; gap: var(--space-3); align-items: baseline; }
+.counts li > *, .orient-status > *, .doc-actions > * { min-width: 0; }
 /* The figure column. The document register has no numeral role; this keeps the
    route's own, declared as the "CFW count numeral" profile in role-profiles.json.
    The register's conformance check accepts the six figures as that declared
@@ -139,7 +140,8 @@
 
 /* ---- small screen ------------------------------------------------------- */
 @media (max-width: 767px) {
-  .rulings dl { grid-template-columns: 1fr; gap: var(--space-1) 0; }
+  .rulings dl { grid-template-columns: minmax(0, 1fr); gap: var(--space-1) 0; }
+  .doc-actions .surface-action { white-space: normal; max-width: 100%; }
   .rulings dt { margin-top: var(--space-2); }
 }
 

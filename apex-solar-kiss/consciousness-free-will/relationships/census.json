@@ -1,5 +1,5 @@
 {
-  "atlasSHA256": "f0c92efa8cdb6cf13c178fb6e76d3a1a7130d79bfcaace144e4e2b7e42d8e6db",
+  "atlasSHA256": "6276ab33df0a079731edead3fbd41dfd06f883df68f488cc20031e1726f6337c",
   "bases": {
     "expanded": {
       "all": {
@@ -439,7 +439,7 @@
       }
     }
   },
-  "familyGeneration": "v50",
+  "familyGeneration": "v52",
   "planes": {
     "primaryRecorded": 209,
     "primaryToSource": 790,
