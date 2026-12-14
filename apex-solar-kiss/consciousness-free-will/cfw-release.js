@@ -235,7 +235,7 @@
   };
   var COMPACT = {
     ask_conclusion: {
-      "ask_conclusion-distinctions": { 3: "CONSTITUTIVE QUESTION" },
+      "ask_conclusion-distinctions": { 3: "PRESENCE QUESTION" },
       "ask-conclusion-1": { 2: "FUNCTIONAL THINKING" },
       "ask-conclusion-2": { 11: "INSIDE THE OCCURRENCE" },
       "ask-conclusion-3": { 1: "SUBJECT S" },
