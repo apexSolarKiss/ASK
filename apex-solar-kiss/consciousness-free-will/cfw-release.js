@@ -191,9 +191,9 @@
      none, is outside it. */
   var PASSAGE_ROLE = {
     ask_conclusion: {
-      "ask-conclusion-2": { 1: ["callout", "How do I know ", "The interesting question is not:"],
-                            4: ["callout", "How can I know that ", "The harder question is:"],
-                            7: ["voice", "I am conscious.", "When another person or system says:"] },
+      "ask-conclusion-2": { 1: ["callout", "How do I know that I am experiencing anything?", "The first question concerns my own case."],
+                            4: ["callout", "How can I know that another apparent subject is experiencing anything?", "Now consider another subject."],
+                            7: ["voice", "I am conscious.", "Suppose another person or system says the following."] },
       "ask-conclusion-3": { 4: ["callout", "Across the subject boundary, proof becomes evidence.", "The cleanest compression is:"] },
       "ask-conclusion-6": { 14: ["callout", "\"It is simulated, therefore it cannot be conscious\"", "Therefore:"] },
       "ask-conclusion-8": { 0: ["synthesis", "Consciousness is self-authenticating to the subject", null] },
