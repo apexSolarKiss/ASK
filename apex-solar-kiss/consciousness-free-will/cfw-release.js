@@ -900,7 +900,7 @@
         sec.id = s.id;
         var heading = sec.appendChild(text(el("h3", "askc-h doc-subsection-title"), String(s.number) + " // " + s.heading));
         if (hypothesis) {
-          var blockCounts = [9, 3, 3, 12];
+          var blockCounts = [10, 3, 3, 12];
           if (s.id !== "ask-simulation-" + s.number || !Array.isArray(s.blocks) || s.blocks.length !== blockCounts[i])
             acFail("incomplete hypothesis subsection " + s.number);
           s.blocks.forEach(function (block, j) {
