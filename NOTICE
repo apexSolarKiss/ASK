@@ -98,13 +98,15 @@ and the canonical browser-icon set from design-system-ASK
   - surface-input.css          — the shared single-line text input, vendored as
                                  a pinned byte-identical copy and not modified
                                  here. Presentation and interaction only: it owns
-                                 no label, width, placement or behavior. The CFW
-                                 conclusions page's search field takes it in its
-                                 query role, and the CFW mind map's atlas drawer
-                                 search takes it, in the vendored radial
-                                 pattern's own markup, at its compact density and
-                                 in its query role; their hover and focus edge is
-                                 the attention edge of surface-action.css
+                                 no label, width, placement or behavior. The
+                                 CFW conclusions page uses the standard
+                                 density for search. The Radial map's atlas
+                                 drawer and the dialog opened by Find record
+                                 on Recorded relationships use the compact
+                                 density. The vendored radial pattern supplies
+                                 the drawer markup. All three fields use the
+                                 query role and the attention edge from
+                                 surface-action.css on :hover and :focus-visible.
   - surface-document.css       — the shared document register, vendored as a
                                  pinned byte-identical copy and not modified
                                  here. Presentation only: text roles, the space
@@ -127,10 +129,12 @@ and the canonical browser-icon set from design-system-ASK
                                  portfolio page its tagline, as a quotation
   - surface-treatments.css     — the shared surface treatments, vendored as a
                                  pinned byte-identical copy and not modified
-                                 here. Presentation only; the CFW conclusions
-                                 page consumes its disclosure, for thirteen
-                                 blocks, its surface axes, emphasis rail and
-                                 label, the CFW Figures page its disclosure,
+                                 here. Presentation only. The CFW conclusions
+                                 page has fourteen disclosures. Thirteen are
+                                 in the HTML and cfw-release.js adds the
+                                 fourteenth. The page also uses the surface
+                                 axes, emphasis rail and label. The CFW
+                                 Figures page uses the disclosure treatment
                                  for three blocks, surface axes, bordered
                                  label, fill paint, including the neutral fill
                                  for their figures' entity shapes, and marker,
