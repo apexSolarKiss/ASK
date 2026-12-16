@@ -5,7 +5,7 @@ This repo's `AGENTS.md` is a **resolved carrier**: the shared execution protocol
 <!-- BEGIN carrier-metadata -->
 CARRIER_TYPE: resolved-local
 SHARED_BLOCK_SOURCE: apexSolarKiss/control-surface/protocol/AGENTS.shared.md
-SHARED_BLOCK_PIN: 6c066b812dec73b82e2908c8c82dfd099ee0cbdc
+SHARED_BLOCK_PIN: 138225471d2f36e6307e340fa8d9d84496c77010
 PROFILES: [core-ecology]
 GRANT_FRAGMENT: none
 OPERATING_SURFACE: direct-core
@@ -22,6 +22,8 @@ OPERATING_SURFACE: direct-core
 - **Grounding note** (external) = repo-external context: intent, audience, philosophy, foundational premises, durable loose threads.
 - **Per-conversation / task state** (ChatGPT thread history, task lists, in-flight session context) = ephemeral; does NOT belong in the grounding note.
 - **Private agent memory** (e.g. Claude Code's MEMORY.md) = non-authoritative operator context. It MAY retain ASK-authorized incidents, anti-re-derivation pointers, worked examples, refusal/supersession records, tool/vendor occupancy, and other operator context **within that memory's authorized owning surface** — but it NEVER owns durable project truth or workflow protocol (see §Verification Claims). Wall-bound material remains on the owning side of the wall; this rule creates no cross-wall read, copy, or retention authority. Retention conditions and the authorization required for any memory write are governed by §Learning Disposition and §Private-Memory Write Gate.
+
+Apply the rules that govern the actor, operation and destination together. A local rule can add a safeguard, select an allowed option or record an authorized exception within its stated scope and prerequisites. A claim of local precedence alone cannot waive approval, review, access limits or private-memory safeguards. If a conflict remains, hold the disputed action, identify the controlling authority and obtain a decision from that authority.
 
 ### Aging-Rate Principle
 <!-- rule-id: aging-rate-principle -->
@@ -508,7 +510,7 @@ The scan rule may live in `AGENTS.md`; the token list, translation table, and pr
 
 When ASK has approved the scoped diff, the workflow continues through commit and push to PR creation.
 
-If the project meets the preconditions for adversarial collaboration (per [*Adversarial Collaboration*](https://atomicspacekitten.substack.com/p/adversarial-collaboration)) — hardened backbone, active architectural uncertainty, configured advisor surface — hold at `PR created` until the advisor relay returns approval, then continue to merge. The pushed-not-merged PR is the advisor's structural review window.
+If the project meets the preconditions for adversarial collaboration (per [*Adversarial Collaboration*](https://atomicspacekitten.substack.com/p/adversarial-collaboration)) — hardened backbone, active architectural uncertainty, configured advisor surface — hold at `PR created` until the advisor relay returns approval, then continue to merge. **Stage 2** is the advisor’s review of the pushed PR before merge. Use the PR identity in §Advisor-Readable Review Objects.
 
 ASK forwarding an advisor approval to the executor is the relay. Forwarding may be done by pasting the advisor's approval, summary, or equivalent review result. No additional approval phrase is required after the forwarding act.
 
@@ -734,7 +736,7 @@ If a proposed update says "the project currently should do X," it does not belon
 ## Ecology intake specifics
 
 - The core ASK ecology is a **declared multi-repo operating surface**: its repos share one external operating surface (`ecology-ASK-EXTERNAL/` for the studio repos; per-repo `<project>-EXTERNAL/` remains the ordinary standalone convention) while repo authority, grounding notes, and workflows remain separate.
-- Routed handoffs into this surface land in the **shared intent inbox at the exact live path declared by the surface's current `_INDEX` and `_LAYOUT`**, carrying `-TBI`. A **fresh routed handoff awaiting first ingestion** resolves the overlay by renaming `-TBI` to `-ingested` in place; any other marked artifact — a PTX, an ordinary report, or a routed instance already ingested or dispositioned — has `-TBI` removed only, its underlying filename unchanged. The target post-cutover convention is `ecology-ASK-EXTERNAL/intent-INbox/` with `_STATE.md` as its structural inbox-state carrier — read immediately before ingestion, where `OPEN` permits ordinary governed ingestion, `FROZEN` blocks every routed artifact absent an exact-filename exception, and `PARTIAL-HOLD` blocks only the named scope on the same exact-filename terms. **Exceptions are exact filenames or explicitly `NONE`** — a scope description, a category, or a bare hold with no exception list is malformed. The record also carries the held scope, the ASK authorization locator, effective time, and a review trigger. Before cutover the carrier's absence is not nonconformance; **once declared active, an unreachable or malformed `_STATE.md` fails closed for ingestion** rather than defaulting to `OPEN`. **Until the surface cutover is recorded, the current mapped path remains required and operative**; only absence of the *target* `intent-INbox/` plane and its `_STATE.md` is permitted pre-cutover. When a disposition requires a durable record, that record is written in the **shared ecology scratch** `ecology-ASK-EXTERNAL/scratch/` in the same bounded operation as the terminal rename. A co-located `-supersededA` intake artifact is retired lineage — never queue membership and never an ingestion event.
+- Routed handoffs into this surface land in the **shared intent inbox at the exact live path declared by the surface's current `_INDEX` and `_LAYOUT`**, carrying `-TBI`. A **fresh routed handoff awaiting first ingestion** resolves the overlay by renaming `-TBI` to `-ingested` in place; any other marked artifact — a PTX, an ordinary report, or a routed instance already ingested or dispositioned — has `-TBI` removed only, its underlying filename unchanged. The active inbox is `ecology-ASK-EXTERNAL/intent-INbox/`. Read its `_STATE.md` immediately before ingestion. An unreachable or malformed state record blocks ingestion. `OPEN` permits ordinary governed ingestion. `FROZEN` blocks all routed artifacts except those explicitly listed. `PARTIAL-HOLD` applies the same rule within the named scope. **Exceptions are exact filenames or explicitly `NONE`**. A category, a scope description or an omitted list is malformed. The record also carries the held scope, the ASK authorization locator, effective time and a review trigger. When a disposition requires a durable record, that record is written in the **shared ecology scratch** `ecology-ASK-EXTERNAL/scratch/` in the same bounded operation as the terminal rename. A co-located `-supersededA` intake artifact is retired lineage — never queue membership and never an ingestion event.
 - **Movement between the five core repos is a hard repo-boundary reset**, not a cross-surface handoff: read the destination repo's grounding note and `AGENTS.md`, verify live state, and work under its own branch / diff / review / merge gates. Do **not** create a `-TBI` addressed to a surface this surface already operates **as a handoff marker** — though ASK may still apply the orthogonal terminal `-TBI` overlay to a same-surface artifact that must be fed or re-fed into an active thread, which produces ordinary active-context ingestion and no handoff, source-of-intent relation, or repo authority.
 - **Physical co-location does not merge repo authority.** Sharing one external directory does not transfer decision ownership; resulting actions follow each owning repo's or canonical's governing workflow.
 - The current membership of the directly-operated core is **operator-side topology, not repo truth**; the operator canonical is authoritative on which surfaces are in it. The **handoff-marker use** of `-TBI` applies to material crossing between separately-operated or walled surfaces. The orthogonal terminal overlay may also be applied to an eligible same-surface artifact or addressed copy under the preceding rule.
@@ -745,7 +747,7 @@ Method-altitude articulation: `method-ASK/docs/source-of-intent.md` §Inbound ha
 <!-- BEGIN local-delta -->
 ## ASK-Local
 
-These rules are the repo-local delta for `ASK` (the live public front door at A-S-K.studio) on top of the shared protocol + `core-ecology` profile above. `ASK`'s local delta wins for `ASK` where an explicit conflict exists.
+These rules are the repo-local delta for `ASK` (the live public front door at A-S-K.studio) on top of the shared protocol + `core-ecology` profile above. Apply the shared [Source-of-Truth Boundaries](#source-of-truth-boundaries) to these rules.
 
 ## Production surface
 
