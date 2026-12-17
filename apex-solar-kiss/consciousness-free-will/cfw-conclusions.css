@@ -31,10 +31,12 @@
    page's edge inset and its centering. */
 .cfw-conclusions { max-width: 68ch; overflow-wrap: anywhere; }
 
-/* Readers can enter either argument directly. Desktop navigation has a fixed
+/* Readers can enter each argument directly. Desktop navigation has a fixed
    top mark and fade, while the narrow layout seats its navigation below. */
-#conclusion, #consciousness-as-simulation, #simulation :is(section, p, blockquote)[id] { scroll-margin-top: var(--space-3); }
-:root[data-surface-nav-mode="desktop"] :is(#conclusion, #consciousness-as-simulation, #simulation :is(section, p, blockquote)[id]) {
+#conclusion, #axis, #consciousness-as-simulation, #boundary-self-maintenance-and-felt-need,
+  .askc :is(section, h3, h4, p, blockquote)[id] { scroll-margin-top: var(--space-3); }
+:root[data-surface-nav-mode="desktop"] :is(#conclusion, #axis, #consciousness-as-simulation, #boundary-self-maintenance-and-felt-need,
+  .askc :is(section, h3, h4, p, blockquote)[id]) {
   scroll-margin-top: calc(var(--surface-nav-top-depth) + var(--surface-nav-gap));
 }
 
@@ -111,6 +113,12 @@
 
 /* Each named hypothesis is a single heading with a chip and a title. */
 .askc-hypothesis > h3 { margin: 0; }
+
+/* Keep scrolling within the comparison. Each title names both the scroll
+   region and its native table, so neither needs a duplicate caption. */
+.askc .doc-titled { min-width: 0; }
+.askc .doc-titled > .doc-deep-title { margin: 0; }
+.askc ol.askc-ul { padding-left: var(--space-6); }
 
 /* Reserve the unbroken key in the wave comparison. The commitments table
    uses its first column for full claims and keeps its own wrapping. */
