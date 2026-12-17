@@ -12,7 +12,90 @@
 (function () {
   "use strict";
 
+  /* The inline contents also supply the logo panel. The shell reads the
+     template once, after this script. None of this needs the atlas. */
+  function prepareContents() {
+    var contents = document.querySelector('.cfw-conclusions nav[aria-label="On this page"] .doc-toc-list');
+    var source = document.querySelector("template.surface-nav-source");
+    if (!contents || !source) return;
+    var current = source.content.querySelector(".surface-nav-local > [data-surface-nav-current]");
+    if (!current) return;
+    var children = document.createElement("ul");
+    var sections = new Map();
+    contents.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      var hash = link.getAttribute("href");
+      var target = document.getElementById(hash.slice(1));
+      if (!target) return;
+      sections.set(hash, target);
+      var item = document.createElement("li");
+      var child = document.createElement("a");
+      child.setAttribute("href", hash);
+      child.textContent = link.textContent;
+      item.appendChild(child);
+      children.appendChild(item);
+    });
+    current.appendChild(children);
+
+    /* WebKit can paint keyboard focus after a tap. Keep real focus and
+       native links. Only a matching press, click and arrival can quiet the
+       heading. A panel jump waits for the shell to close and unlock first. */
+    var press = null, pending = null, marked = null, expiry;
+    function cancel() {
+      clearTimeout(expiry);
+      press = pending = null;
+    }
+    function clearMark() {
+      if (marked) marked.removeAttribute("data-cfw-pointer-entry");
+      marked = null;
+    }
+    function reset() { cancel(); clearMark(); }
+    function sectionLink(event) {
+      if (!event.isTrusted || event.button !== 0 || event.defaultPrevented ||
+          event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return null;
+      var a = event.target.closest('a[href^="#"]');
+      return a && !a.target && !a.hasAttribute("download") && sections.has(a.hash) ? a : null;
+    }
+    document.addEventListener("keydown", reset, true);
+    document.addEventListener("pointercancel", cancel, true);
+    window.addEventListener("pagehide", reset);
+    document.addEventListener("pointerdown", function (event) {
+      cancel();
+      if (event.isPrimary) press = sectionLink(event);
+    }, true);
+    document.addEventListener("pointerup", function () {
+      if (press) expiry = setTimeout(cancel, 500);
+    }, true);
+    document.addEventListener("click", function (event) {
+      var link = press;
+      cancel();
+      if (!link || !event.detail || link !== sectionLink(event)) return;
+      pending = sections.get(link.hash);
+      /* A repeated fragment may only scroll. Discard an unused match
+         after native navigation or dialog close, even if focus never moves. */
+      expiry = setTimeout(cancel, link.closest("dialog") ? 1200 : 0);
+    }, true);
+    document.addEventListener("close", function (event) {
+      if (pending && event.target.id === "surface-nav-panel") cancel();
+    }, true);
+    document.addEventListener("focusin", function (event) {
+      if (!pending) return;
+      if (event.target === pending) {
+        clearMark();
+        marked = pending;
+        marked.setAttribute("data-cfw-pointer-entry", "");
+      } else if (event.target.matches("button.surface-mark")) {
+        return;  // The shell restores the invoking mark before following the fragment.
+      }
+      cancel();
+    }, true);
+    document.addEventListener("focusout", function (event) {
+      if (event.target === marked) clearMark();
+    }, true);
+  }
+  prepareContents();
+
   var D = window.CFW_ATLAS, typography = window.CFWType;
+  if (!D) return;
 
   /* ---- conclusions: the six rulings, rendered from the payload --------- */
   var ORDER = ["ruled", "retained", "adopted", "re-held", "residual", "NOT"];
@@ -911,7 +994,10 @@
         var list = el(ordered ? "ol" : "ul", "askc-ul doc-body");
         if (ordered) list.setAttribute("aria-labelledby", "three-readings-of-self-awareness");
         b.items.forEach(function (item) { list.appendChild(acSpans(el("li"), item)); });
-        return list;
+        if (!ordered) return list;
+        var rail = el("div", "doc-group surface-emphasis-rail surface-emphasis--magenta");
+        rail.appendChild(list);
+        return rail;
       }
       acFail('unknown block type "' + b.type + '"');
     }

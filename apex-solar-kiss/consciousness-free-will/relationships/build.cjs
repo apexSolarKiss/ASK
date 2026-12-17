@@ -121,6 +121,7 @@ const limits = Object.fromEntries(qualified.map(row => {
 const output = JSON.stringify(limits, null, 2) + '\n';
 if (process.argv.includes('--check')) {
   require('../check-typography.cjs')(atlas);
+  require('../check-navigation.cjs')();
   assert.equal(read('qualifications.json'), output, 'Run build.cjs to refresh the radial qualifications.');
 } else {
   fs.writeFileSync(path.join(__dirname, 'qualifications.json'), output);

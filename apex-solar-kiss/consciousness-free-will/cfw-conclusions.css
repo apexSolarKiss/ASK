@@ -34,10 +34,25 @@
 /* Readers can enter each argument directly. Desktop navigation has a fixed
    top mark and fade, while the narrow layout seats its navigation below. */
 #conclusion, #axis, #consciousness-as-simulation, #boundary-self-maintenance-and-felt-need,
+  #survey, #questions, #evidence,
   .askc :is(section, h3, h4, p, blockquote)[id] { scroll-margin-top: var(--space-3); }
 :root[data-surface-nav-mode="desktop"] :is(#conclusion, #axis, #consciousness-as-simulation, #boundary-self-maintenance-and-felt-need,
+  #survey, #questions, #evidence,
   .askc :is(section, h3, h4, p, blockquote)[id]) {
   scroll-margin-top: calc(var(--surface-nav-top-depth) + var(--surface-nav-gap));
+}
+
+/* Keep focus on the fragment target. Draw its cue at the heading so a
+   long essay cannot acquire a page-sized outline. Without :has() or the
+   direct heading, the browser keeps its own focus indicator. */
+@supports selector(:has(> h2)) {
+  .cfw-conclusions > .doc-titled[tabindex="-1"]:focus:has(> h2.doc-section-title) {
+    outline: none;
+  }
+  .cfw-conclusions > .doc-titled[tabindex="-1"]:focus:not([data-cfw-pointer-entry]) > h2.doc-section-title {
+    outline: 2px solid var(--fg-1);
+    outline-offset: 2px;
+  }
 }
 
 /* The status row. The words take the operative-label role; with no outline
@@ -118,7 +133,8 @@
    region and its native table, so neither needs a duplicate caption. */
 .askc .doc-titled { min-width: 0; }
 .askc .doc-titled > .doc-deep-title { margin: 0; }
-.askc ol.askc-ul { padding-left: var(--space-6); }
+/* Keep the native numerals inside the rail as readers enlarge the text. */
+.askc ol.askc-ul { padding-left: max(var(--space-6), 4em / 3); }
 
 /* Reserve the unbroken key in the wave comparison. The commitments table
    uses its first column for full claims and keeps its own wrapping. */
