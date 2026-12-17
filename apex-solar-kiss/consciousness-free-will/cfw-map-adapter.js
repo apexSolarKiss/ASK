@@ -21,6 +21,9 @@
    holds more than one. And an explicit NONE in a source record's "bears on" or "relation IDs" field
    reads as words. The payload keeps every row and every value.
 
+   For F-001 and F-002 the list keeps each limb, event and grade together at both ends
+   of the reference. A source’s own fidelity stays in the source record.
+
    Fourth, a recorded reference adopted after extraction (on N-121, N-099 or T-006)
    names its read event and grades in its note, and its proposition's numeral where its edge line
    numbers its propositions. For each, the table ADOPTED below states in
@@ -44,7 +47,7 @@
   if (!A || !Array.isArray(A.objects)) throw new Error('cfw-map: the published payload (atlas-data.public.js) is not loaded');
 
   /* the exported plate carries the map toolbar’s release and generation */
-  var STAMP = 'RELEASE 1.21 STRUCTURED SURVEY // FAMILY GENERATION V62';
+  var STAMP = 'RELEASE 1.22 STRUCTURED SURVEY // FAMILY GENERATION V64';
 
   /* ------------------------------------------------------------ the tables -- */
   var REGION_LABEL = {
@@ -212,7 +215,7 @@
   /* relations by plane. Registered: canonical, directed. Recorded: a carrier field; an edge to an
      evidence owner becomes a record link, never drawn as a line (a source record opened on its own
      frames the map objects it links to: inspector.linkPlanes below). Unedged: a declared
-     non-linkage. */
+     non-linkage. Withdrawn labels belong to the history in Recorded relationships. */
   var edges = [];
   (A.registered || []).forEach(function (e) {
     if (byId.has(e.from) && byId.has(e.to))
@@ -225,12 +228,23 @@
     if (byId.has(e.from) && byId.has(e.to)) edges.push({ from: e.from, to: e.to, plane: 'unedged', type: 'declared non-linkage', note: e.reason || '' });
   });
 
+  /* Keep repeated uses of one event distinct. Each limb carries its own reference. */
+  var extractedNotes = new Map(), extractedReadings = new Set();
+  var methodNote = 'F-001 and F-002 used extracted text. The grades describe those readings. ' +
+                   'Check coverage of the passage before relying on it. Verify wording and permission separately before quoting.';
   /* the order a source record lists its linked map objects in: each primary object by its first
      recorded reference to any source */
   var firstEvidence = new Map();
   (A.recorded || []).forEach(function (e, i) {
     var a = byId.get(e.from), b = byId.get(e.to);
     if (!a || !b) return;
+    if (e.kind === 'claim-evidence' && (e.from === 'CFW-F-001' || e.from === 'CFW-F-002')) {
+      var key = e.from + '|' + e.to;
+      if (!extractedNotes.has(key)) extractedNotes.set(key, []);
+      extractedNotes.get(key).push(e.note);
+      extractedReadings.add(e.from);
+      extractedReadings.add(e.to);
+    }
     var p = b['class'] === RECORD_CLASS ? a : a['class'] === RECORD_CLASS ? b : null;
     if (p && p['class'] !== RECORD_CLASS && !firstEvidence.has(p.id)) firstEvidence.set(p.id, i);
   });
@@ -387,6 +401,7 @@
       var o = t.node.data, sd = stateOf(t.node.state);
       var ev = sourcesOf(t.id, ctx);
       var out = [{ type: 'state' }];
+      if (extractedReadings.has(t.id)) out.push({ type: 'note', text: methodNote });
       if (o.ask_ruled || o.not_ask_ruled || o.authority_note) out.push({ type: 'fields', title: 'authority', fields: [
         { label: 'ASK ruled', value: o.ask_ruled, format: 'structured', tone: 'earned' },
         { label: 'NOT ASK ruled', value: o.not_ask_ruled, format: 'structured', tone: 'muted' },
@@ -414,12 +429,7 @@
          a source that bears on a held question, and under a ruling the heading must not call it support */
       out.push({ type: 'references', title: 'linked source records // {count}', head: 8, more: 'show all {count} linked source records',
                  items: ev.map(function (e) {
-                   var s = e.other.data || {};
-                   /* a pair whose every reference names its read event shows that event, not the
-                      source's own fidelity */
-                   var detail = [readEvents(adoptedOf(t.id, e.other.id), e.rows) ||
-                                 (s.fidelity ? 'fidelity ' + s.fidelity : null), several(e.rows)].filter(Boolean).join('; ');
-                   return { id: e.other.id, text: cap(e.other.label, 120), detail: detail || undefined };
+                   return reference(e, t.id, e.other.id, 120);
                  }) });
       var qf = qualificationFields(ev, function (e) { return adoptedOf(t.id, e.other.id); });
       if (qf.length) out.push({ type: 'fields', title: QUALIFIED_TITLE, fields: qf });
@@ -455,6 +465,20 @@
     return out;
   }
   function several(rows) { return rows > 1 ? rows + ' recorded references' : null; }
+  function reference(e, objectId, sourceId, limit) {
+    var text = cap(e.other.label, limit);
+    var notes = extractedNotes.get(objectId + '|' + sourceId);
+    var detail;
+    if (notes) {
+      // Reference text preserves limb case. The small detail label displays in capitals.
+      text += ' // ' + notes.join(' // ');
+    } else {
+      detail = readEvents(adoptedOf(objectId, sourceId), e.rows);
+      var source = e.other.data || {};
+      if (!detail && e.other.id === sourceId && source.fidelity) detail = 'fidelity ' + source.fidelity;
+    }
+    return { id: e.other.id, text: text, detail: [detail, several(e.rows)].filter(Boolean).join('; ') || undefined };
+  }
   /* the read events of a pair's references, once each, where every reference of the pair is adopted;
      otherwise null, and the entry keeps what it showed before */
   function readEvents(qs, rows) {
@@ -498,7 +522,8 @@
     var o = t.node.data;
     var back = linkedObjects(t.id, ctx);
     var out = [];
-    /* FIRST, WHAT THE PUBLISHED ATLAS LINKS THIS SOURCE TO. A source is not plotted, so its record
+    if (extractedReadings.has(t.id)) out.push({ type: 'note', text: methodNote });
+    /* WHAT THE PUBLISHED ATLAS LINKS THIS SOURCE TO. A source is not plotted, so its record
        opens with no selection of its own; the panel says at once which map objects are joined to it
        by a recorded reference, or that the atlas records none. "Linked" is deliberately neutral. A
        recorded reference may be a node's or a claim's evidence, or only a held question the source
@@ -508,8 +533,7 @@
     if (back.length) {
       out.push({ type: 'references', title: 'linked map objects // {count}', head: 8, more: 'show all {count} linked map objects',
                  items: back.map(function (e) {
-                   var detail = [readEvents(adoptedOf(e.other.id, t.id), e.rows), several(e.rows)].filter(Boolean).join('; ');
-                   return { id: e.other.id, text: cap(e.other.label, 90), detail: detail || undefined };
+                   return reference(e, e.other.id, t.id, 90);
                  }) });
       out.push({ type: 'note', text: 'Recorded links in the published atlas. Choosing a link selects that object on the map.' });
       /* under a filter, how many of those objects the map shows, so a link not shown does not read as
@@ -607,7 +631,7 @@
                    unedged: 'unedged context \u2014 never drawn, inspector only' }[p] || p;
         },
         order: ['registered', 'recorded', 'unedged'], locked: ['unedged'] },
-      { id: 'rtype', title: 'registered relation type', family: 'relations', note: 'the type recorded on the eight canonical CFW-R relations',
+      { id: 'rtype', title: 'registered relation type', family: 'relations', note: 'Three claims bear on held questions. These links show relevance only.',
         value: function (e) { return e.plane === 'registered' ? e.type : undefined; },
         order: 'value' }
     ],

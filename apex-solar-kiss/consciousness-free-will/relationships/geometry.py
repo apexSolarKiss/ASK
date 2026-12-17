@@ -225,8 +225,8 @@ def layout(pairs):
 
 def assert_expected(census, coords, primary, sources):
     expected = {
-        "primary": [(217,212,126,0,422,None,124), (8,8,12,0,536,None,6), (68,68,96,0,452,None,23)],
-        "expanded": [(1106,999,380,219,168,294,519), (8,8,12,0,536,513,6), (858,756,372,188,176,325,327)],
+        "primary": [(212,207,124,0,424,None,124), (3,3,5,0,543,None,3), (63,63,94,0,454,None,11)],
+        "expanded": [(1101,994,378,219,170,294,519), (3,3,5,0,543,513,3), (853,751,370,188,178,325,327)],
     }
     assert (len(primary),len(sources)) == (548,513), "different edition: recheck expected corpus"
     for mode, cases in expected.items():
@@ -254,6 +254,7 @@ def build():
     census = {
         "atlasSHA256": input_hash, "familyGeneration": data["meta"]["family_generation"],
         "population": {"primary":len(primary),"sources":len(sources),"total":len(objects)},
+        "withdrawn": len(data["withdrawn"]),
         "planes": {"registered":len(registered),"recorded":len(recorded),"unedged":len(data["unedged"]),
                    "primaryRecorded":len(primary_refs),
                    "sourceToPrimary":sum(e["from"] in sources and e["to"] in primary for e in recorded),
@@ -264,6 +265,7 @@ def build():
     coordinates = {}
     opening = {"CFW-"+s for s in ["Q-001","N-413","N-414","B-002","B-003","C-001","C-004","C-007"]}
     controls = [("CFW-F-001","CFW-N-272"),("CFW-B-002","CFW-B-004"),("CFW-B-003","CFW-B-004")]
+    controls.extend((r["former_from"], r["former_to"]) for r in data["withdrawn"])
     for mode, rows in [("primary", registered+primary_refs), ("expanded", registered+recorded)]:
         source_basis = mode == "expanded"
         suppressed = [e for e in rows if e["from"] not in questions and e["to"] not in questions]
@@ -272,21 +274,21 @@ def build():
         pairs = Counter(pair(e) for e in rows)
         neighbors, comps = groups(pairs)
         assert all(tuple(sorted(ab)) not in pairs for ab in controls), "forbidden geometry edge"
-        assert {"CFW-C-008","CFW-C-009"} in [set(c) for c in comps if len(c)==2], "missing unresolved conflict component"
+        assert {"CFW-C-008","CFW-C-009"}.isdisjoint(neighbors), "the withdrawn comparison has no placement"
         assert pairs[("CFW-C-001","CFW-Q-001")] == 2
         if source_basis:
             assert {"CFW-N-099", "CFW-T-006", "CFW-S-111"} in [set(c) for c in comps if len(c) == 3]
             for record in ("CFW-N-099", "CFW-T-006"):
                 assert pairs[tuple(sorted((record, "CFW-S-111")))] == 2
         opening_rows = [e for e in rows if e["from"] in opening and e["to"] in opening]
-        assert len(opening_rows)==12 and len({pair(e) for e in opening_rows})==11
+        assert len(opening_rows)==10 and len({pair(e) for e in opening_rows})==9
         deg = {n:len(neighbors.get(n,[])) for n in ("CFW-Q-001","CFW-S-232","CFW-N-272","CFW-T-020","CFW-N-121")}
         assert deg["CFW-Q-001"] == (87 if source_basis else 51)
         assert deg["CFW-S-232"] == (46 if source_basis else 0)
         assert sorted(neighbors.get("CFW-N-272",[])) == (["CFW-S-232","CFW-S-247","CFW-S-310"] if source_basis else [])
         coordinates[mode], geom = layout(pairs)
         bases["geometry"] = geom
-        bases["controls"] = {"namedDegrees":deg,"openingRows":12,"openingPairs":11}
+        bases["controls"] = {"namedDegrees":deg,"openingRows":10,"openingPairs":9}
         census["bases"][mode] = bases
     assert_expected(census,coordinates,primary,sources)
     return {"census.json": encoded(census), "coordinates.json": encoded(coordinates)}

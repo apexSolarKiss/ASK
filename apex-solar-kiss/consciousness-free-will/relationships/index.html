@@ -79,7 +79,6 @@
           <div class="reading-tabs" role="group" aria-labelledby="reading-label">
             <button type="button" class="surface-choice" data-view="overview">Whole map</button>
             <button type="button" class="surface-choice" data-view="opening">Shared question</button>
-            <button type="button" class="surface-choice" data-view="conflict">Unresolved conflict</button>
           </div>
         </div>
         <span id="basiscount" class="count"></span>
@@ -140,11 +139,18 @@
           <summary><span class="surface-disclosure-label">Component census</span><span class="surface-disclosure-indicator" aria-hidden="true">▼</span></summary>
           <p id="groups" class="surface-disclosure-body"></p>
         </details>
+        <details id="withdrawn" class="guide surface-disclosure surface-material-panel surface-attach-free surface-elevation-flush">
+          <summary><span class="surface-disclosure-label">Withdrawn relations</span><span class="surface-disclosure-indicator" aria-hidden="true">▼</span></summary>
+          <div class="surface-disclosure-body">
+            <p>The survey keeps all eight relation IDs. Five now record why the survey withdrew a link. Use Find record to read either endpoint by ID.</p>
+            <div id="withdrawal-history"></div>
+          </div>
+        </details>
         <details class="guide surface-disclosure surface-material-panel surface-attach-free surface-elevation-flush">
           <summary><span class="surface-disclosure-label">How to read this map</span><span class="surface-disclosure-indicator" aria-hidden="true">▼</span></summary>
           <div class="surface-disclosure-body">
             <p>The layout approximates path distance within each connected group. Groups are packed to fit the drawing area. Select a record and inspect its rows to interpret a connection.</p>
-            <p>Solid lines show registered relations, including challenges and conflicts. Dashed lines show references recorded in atlas fields. Authors with different positions may address the same question or cite the same source.</p>
+            <p>Solid lines show the three registered relations. Each marks a claim’s relevance to a held question. R-0001 once marked a claim of necessity. A definition of access helps frame Q-001 but leaves open whether the occupant of the root role must be conscious. Dashed lines show references recorded in atlas fields. Authors with different positions may address the same question or cite the same source.</p>
             <p>Circles show survey positions, squares show claims, hexagons show held questions, diamonds show ASK mappings, triangles show architecture-pressure records and rings show theory cards. Sources use a hollow neutral mark. Color carries the atlas state. Cyan means re-held, red contested, green ASK-ruled, yellow partially tested and violet ASK-typed. Neutral marks cover recorded or unclassified states.</p>
             <p>Both bases use saved coordinates. The link filter changes which relations you see. Use Find record or List to navigate by text. Find record includes every released record, including those outside the current map.</p>
           </div>

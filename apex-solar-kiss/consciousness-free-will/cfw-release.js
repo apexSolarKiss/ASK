@@ -1147,7 +1147,8 @@
   var COUNTS = [
     [primary, "primary objects on the map"],
     [byClass["CFW-S"] || 0, "evidence owners: searchable source records, opened in the radial map’s inspector"],
-    [D.registered.length, "registered relations: the only relation lines always drawn"],
+    [D.registered.length, "active registered relations"],
+    [(D.withdrawn || []).length, "withdrawn relations kept in the history"],
     [D.recorded.length, "recorded references between objects and evidence"],
     [D.unedged.length, "explicit non-linkages: recorded as NOT a relation"],
     [questions.length, "held questions"]

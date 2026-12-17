@@ -1,5 +1,5 @@
 {
-  "atlasSHA256": "c1767f522d47c0b990668279c8233ef2c23e05d29bfe50a0fba6c93a3ea50bb2",
+  "atlasSHA256": "89c97de612dd1d339abdc3082034a7ce4485fcb7e65830c9df53abd3a7d1d4e3",
   "bases": {
     "expanded": {
       "all": {
@@ -28,17 +28,16 @@
           2,
           2,
           2,
-          2,
           2
         ],
         "componentsMixingNonHubPrimaryRegions": 1,
-        "linkedPrimary": 380,
+        "linkedPrimary": 378,
         "linkedSources": 219,
-        "pairSetSHA256": "212f5228a6eefbe893d72f39715b2b64794b152b78528c2e5ad0f598864d76a1",
-        "pairs": 999,
-        "rows": 1106,
+        "pairSetSHA256": "6817abadf6eb44706016e209ef2508b966a64108ea876fed9da0f935885bd652",
+        "pairs": 994,
+        "rows": 1101,
         "sourcesOutsidePlacementPopulation": 0,
-        "unlinkedPrimary": 168,
+        "unlinkedPrimary": 170,
         "unlinkedSources": 294
       },
       "controls": {
@@ -49,31 +48,31 @@
           "CFW-S-232": 46,
           "CFW-T-020": 0
         },
-        "openingPairs": 11,
-        "openingRows": 12
+        "openingPairs": 9,
+        "openingRows": 10
       },
       "geometry": {
         "bounds": [
           0.0,
           0.0,
           2502.783,
-          2159.002
+          2158.902
         ],
         "components": [
           {
             "changedStartSeed": {
-              "relativeDistanceRMSE": 0.26954,
+              "relativeDistanceRMSE": 0.26975,
               "seed": 71,
-              "top5EuclideanNeighborsMeanRetention": 0.4274,
+              "top5EuclideanNeighborsMeanRetention": 0.4262,
               "top5EuclideanNeighborsRetentionAt": {
-                "CFW-C-001": 0.4,
+                "CFW-C-001": 0.8,
                 "CFW-N-272": 0.8,
                 "CFW-Q-001": 0.2,
                 "CFW-S-232": 1.0
               }
             },
             "firstID": "CFW-A-001",
-            "relativeDistanceRMSE": 0.27174,
+            "relativeDistanceRMSE": 0.27183,
             "size": 519
           },
           {
@@ -137,11 +136,6 @@
             "size": 3
           },
           {
-            "firstID": "CFW-C-008",
-            "relativeDistanceRMSE": 0.0,
-            "size": 2
-          },
-          {
             "firstID": "CFW-N-241",
             "relativeDistanceRMSE": 0.0,
             "size": 2
@@ -203,25 +197,27 @@
           }
         ],
         "edgeLengthHopUnitsP05MedianP95": [
-          0.44433,
-          1.17979,
-          1.6282
+          0.45715,
+          1.17928,
+          1.62465
         ],
         "nodeCenterPairsBelowFiveCanvasUnits": 0,
         "nonsemanticGap": 110.0,
-        "properCrossingsIfAllUniquePairsDrawn": 3082,
-        "relativeDistanceRMSE": 0.27163,
+        "properCrossingsIfAllUniquePairsDrawn": 3064,
+        "relativeDistanceRMSE": 0.27173,
         "unitsPerGraphHop": 100,
-        "withinComponentPairDistances": 134630
+        "withinComponentPairDistances": 134629
       },
       "questionsSuppressed": {
         "componentSizes": [
           327,
-          23,
           18,
           14,
+          11,
           7,
           7,
+          7,
+          5,
           5,
           5,
           5,
@@ -258,7 +254,6 @@
           3,
           3,
           3,
-          2,
           2,
           2,
           2,
@@ -281,47 +276,44 @@
           2
         ],
         "componentsMixingNonHubPrimaryRegions": 0,
-        "linkedPrimary": 372,
+        "linkedPrimary": 370,
         "linkedSources": 188,
-        "pairSetSHA256": "8d0c6d6da4a8b14ebecf6da8abc083eab743e9ad7bcf3af592a4778c8d86b35a",
-        "pairs": 756,
-        "rows": 858,
+        "pairSetSHA256": "bf816a88f6d53fb3a23eb3e91ffddec300234c37faf321cd542599e1650a05c8",
+        "pairs": 751,
+        "rows": 853,
         "sourcesOutsidePlacementPopulation": 0,
-        "unlinkedPrimary": 176,
+        "unlinkedPrimary": 178,
         "unlinkedSources": 325
       },
       "registeredOnly": {
         "componentSizes": [
-          6,
-          2,
-          2,
+          3,
           2
         ],
         "componentsMixingNonHubPrimaryRegions": 0,
-        "linkedPrimary": 12,
+        "linkedPrimary": 5,
         "linkedSources": 0,
-        "pairSetSHA256": "fb29e98df5cf57df86194ff9fde30c9f71b44b1324446beffa95a78280eb2382",
-        "pairs": 8,
-        "rows": 8,
+        "pairSetSHA256": "e43456443d84798a7328bce5a5fc46eba6480d828731a9979e0ce626abeeb681",
+        "pairs": 3,
+        "rows": 3,
         "sourcesOutsidePlacementPopulation": 0,
-        "unlinkedPrimary": 536,
+        "unlinkedPrimary": 543,
         "unlinkedSources": 513
       }
     },
     "primary": {
       "all": {
         "componentSizes": [
-          124,
-          2
+          124
         ],
         "componentsMixingNonHubPrimaryRegions": 1,
-        "linkedPrimary": 126,
+        "linkedPrimary": 124,
         "linkedSources": 0,
-        "pairSetSHA256": "1eeec6c20a97dcb769e3981a3dd7f395ea4fbfd55d138a49def7b3d544a6397a",
-        "pairs": 212,
-        "rows": 217,
+        "pairSetSHA256": "23a892aaf39f033ad2f4bd148bd7ee9e1b0ef34a4f44a8812551a5dfdbee6c59",
+        "pairs": 207,
+        "rows": 212,
         "sourcesOutsidePlacementPopulation": 513,
-        "unlinkedPrimary": 422,
+        "unlinkedPrimary": 424,
         "unlinkedSources": null
       },
       "controls": {
@@ -332,52 +324,49 @@
           "CFW-S-232": 0,
           "CFW-T-020": 0
         },
-        "openingPairs": 11,
-        "openingRows": 12
+        "openingPairs": 9,
+        "openingRows": 10
       },
       "geometry": {
         "bounds": [
           0.0,
           0.0,
-          944.468,
-          638.71
+          757.53,
+          628.54
         ],
         "components": [
           {
             "changedStartSeed": {
-              "relativeDistanceRMSE": 0.325,
+              "relativeDistanceRMSE": 0.32477,
               "seed": 71,
-              "top5EuclideanNeighborsMeanRetention": 0.3984,
+              "top5EuclideanNeighborsMeanRetention": 0.371,
               "top5EuclideanNeighborsRetentionAt": {
-                "CFW-C-001": 0.0,
-                "CFW-Q-001": 0.8
+                "CFW-C-001": 0.4,
+                "CFW-Q-001": 0.6
               }
             },
             "firstID": "CFW-A-001",
-            "relativeDistanceRMSE": 0.32346,
+            "relativeDistanceRMSE": 0.32595,
             "size": 124
-          },
-          {
-            "firstID": "CFW-C-008",
-            "relativeDistanceRMSE": 0.0,
-            "size": 2
           }
         ],
         "edgeLengthHopUnitsP05MedianP95": [
-          0.54706,
-          1.20554,
-          1.81156
+          0.57184,
+          1.22404,
+          1.85038
         ],
         "nodeCenterPairsBelowFiveCanvasUnits": 0,
         "nonsemanticGap": 110.0,
-        "properCrossingsIfAllUniquePairsDrawn": 557,
-        "relativeDistanceRMSE": 0.32344,
+        "properCrossingsIfAllUniquePairsDrawn": 594,
+        "relativeDistanceRMSE": 0.32595,
         "unitsPerGraphHop": 100,
-        "withinComponentPairDistances": 7627
+        "withinComponentPairDistances": 7626
       },
       "questionsSuppressed": {
         "componentSizes": [
-          23,
+          11,
+          7,
+          5,
           5,
           5,
           4,
@@ -407,44 +396,41 @@
           2,
           2,
           2,
-          2,
           2
         ],
         "componentsMixingNonHubPrimaryRegions": 0,
-        "linkedPrimary": 96,
+        "linkedPrimary": 94,
         "linkedSources": 0,
-        "pairSetSHA256": "021ea8de09904638636c277c8558a47652915b3e970c1572bea11429bc1f8111",
-        "pairs": 68,
-        "rows": 68,
+        "pairSetSHA256": "c623e92235f9169c68fedb2ca79dc8146857dbf943e95aea6909a7006590f289",
+        "pairs": 63,
+        "rows": 63,
         "sourcesOutsidePlacementPopulation": 513,
-        "unlinkedPrimary": 452,
+        "unlinkedPrimary": 454,
         "unlinkedSources": null
       },
       "registeredOnly": {
         "componentSizes": [
-          6,
-          2,
-          2,
+          3,
           2
         ],
         "componentsMixingNonHubPrimaryRegions": 0,
-        "linkedPrimary": 12,
+        "linkedPrimary": 5,
         "linkedSources": 0,
-        "pairSetSHA256": "fb29e98df5cf57df86194ff9fde30c9f71b44b1324446beffa95a78280eb2382",
-        "pairs": 8,
-        "rows": 8,
+        "pairSetSHA256": "e43456443d84798a7328bce5a5fc46eba6480d828731a9979e0ce626abeeb681",
+        "pairs": 3,
+        "rows": 3,
         "sourcesOutsidePlacementPopulation": 513,
-        "unlinkedPrimary": 536,
+        "unlinkedPrimary": 543,
         "unlinkedSources": null
       }
     }
   },
-  "familyGeneration": "v62",
+  "familyGeneration": "v64",
   "planes": {
     "primaryRecorded": 209,
     "primaryToSource": 790,
     "recorded": 1098,
-    "registered": 8,
+    "registered": 3,
     "sourceToPrimary": 99,
     "sourceToSource": 0,
     "unedged": 11
@@ -453,5 +439,6 @@
     "primary": 548,
     "sources": 513,
     "total": 1061
-  }
+  },
+  "withdrawn": 5
 }
