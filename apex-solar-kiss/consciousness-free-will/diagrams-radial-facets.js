@@ -13,7 +13,9 @@
      4 a word in the name            5 anywhere in the name
      6 anywhere in the adapter's search text
    ties by kind (items, then containers by depth, then records), then shorter name, then
-   identifier. Choosing a result opens a record's view, frames and selects a container, or
+   identifier. With search.foldQuotes, straight and curly forms match in names and search
+   text before ranking. Identifiers keep their punctuation.
+   Choosing a result opens a record's view, frames and selects a container, or
    selects and centers an item; a node a filter hides resets the filter first.
 
    FACETS are the adapter's declared dimensions, each over one family:
@@ -41,7 +43,7 @@
   R.modules = R.modules || {};
   var KEYS = ['declared', 'search', 'name', 'title', 'close', 'note', 'reset', 'families', 'notOffered', 'announce'];
   var FACET_KEYS = ['id', 'title', 'family', 'note', 'value', 'label', 'order', 'swatch', 'locked'];
-  var SEARCH_KEYS = ['label', 'placeholder', 'text', 'prefix', 'tag', 'sub', 'limit', 'labelMax'];
+  var SEARCH_KEYS = ['label', 'placeholder', 'text', 'prefix', 'tag', 'sub', 'limit', 'labelMax', 'foldQuotes'];
   var ANNOUNCE_KEYS = ['results', 'group', 'outside', 'reset', 'cleared'];
   var FAMILIES = ['items', 'relations'];
   var DEFAULTS = {
@@ -93,6 +95,7 @@
       if (cfg.search[k] !== undefined && typeof cfg.search[k] !== 'function') throw FacetsError('facets.search.' + k + ' must be a function');
     });
     if (cfg.search.prefix !== undefined && !(cfg.search.prefix instanceof RegExp)) throw FacetsError('facets.search.prefix must be a RegExp');
+    if (cfg.search.foldQuotes !== undefined && typeof cfg.search.foldQuotes !== 'boolean') throw FacetsError('facets.search.foldQuotes must be a boolean');
     ['limit', 'labelMax'].forEach(function (k) {
       if (cfg.search[k] !== undefined && !(Number.isInteger(cfg.search[k]) && cfg.search[k] > 0)) throw FacetsError('facets.search.' + k + ' must be a positive integer');
     });
@@ -126,6 +129,9 @@
   function norm(s) {
     return String(s === null || s === undefined ? '' : s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036F]/g, '');
   }
+  function quoteForm(s, foldQuotes) {
+    return foldQuotes ? s.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"') : s;
+  }
   function rxEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
   function el(tag, cls, txt) {
     var e = document.createElement(tag);
@@ -139,14 +145,14 @@
   }
 
   /* the ranked search, pure: entries { key, label, hay, rank } */
-  function search(index, q, limit, prefix) {
+  function search(index, q, limit, prefix, foldQuotes) {
     var raw = String(q || '').trim();
     if (!raw) return [];
-    var n = norm(raw), wb = new RegExp('\\b' + rxEsc(n)), out = [];
+    var id = norm(raw), n = quoteForm(id, foldQuotes), wb = new RegExp('\\b' + rxEsc(n)), out = [];
     index.forEach(function (e) {
       var kid = e.nkey, lab = e.nlabel, sc = -1;
-      if (kid === n) sc = 0;
-      else if (prefix && kid.indexOf(n) === 0 && prefix.test(e.key)) sc = 1;
+      if (kid === id) sc = 0;
+      else if (prefix && kid.indexOf(id) === 0 && prefix.test(e.key)) sc = 1;
       else if (lab === n) sc = 2;
       else if (lab.indexOf(n) === 0) sc = 3;
       else if (wb.test(lab)) sc = 4;
@@ -246,7 +252,7 @@
     function passes(f, key) { var vs = f.of.get(key) || []; return vs.some(function (v) { return f.chosen.has(v); }); }
 
     /* ------------------------------------------------------------- index -- */
-    function hayOf(entry) { return scfg.text ? norm(scfg.text(entry)) : ''; }
+    function searchText(s) { return quoteForm(norm(s), scfg.foldQuotes); }
     var index = [];
     /* names as declared, not as the layout caps them for display */
     containers.forEach(function (n) {
@@ -254,7 +260,7 @@
     });
     items.forEach(function (n) { index.push({ type: 'item', key: n.id, label: M.byId.get(n.id).label, node: M.byId.get(n.id), depth: n.depth, rank: 0 }); });
     records.forEach(function (r) { index.push({ type: 'record', key: r.id, label: r.label, node: r, rank: 1000 }); });
-    index.forEach(function (e) { e.nkey = norm(e.key); e.nlabel = norm(e.label); e.hay = hayOf(e); });
+    index.forEach(function (e) { e.nkey = norm(e.key); e.nlabel = searchText(e.label); e.hay = scfg.text ? searchText(scfg.text(e)) : ''; });
 
     /* ------------------------------------------------------------ the DOM -- */
     var created = [], restore = [];
@@ -400,6 +406,7 @@
     on(resetB, 'click', function (ev) { ev.stopPropagation(); reset('reader', true); });
 
     /* ------------------------------------------------------------ search -- */
+    function ranked(q) { return search(index, q, scfg.limit, scfg.prefix, scfg.foldQuotes); }
     var results = [], cursor = -1;
     function tagOf(e) { return scfg.tag ? String(scfg.tag(e)) : e.type === 'container' ? 'group' : e.type; }
     function subOf(e) { return scfg.sub ? String(scfg.sub(e)) : e.type === 'container' ? String(num(e.count)) : e.key; }
@@ -423,7 +430,7 @@
       input.setAttribute('aria-expanded', 'true');
     }
     function runSearch() {
-      results = search(index, input.value, scfg.limit, scfg.prefix);
+      results = ranked(input.value);
       cursor = -1;
       renderResults();
       if (input.value.trim()) api.announce(fill(say.results, { count: num(results.length), s: results.length === 1 ? '' : 's' }));
@@ -517,7 +524,7 @@
     updateCensus();
     var service = {
       reset: function (cause, refit) { return reset(cause || 'module', !!refit); },
-      search: function (q) { return search(index, q, scfg.limit, scfg.prefix).map(function (e) { return { type: e.type, key: e.key, label: e.label }; }); },
+      search: function (q) { return ranked(q).map(function (e) { return { type: e.type, key: e.key, label: e.label }; }); },
       set: function (id, vals) {
         var f = facets.filter(function (x) { return x.def.id === id; })[0];
         if (!f) return null;

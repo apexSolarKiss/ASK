@@ -12,7 +12,7 @@
 (function () {
   "use strict";
 
-  var D = window.CFW_ATLAS;
+  var D = window.CFW_ATLAS, typography = window.CFWType;
 
   /* ---- conclusions: the six rulings, rendered from the payload --------- */
   var ORDER = ["ruled", "retained", "adopted", "re-held", "residual", "NOT"];
@@ -375,7 +375,7 @@
     }
 
     // Build real nodes throughout. No payload string is interpreted as HTML.
-    function acSpans(target, spans, where) {
+    function acSpans(target, spans, where, verbatim) {
       if (!Array.isArray(spans) || !spans.length) acFail("missing spans in " + (where || "reading"));
       var ref = article[where], linked = false;
       var nested = where === "ask-conclusion-1[2]";
@@ -384,6 +384,9 @@
       spans.forEach(function (s) {
         if (!s || typeof s.v !== "string" || !s.v.trim() || s.v.indexOf("<") !== -1 ||
             !acKeys(s, s.t === "link" ? "em,href,t,v" : "t,v")) acFail("malformed span in " + (where || "reading"));
+        // Match the source above and in acOpening. Typeset only the
+        // authored runs at display time. Links and code keep their bytes.
+        var value = verbatim || s.t === "link" || s.t === "code" ? s.v : typography.prose(s.v);
         if (s.t === "link") {
           if (!ref || linked || s.v !== ref[0] || s.href !== ref[1] || s.em !== ref[2])
             acFail("unexpected article link in " + (where || "reading"));
@@ -395,11 +398,11 @@
           if (!nested || s.v !== "seeming") acFail("unexpected nested emphasis");
           target.lastChild.appendChild(text(el("em"), s.v));
         } else if (s.t === "strong") {
-          if (nested && target.lastChild.nodeName === "STRONG") target.lastChild.appendChild(document.createTextNode(s.v));
-          else target.appendChild(text(el("strong"), s.v));
-        } else if (s.t === "em")    target.appendChild(text(el("em"), s.v));
+          if (nested && target.lastChild.nodeName === "STRONG") target.lastChild.appendChild(document.createTextNode(value));
+          else target.appendChild(text(el("strong"), value));
+        } else if (s.t === "em")    target.appendChild(text(el("em"), value));
         else if (s.t === "code")  target.appendChild(text(el("code", "askc-code doc-code"), s.v));
-        else if (s.t === "plain") target.appendChild(document.createTextNode(s.v));
+        else if (s.t === "plain") target.appendChild(document.createTextNode(value));
         else acFail('unknown inline kind "' + s.t + '"');
       });
       if (ref && !linked) acFail("missing article link in " + where);
@@ -925,7 +928,7 @@
       if (role === "framing") return acPanel("div", quoteHook + " askc-framing", chip, spans);
       if (role === "voice") {
         var bq = el("blockquote", quoteHook + " doc-quote");
-        acSpans(bq.appendChild(el("p")), spans);
+        acSpans(bq.appendChild(el("p")), spans, null, true);
         return bq;
       }
       acFail("a set-apart passage has no assigned voice");
@@ -1117,9 +1120,9 @@
     indicator.setAttribute("aria-hidden", "true");
     var content = details.appendChild(el("div", "surface-disclosure-body doc-section"));
     account.treatments.forEach(function (treatment) {
-      var cited = section(content, treatment.title).appendChild(el("div", "doc-labeled"));
+      var cited = section(content, typography.prose(treatment.title)).appendChild(el("div", "doc-labeled"));
       var prose = cited.appendChild(el("div", "doc-prose"));
-      paragraph(prose, treatment.body);
+      paragraph(prose, typography.prose(treatment.body));
       paragraph(prose, treatment.support);
       references(cited, treatment.refs);
     });
@@ -1159,12 +1162,13 @@
 
   /* ---- conclusions search ----------------------------------------------- */
   var oq = document.getElementById("oq"), ores = document.getElementById("ores");
-  var INDEX = D.objects.map(function (o) {
+  var INDEX = D.objects.map(function (original) {
+    var o = typography.record(original);
     var topics = o.id === "CFW-T-006" && D.ask_boundary
       ? D.ask_boundary.treatments.map(function (t) { return t.title; }).join(" ") + " Markov blanket"
       : "";
     if (o.id === "CFW-N-099") topics = "Friston Seth aliveness self-consciousness";
-    return { o: o, hay: [o.id, o.label, o.work, o.author, topics].join(" ").toLowerCase() };
+    return { o: o, hay: typography.searchKey([o.id, o.label, o.work, o.author, topics, original.label].join(" ")) };
   });
   /* a label as one spoken clause: cut on a word and marked as cut, or closed once */
   function spoken(s, k) {
@@ -1174,7 +1178,7 @@
     return /[.?!\u2026]$/.test(s) ? s : s + ".";
   }
   function search() {
-    var q = oq.value.trim().toLowerCase();
+    var q = typography.searchKey(oq.value.trim());
     ores.textContent = "";
     if (q.length < 2) return;
     var hits = INDEX.filter(function (r) { return r.hay.indexOf(q) !== -1; }).slice(0, 25);
