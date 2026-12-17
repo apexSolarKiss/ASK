@@ -19,6 +19,8 @@
   const sources = atlas.objects.filter((record) => record.class === 'CFW-S').length;
   if (
     atlas.meta.family_generation !== audit.familyGeneration ||
+    atlas.registered.length !== audit.planes.registered ||
+    !Array.isArray(atlas.withdrawn) || atlas.withdrawn.length !== audit.withdrawn ||
     records.size !== atlas.objects.length || records.size !== population.total ||
     sources !== population.sources || records.size - sources !== population.primary
   ) {
@@ -35,8 +37,12 @@
     ...atlas.registered.map((r, i) => ({ ...r, plane: 'registered', index: i })),
     ...atlas.recorded.map((r, i) => ({ ...r, plane: 'recorded', index: i })),
   ];
+  const extractedRows = rows.filter(r =>
+    r.kind === 'claim-evidence' && (r.from === 'CFW-F-001' || r.from === 'CFW-F-002'));
+  const extractedReadings = new Set(extractedRows.flatMap(r => [r.from, r.to]));
+  const methodNote = 'F-001 and F-002 used extracted text. The grades describe those readings. ' +
+    'Check coverage of the passage before relying on it. Verify wording and permission separately before quoting.';
   const opening = 'Q-001 N-413 N-414 B-002 B-003 C-001 C-004 C-007'.split(' ').map((x) => 'CFW-' + x);
-  const conflict = ['CFW-C-008', 'CFW-C-009'];
   const qt = (id) => records.get(id).class === 'CFW-Q', src = (id) => records.get(id).class === 'CFW-S';
   const short = (id) => id.replace(/^CFW-/, ''), $ = (id) => document.getElementById(id);
   const basisNames = { primary: 'Primary-object links', expanded: 'Primary + source links' };
@@ -54,7 +60,6 @@
   };
   const fieldNames = {
     opening: 'Shared question',
-    conflict: 'Unresolved conflict',
     overview: 'Whole map',
     neighbors: 'Selected neighborhood',
   };
@@ -122,7 +127,6 @@
       'S-440': 'EU AI Act',
       'N-268': 'Relational autonomy',
       'S-337': 'Moral Luck',
-      'C-009': 'Hard-problem division',
       'N-180': 'Self-Forming Actions',
       'N-395': 'Cetanā and kamma',
       'N-436': 'Corporate manslaughter',
@@ -145,7 +149,7 @@
       short(record.id);
   }
   const orientation = (id) => witness[short(id)];
-  const presets = { opening, conflict };
+  const presets = { opening };
   const boundaryAccounts = new Set(['CFW-N-099', 'CFW-T-006', 'CFW-S-086', 'CFW-S-111',
                                     'CFW-S-510', 'CFW-S-511', 'CFW-S-512', 'CFW-S-513']);
   const boundarySearch = {
@@ -203,19 +207,49 @@
     diagnostic: 'all',
     panel: 'map',
   };
+  function historyEntry(row) {
+    const entry = elem('p');
+    entry.append(
+      elem('strong', short(row.id) + ' · withdrawn'),
+      ' // ' + short(row.former_from) + ' ' + row.former_relation + ' ' + short(row.former_to) +
+        '. ' + typography.prose(row.reason),
+    );
+    return entry;
+  }
+  for (const row of atlas.withdrawn) $('withdrawal-history').append(historyEntry(row));
+
+  // Preserve the disclosure on reload and Back. A new map selection gets
+  // a new reading object and its own shareable map address.
+  const historyLinks = new WeakMap();
   function fromHash() {
     const params = new URLSearchParams(location.hash.slice(1));
+    // Old comparison links now open the withdrawal record, outside the graph.
+    const oldComparison = params.get('view') === 'conflict';
+    const showHistory = location.hash === '#withdrawn' || oldComparison;
+    if (showHistory) {
+      const history = $('withdrawn');
+      history.open = true;
+      requestAnimationFrame(() => {
+        history.querySelector('summary').focus({ preventScroll: true });
+        history.scrollIntoView({ block: 'start' });
+      });
+    }
+    if (location.hash === '#withdrawn') {
+      const reading = { ...defaults };
+      historyLinks.set(reading, '#withdrawn');
+      return reading;
+    }
+    if (oldComparison) params.set('view', 'overview');
     const requested = params.get('id') || params.get('node');
     if (!requested && !params.has('view') && !params.has('basis')) return { ...defaults };
     const validRecord = records.has(requested), anchor = params.get('anchor');
     const view = Object.hasOwn(fieldNames, params.get('view'))
       ? params.get('view')
       : (validRecord ? 'neighbors' : 'overview');
-    const first = view === 'conflict' ? conflict[0] : defaults.id;
-    const id = validRecord ? requested : (view === 'neighbors' && records.has(anchor) ? anchor : first);
+    const id = validRecord ? requested : (view === 'neighbors' && records.has(anchor) ? anchor : defaults.id);
     // Earlier record-only bookmarks open in primary placement.
     const basis = params.get('basis') || (validRecord ? 'primary' : defaults.basis);
-    return {
+    const reading = {
       basis: basis === 'primary' ? 'primary' : 'expanded',
       view,
       id,
@@ -225,12 +259,14 @@
         : 'all',
       panel: params.get('panel') === 'list' ? 'list' : 'map',
     };
+    if (oldComparison) historyLinks.set(reading, location.hash);
+    return reading;
   }
 
   let state;
   const reader = net.createReading({
     readAddress: fromHash,
-    address: (reading) => '#' + new URLSearchParams(reading).toString(),
+    address: (reading) => historyLinks.get(reading) || '#' + new URLSearchParams(reading).toString(),
     historyKey: 'cfwEntry',
     onChange(next, { refit }) {
       state = next;
@@ -348,10 +384,12 @@
       state.view === 'neighbors' ? state.anchor : '',
     ]);
     const count = pairs.reduce((sum, pair) => sum + pair.rows.length, 0);
+    const hasExtracted = pairs.some(pair => pair.rows.some(row => extractedRows.includes(row)));
     field.showList(
       key,
       pairs,
-      count + ' original rows in this view. Select either endpoint for its full record.',
+      count + ' original rows in this view. Select either endpoint for its full record.' +
+        (hasExtracted ? ' ' + methodNote : ''),
     );
   }
   function sourceNotice(id) {
@@ -403,6 +441,7 @@
     const id = state.id, o = records.get(id);
     const box = field.inspect({ id, label: o.label, kind: classNames[o.class] || o.class });
     if (src(id) && o.author) box.append(elem('p', o.author, 'smallcopy'));
+    if (extractedReadings.has(id)) box.append(elem('p', methodNote, 'smallcopy'));
     if (o.disposition || o.status || o.state) {
       box.append(elem('p', o.disposition || o.status || o.state, 'status'));
     }
@@ -452,17 +491,6 @@
         ),
       );
     }
-    if (state.view === 'conflict') {
-      const d = details('Both sides of R-0008', true);
-      d.append(elem('div', 'UNRESOLVED · contested / unclassified', 'scope'));
-      const claims = elem('div', null, 'conflict-pair');
-      for (const c of conflict) claims.append(recordButton(c, selectId));
-      d.append(claims);
-      d.append(
-        elem('p', 'The public payload records no source-reference rows for these two claims.', 'smallcopy'),
-      );
-      box.append(d);
-    }
     const n = details('Neighbors in this reading · ' + linked.length, state.view === 'neighbors');
     for (const neighbor of linked) n.append(recordButton(neighbor));
     if (!linked.length) n.append(elem('p', 'No active neighbors.'));
@@ -481,6 +509,12 @@
       const u = details('Unedged context · ' + refused.length, true);
       for (const r of refused) u.append(elem('p', r.from + ' → ' + r.to + ' // ' + r.reason, 'smallcopy'));
       box.append(u);
+    }
+    const past = atlas.withdrawn.filter(r => r.former_from === id || r.former_to === id);
+    if (past.length) {
+      const history = details('Withdrawn relations · ' + past.length, true);
+      history.append(...past.map(historyEntry));
+      box.append(history);
     }
     const raw = details('Complete released record');
     raw.append(textFields(released.get(id)));
@@ -508,8 +542,6 @@
     switch (view) {
       case 'opening':
         return 'Follow a line into Q-001. Select the mark at its other end to read the record.';
-      case 'conflict':
-        return 'Select either square to read its side of the dispute.';
       case 'overview':
         return 'Select a name or mark to inspect its links. Zoom in to reveal more names.';
       default:
@@ -538,8 +570,6 @@
       : readingInstruction(ids, pairs);
     $('reading-context').textContent = state.view === 'opening'
       ? 'Routes into one question'
-      : state.view === 'conflict'
-      ? 'Two claims in dispute'
       : state.view === 'overview'
       ? 'Whole map'
       : short(state.anchor) + ' neighborhood';
@@ -548,12 +578,10 @@
       : c.unlinkedSources + ' sources';
     const coverage = 'Outside this map: ' + c.unlinkedPrimary + ' primary objects and ' + sourceCoverage +
       '. All ' + records.size.toLocaleString('en-US') + ' records are searchable.';
+    const openingRows = pairs.reduce((sum, pair) => sum + pair.rows.length, 0);
     $('caption').textContent = state.view === 'opening'
-      ? 'Eight records lead into Q-001. ' + pairs.reduce((s, p) => s + p.rows.length, 0) + ' rows on ' +
-        pairs.length + ' pairs are visible. ' + around(g, opening[0]).filter((id) => !ids.includes(id)).length +
-        ' further direct Q-001 neighbors.'
-      : state.view === 'conflict'
-      ? 'R-0008 records an unresolved conflict. Inspect both claims.'
+      ? 'Eight records including Q-001. Visible rows · ' + openingRows + ' // pairs · ' + pairs.length +
+        ' // other Q-001 neighbors · ' + around(g, opening[0]).filter((id) => !ids.includes(id)).length
       : state.view === 'neighbors'
       ? ids.length + ' placed records in this neighborhood. ' +
         (ids.length

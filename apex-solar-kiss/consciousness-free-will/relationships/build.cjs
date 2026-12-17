@@ -16,7 +16,7 @@ const audit = JSON.parse(read('census.json'));
 const coordinates = JSON.parse(read('coordinates.json'));
 assert.equal(sha(raw), audit.atlasSHA256, 'Regenerate the layouts for this atlas release.');
 assert.equal(atlas.meta.family_generation, audit.familyGeneration);
-assert.equal(sha(read('coordinates.json')), '86337dcea6555cd31e3d7d2d8096e58fa511b1f2661cc8834ab70a43fa8c5592', 'Unexpected layout revision. Regenerate and review the coordinate sets.');
+assert.equal(sha(read('coordinates.json')), '0014aacb560c958b3710100914901ec4b8a1dea491b563357b59a8066a895f77', 'Unexpected layout revision. Regenerate and review the coordinate sets.');
 
 const records = new Map(atlas.objects.map(record => [record.id, record]));
 assert.equal(records.size, atlas.objects.length);
@@ -32,6 +32,44 @@ for (const plane of ['registered', 'recorded', 'unedged']) {
     assert(records.has(row.from) && records.has(row.to), 'Unknown endpoint in ' + plane);
   }
 }
+// A withdrawn ID keeps its original endpoints and reason as history only.
+// Counts and undirected pairs alone cannot detect a relabelled or reassigned ID.
+assert.deepEqual(Array.from(atlas.registered, r => [r.id, r.from, r.type, r.to]), [
+  ['CFW-R-0001', 'CFW-C-001', 'bears-on', 'CFW-Q-001'],
+  ['CFW-R-0002', 'CFW-C-002', 'bears-on', 'CFW-Q-001'],
+  ['CFW-R-0006', 'CFW-C-006', 'bears-on', 'CFW-Q-002'],
+]);
+assert.deepEqual(Array.from(atlas.withdrawn, r => [r.id, r.former_from, r.former_relation, r.former_to]), [
+  ['CFW-R-0003', 'CFW-C-003', 'conflicts-with', 'CFW-C-004'],
+  ['CFW-R-0004', 'CFW-C-004', 'requires', 'CFW-C-001'],
+  ['CFW-R-0005', 'CFW-C-005', 'conflicts-with', 'CFW-N-073'],
+  ['CFW-R-0007', 'CFW-C-007', 'challenges', 'CFW-C-001'],
+  ['CFW-R-0008', 'CFW-C-008', 'conflicts-with', 'CFW-C-009'],
+]);
+assert.equal(atlas.census.registered, atlas.registered.length);
+assert.equal(atlas.census.withdrawn, atlas.withdrawn.length);
+assert.equal(atlas.census.allocated, atlas.registered.length + atlas.withdrawn.length);
+assert.equal(audit.withdrawn, atlas.withdrawn.length);
+// The same reading can support more than one limb. Preserve every use
+// and its event-specific grade, even when the source has a different grade.
+const readings = atlas.recorded.filter(r => r.kind === 'claim-evidence' &&
+  (r.from === 'CFW-F-001' || r.from === 'CFW-F-002')).map(r => [r.from, r.to, r.note]);
+assert.equal(readings.length, 19);
+assert.equal(sha(JSON.stringify(readings)), 'a8cc27ae6d585e1614c77275aa79dc12656d33498e17a4c0be76c0492524b46d',
+  'Review each F-001 and F-002 reading, its grade and both inspectors.');
+const pairKey = (a, b) => JSON.stringify([a, b].sort());
+const withdrawnPairs = new Set();
+for (const row of atlas.withdrawn) {
+  assert.equal(row.status, 'withdrawn');
+  assert(row.reason.trim() && records.has(row.former_from) && records.has(row.former_to));
+  assert(!('from' in row || 'to' in row || 'type' in row), 'Withdrawal shaped as an edge');
+  withdrawnPairs.add(pairKey(row.former_from, row.former_to));
+}
+for (const row of [...atlas.registered, ...atlas.recorded, ...atlas.unedged]) {
+  assert(!atlas.withdrawn.some(r => r.id === row.id) && !withdrawnPairs.has(pairKey(row.from, row.to)),
+    'Withdrawal entered a relationship plane');
+}
+
 for (const basis of ['expanded', 'primary']) {
   const admitted = row => basis === 'expanded' || (!source(row.from) && !source(row.to));
   const all = [...atlas.registered, ...atlas.recorded].filter(admitted);
@@ -45,7 +83,7 @@ for (const basis of ['expanded', 'primary']) {
     for (const row of rows) {
       ids.add(row.from);
       ids.add(row.to);
-      pairs.add(JSON.stringify([row.from, row.to].sort()));
+      pairs.add(pairKey(row.from, row.to));
     }
     const count = audit.bases[basis][name];
     assert.equal(rows.length, count.rows);

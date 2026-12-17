@@ -42,9 +42,11 @@ module.exports = function checkTypography(atlas) {
       for (const [name, child] of Object.entries(value)) inspect(child, key + '.' + name);
     }
   }
-  for (const key of Object.keys(atlas)) if (key.startsWith('ask_')) inspect(atlas[key], key);
+  for (const key of Object.keys(atlas)) {
+    if (key.startsWith('ask_') || key === 'withdrawn') inspect(atlas[key], key);
+  }
   const digest = crypto.createHash('sha256').update(JSON.stringify(compiled)).digest('hex');
-  assert.equal(digest, '88229dfd10691b1c77d4ddbcc97f1dac17021d88cc98a613219e41527aacd348',
+  assert.equal(digest, 'febf7ab777c2b08a34e1f5dc4306a79d551080aa547e7623db5dd51eb961a5fd',
     'Review changed quotation roles, exact literals and visible results before updating this digest. Got ' + digest);
 
   assert.equal(prose('"They called it \'free won\'t\'."'), '“They called it ‘free won’t’.”');
@@ -193,7 +195,15 @@ async function browserCheck(checkerPath, playwrightPath) {
       if (name === 'figures/index.html') continue;
 
       const radial = name === 'map/index.html', network = name === 'relationships/index.html';
-      if (radial) await page.locator('.radial-drawer-trigger').click();
+      if (radial) {
+        // The About caption shares space with the census on the exported page.
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          const plate = await window.CFW_MAP.service('export').run('page', {download: false});
+          if (!plate.ok || !plate.blob.size) throw new Error('Empty radial page export');
+        });
+        await page.locator('.radial-drawer-trigger').click();
+      }
       if (network) {
         await page.waitForSelector('#record-heading', {state: 'attached'});
         const residual = await page.evaluate(() => window.CFW_ATLAS.objects.find(o => o.id === 'CFW-Q-001').ask_ruled.residual);
@@ -228,7 +238,11 @@ async function browserCheck(checkerPath, playwrightPath) {
         const work = await page.evaluate(() => window.CFW_ATLAS.objects.find(o => o.id === 'CFW-S-134').work);
         assert((await inspector.textContent()).includes(work), 'Released work must remain exact');
       }
-      if (radial) await radialRanking(page, input);
+      if (radial) {
+        // Selecting a source can close the drawer at this viewport.
+        if (!await input.isVisible()) await page.locator('.radial-drawer-trigger').click();
+        await radialRanking(page, input);
+      }
     }
     assert.deepEqual(errors, []);
     console.log('CFW browser typography · four routes, three searches, both inspectors');
