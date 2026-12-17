@@ -33,3 +33,16 @@ node ../check-typography.cjs /path/to/tools/check-public-prose.mjs /path/to/play
 This checks the four pages from local files, including searches with typed and pasted quotation marks. The radial map uses the design system’s `foldQuotes` option before ranking. The test checks that the drawer shows the first 40 matches in order and that quotation style leaves the full order unchanged. When updating the pattern, copy the radial files and their required foundations unchanged from one design system revision.
 
 Inspect the changed passages in both themes at narrow and wide widths. Also verify the static opening, survey and figures with scripts disabled.
+
+## Contents and heading focus
+
+The release check verifies the seven inline destinations and runs the menu builder without atlas data. It compares the ordered titles and fragments under the current page with the inline list.
+
+Before publishing changes to the contents, the readings or the navigation panel, run both browser checks here with Chrome and Playwright’s WebKit installed.
+
+```sh
+node ../check-navigation.cjs /path/to/playwright-core/index.mjs chromium
+node ../check-navigation.cjs /path/to/playwright-core/index.mjs webkit
+```
+
+Each run checks the rendered menu, the numbered readings and both ways to reach all seven headings at three widths with normal and reduced motion. Check the panel and heading focus with touch and VoiceOver on an iPhone when available.
