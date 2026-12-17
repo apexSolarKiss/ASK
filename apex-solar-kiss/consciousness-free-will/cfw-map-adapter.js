@@ -12,7 +12,8 @@
    It began as the pattern's own CFW reference adapter. This site adapts its wording,
    inspector presentation and page identity: the plate carries the release stamp,
    the fonts come from the site's own /fonts, and nothing here names a captured copy.
-   It transforms the payload deterministically and rewrites nothing in it: every identifier, label,
+   It typesets authored text with CFWType. The payload and the source inspector’s exact work
+   remain unchanged. Apart from typography, every identifier, label,
    relation and field reaches the reader as published, with four stated exceptions. A reference row
    shows the first 120 (an object's linked source records) or 90 (a source record's linked map
    objects) characters of a label; the full label is the referenced object's view. Each of those two
@@ -39,7 +40,7 @@
 (function (root) {
   'use strict';
 
-  var A = root.CFW_ATLAS;
+  var A = root.CFW_ATLAS, typography = root.CFWType;
   if (!A || !Array.isArray(A.objects)) throw new Error('cfw-map: the published payload (atlas-data.public.js) is not loaded');
 
   /* the exported plate carries the map toolbar’s release and generation */
@@ -179,7 +180,7 @@
     if (!r) { r = { id: 'REGION::' + rk, key: rk, label: REGION_LABEL[rk] || rk, branches: [], count: 0 }; regionIdx[rk] = r; regions.push(r); }
     var bk = branchKey(o), bid = r.id + '|' + bk.k, b = null;
     for (var j = 0; j < r.branches.length; j++) if (r.branches[j].id === bid) { b = r.branches[j]; break; }
-    if (!b) { b = { id: bid, label: humanizeBranch(bk.raw, bk.pre), rawLabel: String(bk.raw), src: bk.src, region: r, leaves: [] }; r.branches.push(b); }
+    if (!b) { b = { id: bid, label: humanizeBranch(typography.prose(bk.raw), bk.pre), rawLabel: String(bk.raw), src: bk.src, region: r, leaves: [] }; r.branches.push(b); }
     b.leaves.push(o); r.count++;
   });
   regions = regions.filter(function (r) { return r.count > 0; });
@@ -197,12 +198,16 @@
     r.branches.forEach(function (b) {
       groups.set(b.id, { kind: 'branch', src: b.src, rawLabel: b.rawLabel, region: r });
       nodes.push({ id: b.id, label: b.label, parent: r.id, container: true });
-      b.leaves.forEach(function (o) {
+      b.leaves.forEach(function (original) {
+        var o = typography.record(original);
         nodes.push({ id: o.id, label: String(o.label || o.id), parent: b.id, kind: o['class'], state: governedState(o), data: o });
       });
     });
   });
-  var records = evidence.map(function (o) { return { id: o.id, label: String(o.label || o.id), kind: o['class'], data: o }; });
+  var records = evidence.map(function (original) {
+    var o = typography.record(original);
+    return { id: o.id, label: String(o.label || o.id), kind: o['class'], data: o };
+  });
 
   /* relations by plane. Registered: canonical, directed. Recorded: a carrier field; an edge to an
      evidence owner becomes a record link, never drawn as a line (a source record opened on its own
@@ -364,7 +369,7 @@
     linkPlanes: ['recorded'],
     header: function (t) {
       /* a source record says, before anything else, that it is one and that the map does not plot it */
-      if (t.type === 'record') return { title: String(t.node.data.work || t.node.label), kind: 'CFW-S // source record // not plotted on this map' };
+      if (t.type === 'record') return { title: String(t.node.data.work ? typography.citation(t.node.data.work) : t.node.label), kind: 'CFW-S // source record // not plotted on this map' };
       if (t.type === 'item') return { title: t.node.label };
       var g = groups.get(t.id);
       return { title: t.node.label, kind: t.type === 'root' ? 'root' : g.kind };
@@ -426,7 +431,7 @@
         var linked = linkedObjects(t.id, ctx).length;
         return 'Source record ' + t.id + ', not plotted on this map, ' +
                (linked ? linked + ' linked map object' + (linked === 1 ? '' : 's') : 'no recorded links to map objects') +
-               ', ' + cap(t.node.data.work || t.node.label, 80);
+               ', ' + cap(t.node.data.work ? typography.citation(t.node.data.work) : t.node.label, 80);
       }
       if (t.type !== 'item') return (t.type === 'root' ? 'root' : groups.get(t.id).kind) + ' ' + t.node.label + ', ' + t.count + ' objects';
       var ev = sourcesOf(t.id, ctx).length;
@@ -614,14 +619,16 @@
       label: 'search the map and its source records by name or identifier',
       placeholder: 'e.g. Dworkin, CFW-S-479',
       prefix: /^cfw-/i,
+      foldQuotes: true,
       text: function (e) {
         if (e.type === 'container') {
           var g = groups.get(e.key);
-          return g.kind === 'region' ? e.label + ' ' + g.region : e.label + ' ' + g.rawLabel + ' ' + g.region.label;
+          return [e.label, g.rawLabel, g.kind === 'region' ? g.region : g.region.label].filter(Boolean).join(' ');
         }
         var o = e.node.data;
+        /* Keep the released labels and sections searchable too. Some used single marks for primary quotations. */
         return [o.id, o.label, o.section, o.node_type, o.field_domain, o.author, o.work, o.question, o.region, o.evidence_class,
-                boundarySearch[o.id]]
+                boundarySearch[o.id], byId.get(o.id).label, byId.get(o.id).section]
           .filter(Boolean).join(' ');
       },
       /* the tag says what a result is: an object the map draws, a source record it does not, or a section by its kind */

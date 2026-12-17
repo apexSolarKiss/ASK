@@ -12,7 +12,9 @@
   );
   const atlas = window.CFW_ATLAS;
   const net = window.ASKNetwork;
-  const records = new Map(atlas.objects.map((o) => [o.id, o]));
+  const typography = window.CFWType;
+  const released = new Map(atlas.objects.map((o) => [o.id, o]));
+  const records = new Map(atlas.objects.map((o) => [o.id, typography.record(o)]));
   const population = audit.population;
   const sources = atlas.objects.filter((record) => record.class === 'CFW-S').length;
   if (
@@ -154,9 +156,9 @@
     atlas.objects.map(
       (o) => [
         o.id,
-        [o.id, o.label, nameFor(o), orientation(o.id), o.author, o.work, o.section, o.region, o.ask_slot,
-         boundarySearch[o.id]]
-          .filter(Boolean).join(' ').toLowerCase(),
+        typography.searchKey([o.id, o.label, nameFor(o), orientation(o.id), o.author, o.work, o.section,
+          o.region, o.ask_slot, boundarySearch[o.id], records.get(o.id).label, records.get(o.id).section]
+          .filter(Boolean).join(' ')),
       ],
     ),
   );
@@ -481,7 +483,7 @@
       box.append(u);
     }
     const raw = details('Complete released record');
-    raw.append(textFields(o));
+    raw.append(textFields(released.get(id)));
     box.append(raw);
     if (state.view !== 'neighbors' || state.anchor !== id) {
       const notice = sourceNotice(id);
@@ -649,7 +651,7 @@
     matches(o, mode, term) {
       const inCatalog = mode === 'all' ||
         (mode === 'source' ? src(o.id) : !src(o.id) && !Object.hasOwn(points[state.basis], o.id));
-      return inCatalog && lookupText.get(o.id).includes(term);
+      return inCatalog && lookupText.get(o.id).includes(typography.searchKey(term));
     },
     button: (o, activate) => recordButton(o.id, activate),
     onSelect: follow,
