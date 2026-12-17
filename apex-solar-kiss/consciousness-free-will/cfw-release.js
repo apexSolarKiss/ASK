@@ -139,7 +139,8 @@
      PASSAGE_ROLE and ATTENTION are keyed by payload, then section; PULL_ROLE
      and PASSAGE_POPULATION by payload alone. All four FAIL CLOSED, as COMPACT
      does: before anything renders, every section they name must be in the
-     payload; every PASSAGE_ROLE entry must name a quote, hypothesis or labeled turn at its index that
+     payload; every PASSAGE_ROLE entry must name a quote, question paragraph,
+     hypothesis or labeled turn at its index that
      opens with its words, the block before it must open with its lead-in (or,
      where the entry names none, the passage must open its run); every quote
      block the payload holds must be named; the number of each role must be
@@ -156,7 +157,9 @@
      check proves the table still covers the payload; it does not decide who
      is speaking — that decision is the table's, and it is reviewed with it.
      Each entry is [role, opening words, lead-in words or null]. A fourth
-     field names the speaker of a dialogue turn and a fifth preserves its link number. The
+     field names the speaker of a dialogue turn and a fifth preserves its link number.
+     The two questions about the brothers now lead their own paragraphs. Each
+     remains an authorial callout. The quoted sentence in the second stays inline. The
      conclusion's distinctions run, which has no section id, is keyed
      "ask_conclusion-distinctions". A PULL_ROLE entry is [role, opening
      words], and a framing opening's adds its chip.
@@ -191,14 +194,13 @@
      none, is outside it. */
   var PASSAGE_ROLE = {
     ask_conclusion: {
-      "ask-conclusion-2": { 1: ["callout", "How do I know that I am experiencing anything?", "The first question concerns my own case."],
-                            4: ["callout", "How can I know that another apparent subject is experiencing anything?", "Now consider another subject."],
-                            7: ["voice", "I am conscious.", "Suppose another person or system says the following."] },
-      "ask-conclusion-3": { 4: ["callout", "Across the subject boundary, proof becomes evidence.", "The cleanest compression is:"] },
-      "ask-conclusion-6": { 14: ["callout", "\"It is simulated, therefore it cannot be conscious\"", "Therefore:"] },
-      "ask-conclusion-8": { 0: ["synthesis", "Consciousness is self-authenticating to the subject", null] },
-      "ask-conclusion-9": { 4: ["callout", "Have we proved that this system is conscious?", "For artificial systems, the decisive issue may never be:"],
-                            6: ["callout", "Has the evidence become strong enough", "It may instead be:"] }
+      "ask-conclusion-2": { 0: ["callout", "How do I know that I’m examining my own thinking?", null],
+                            1: ["callout", "How could my brother know that I’m examining my own thinking?", "How do I know that I’m examining my own thinking?"] },
+      "ask-conclusion-3": { 4: ["callout", "The proof remains on my side of the subject boundary. Only evidence crosses the boundary.", "The cleanest compression is:"] },
+      "ask-conclusion-6": { 23: ["callout", "\"It is simulated, therefore it cannot be conscious\"", "Therefore:"] },
+      "ask-conclusion-8": { 0: ["synthesis", "In the act of examining my thinking, I can recognize myself as the one doing the thinking.", null] },
+      "ask-conclusion-9": { 5: ["callout", "Have we proved that this system is conscious?", "For artificial systems, the decisive issue may never be:"],
+                            7: ["callout", "Has the evidence become strong enough", "It may instead be:"] }
     },
     ask_next_axis: {
       "ask-next-axis-7": { 9: ["callout", "Copyability does not negate rights.", "The proposal, stated once:"] },
@@ -206,61 +208,67 @@
     },
     ask_simulation: {
       "ask-simulation-opening": {
-        4: ["hypothesis", "Perhaps everything we call consciousness is exhausted", "Suppose for the moment that I’m right about the sensation."],
-        21: ["hypothesis", "Perhaps the illusion of consciousness is the emergent property.", "When I ask how experience emerges from modeling,"]
+        6: ["hypothesis", "Perhaps everything that I feel is exhausted", "Suppose for the moment that I’m right about the sensation."],
+        19: ["hypothesis", "Perhaps the illusion of experience is the emergent property.", "What if, instead, it’s my conviction that I feel the warmth?"]
       },
       "ask-simulation-4": {
-        3: ["voice", "Would that discovery establish that a wave is water?", "Suppose someone discovered exactly how water molecules interact", "Reader", 9],
-        4: ["callout", "No. The water can be there when the wave is gone.", "Would that discovery establish that a wave is water?", "ASK", 10],
-        5: ["voice", "Would it establish that water is necessary for waves in general?", "No. The water can be there when the wave is gone.", "Reader", 11],
-        6: ["callout", "No. There are waves in other media.", "Would it establish that water is necessary for waves in general?", "ASK", 12],
-        7: ["voice", "If I describe the motion of the water molecules and you describe the wave, then could we both be describing the same physical event?", "No. There are waves in other media.", "Reader", 13],
-        8: ["callout", "Absolutely. What I’m describing is the pattern of disturbance", "If I describe the motion of the water molecules and you describe the wave, then could we both be describing the same physical event?", "ASK", 14]
+        4: ["voice", "Would that discovery establish that a wave is water?", "Suppose someone discovered exactly how water molecules interact", "Reader", 9],
+        5: ["callout", "No. The water can be there when the wave is gone.", "Would that discovery establish that a wave is water?", "ASK", 10],
+        6: ["voice", "Would it establish that water is necessary for waves in general?", "No. The water can be there when the wave is gone.", "Reader", 11],
+        7: ["callout", "No. There are waves in other media.", "Would it establish that water is necessary for waves in general?", "ASK", 12],
+        8: ["voice", "If I describe the motion of the water molecules and you describe the wave, then could we both be describing the same physical event?", "No. There are waves in other media.", "Reader", 13],
+        9: ["callout", "Absolutely. What I’m describing is the pattern of disturbance", "If I describe the motion of the water molecules and you describe the wave, then could we both be describing the same physical event?", "ASK", 14]
       }
     }
   };
   var PULL_ROLE = {
-    ask_conclusion: ["framing", "Consciousness may be directly known with certainty only from the first-person position.", "thesis"],
+    ask_conclusion: ["framing", "I can know directly that I’m examining my own thinking.", "thesis"],
     ask_next_axis:  ["framing", "The ASK conclusion asks whether anyone is home.", "question-space"]
   };
   var PASSAGE_POPULATION = {
-    ask_conclusion: { voice: 1, callout: 6, synthesis: 1, framing: 1, attention: 1 },
+    ask_conclusion: { voice: 0, callout: 6, synthesis: 1, framing: 1, attention: 1 },
     ask_next_axis:  { voice: 0, callout: 2, synthesis: 0, framing: 1, attention: 0 },
     ask_simulation: { hypothesis: 2, voice: 3, callout: 3, synthesis: 0, framing: 0, attention: 0 }
   };
   var ATTENTION = {
     ask_conclusion: {
-      "ask-conclusion-2": { from: 10, to: 11, opens: "The asymmetry is:", closes: "INSIDE THE OCCURRENCE", accent: "magenta" }
+      "ask-conclusion-2": { from: 3, to: 4, opens: "The asymmetry is:", closes: "INSIDE THE OCCURRENCE", accent: "magenta" }
     }
   };
   var COMPACT = {
     ask_conclusion: {
-      "ask_conclusion-distinctions": { 3: "PRESENCE QUESTION" },
-      "ask-conclusion-1": { 2: "FUNCTIONAL THINKING" },
-      "ask-conclusion-2": { 11: "INSIDE THE OCCURRENCE" },
-      "ask-conclusion-3": { 1: "SUBJECT S" },
-      "ask-conclusion-4": { 1: "CARTESIAN CERTAINTY" },
+      "ask-conclusion-1": { 7: "FUNCTIONAL THINKING" },
+      "ask-conclusion-2": { 4: "INSIDE THE OCCURRENCE" },
+      "ask-conclusion-3": { 1: "SUBJECT S", 8: "PRESENCE QUESTION" },
+      "ask-conclusion-4": { 2: "CARTESIAN CERTAINTY" },
       "ask-conclusion-5": { 3: "ANOTHER HUMAN" },
-      "ask-conclusion-6": { 2: "a rendered world is fed to an external conscious observer",
-                            5: "a simulated environment mediates interactions",
-                            7: "agents exist as causally organized processes" },
-      "ask-conclusion-8": { 2: "within a conscious occurrence" }
+      "ask-conclusion-6": { 11: "a rendered world is fed to an external conscious observer",
+                            14: "a simulated environment mediates interactions",
+                            16: "agents exist as causally organized processes" },
+      "ask-conclusion-8": { 2: "The act of reflection" }
     },
     ask_next_axis: {
       "ask-next-axis-1": { 2: "PRESENCE" },
-      "ask-next-axis-3": { 1: "SUSPEND + RESTORE", 3: "SUSPENSION" },
+      "ask-next-axis-3": { 10: "SUSPEND + RESTORE", 12: "SUSPENSION" },
       "ask-next-axis-4": { 1: "ROLLBACK" },
-      "ask-next-axis-5": { 2: "FORK", 4: "SUPPOSE BOTH ARE NUMERICALLY THE PREDECESSOR" },
+      "ask-next-axis-5": { 3: "FORK", 5: "SUPPOSE BOTH ARE NUMERICALLY THE PREDECESSOR" },
       "ask-next-axis-6": { 1: "MERGE" },
       "ask-next-axis-7": { 5: "PROTECTION AGAINST SUFFERING" },
       "ask-next-axis-8": { 1: "ACTIVE PATIENT" }
     }
   };
+  // The first two displays retain their historical labels. Check the
+  // openings on both sides of each display as well as the shared shape.
+  var REFLECTION = {
+    "ask-conclusion-2[4]": ["The act of examining my thinking", "OUTSIDE THE OCCURRENCE", "My brother can read the transcript"],
+    "ask-conclusion-3[1]": ["When an act of reflection is immediately", "OBSERVER O", "O can infer from S’s reports"],
+    "ask-conclusion-8[2]": ["Immediately present to me as my own", "Evidence available to the observer", "Inference about the subject’s activity"]
+  };
   var COMPACT_FAMILY = { ask_conclusion: { labeled: 7, siblings: 3, lead: 0 }, ask_next_axis: { labeled: 5, siblings: 0, lead: 4 } };
   /* GROUPED names each diagram outside COMPACT whose source already sets its peer
      groups one blank line apart, keyed by payload, then section, then block index,
      to [opening words, number of groups]. See PEER GROUPS, below. */
-  var GROUPED = { ask_conclusion: { "ask-conclusion-6": { 11: ["substrate-bound", 3] } }, ask_next_axis: {} };
+  var GROUPED = { ask_conclusion: { "ask-conclusion-6": { 20: ["substrate-bound", 3] } }, ask_next_axis: {} };
 
   /* ---- ASK structured-text sections ------------------------------------
      One renderer builds the conclusion, prospective axis and simulation
@@ -294,7 +302,7 @@
     },
     "ask-next-axis-1": {
       id: "fig-which-unit-now-which-continuation-later",
-      opening: "This axis begins where the conclusion ends.",
+      opening: "When I ask “Is anyone home?” here, I’m asking whether there’s a subject capable of reflective self-awareness.",
       bridge: "Two questions need separate accounts: what belongs to a relevant unit at a single moment in time, and what connects that unit to a later one. Competence, authority + possible experience can require different answers."
     },
     "ask-next-axis-2": {
@@ -355,19 +363,46 @@
 
     function acFail(why) { throw new Error(key + ": " + why); }
 
-    /* Inline runs arrive already structured: {t:"plain"|"strong"|"em"|"code", v:"..."}.
-       Each becomes a real element via createElement + textContent. No markup is parsed
-       here and none can be injected. */
-    function acSpans(target, spans) {
-      if (!Array.isArray(spans)) acFail("spans is not an array");
+    // The three article references are bound to individual paragraphs.
+    // Both the title and the exact HTTPS target are part of each reference.
+    var article = {
+      "ask-conclusion-7[12]": ["The Method Ate Its Own Dogfood", "https://atomicspacekitten.substack.com/p/the-method-ate-its-own-dogfood", true],
+      "ask-next-axis-3[7]": ["The work can outlive the thread", "https://atomicspacekitten.substack.com/p/the-work-outlives-the-thread", false],
+      "ask-simulation-3[1]": ["The Hall of Mirrors Converges", "https://atomicspacekitten.substack.com/p/the-hall-of-mirrors-converges", true]
+    };
+    function acKeys(value, keys) {
+      return !!value && typeof value === "object" && !Array.isArray(value) && Object.keys(value).sort().join(",") === keys;
+    }
+
+    // Build real nodes throughout. No payload string is interpreted as HTML.
+    function acSpans(target, spans, where) {
+      if (!Array.isArray(spans) || !spans.length) acFail("missing spans in " + (where || "reading"));
+      var ref = article[where], linked = false;
+      var nested = where === "ask-conclusion-1[2]";
+      if (nested && spans.map(function (s) { return s && s.t; }).join(",") !== "plain,strong,strong-em,strong")
+        acFail("missing nested emphasis in " + where);
       spans.forEach(function (s) {
-        if (!s || typeof s.v !== "string") acFail("malformed span");
-        if (s.t === "strong")     target.appendChild(text(el("strong"), s.v));
-        else if (s.t === "em")    target.appendChild(text(el("em"), s.v));
+        if (!s || typeof s.v !== "string" || !s.v.trim() || s.v.indexOf("<") !== -1 ||
+            !acKeys(s, s.t === "link" ? "em,href,t,v" : "t,v")) acFail("malformed span in " + (where || "reading"));
+        if (s.t === "link") {
+          if (!ref || linked || s.v !== ref[0] || s.href !== ref[1] || s.em !== ref[2])
+            acFail("unexpected article link in " + (where || "reading"));
+          var a = target.appendChild(el("a", "surface-text-link"));
+          a.setAttribute("href", ref[1]);
+          text(s.em ? a.appendChild(el("em")) : a, s.v);
+          linked = true;
+        } else if (s.t === "strong-em") {
+          if (!nested || s.v !== "seeming") acFail("unexpected nested emphasis");
+          target.lastChild.appendChild(text(el("em"), s.v));
+        } else if (s.t === "strong") {
+          if (nested && target.lastChild.nodeName === "STRONG") target.lastChild.appendChild(document.createTextNode(s.v));
+          else target.appendChild(text(el("strong"), s.v));
+        } else if (s.t === "em")    target.appendChild(text(el("em"), s.v));
         else if (s.t === "code")  target.appendChild(text(el("code", "askc-code doc-code"), s.v));
         else if (s.t === "plain") target.appendChild(document.createTextNode(s.v));
         else acFail('unknown inline kind "' + s.t + '"');
       });
+      if (ref && !linked) acFail("missing article link in " + where);
       return target;
     }
     /* Blocks a presentation assignment below names, found by section id, block
@@ -426,6 +461,13 @@
           var b = run[j];
           if (!b || b.type !== "code" || !Array.isArray(b.lines)) acFail("COMPACT " + sid + "[" + j + "] is not a code block");
           if (!acOpens(b, table[sid][j])) acFail("COMPACT " + sid + "[" + j + "] no longer opens with its words");
+          var display = REFLECTION[sid + "[" + j + "]"];
+          if (display) {
+            var groups = b.lines.join("\n").split("\n\n\n");
+            if (groups.length !== 2 || groups[0].indexOf("\n\n  " + display[0]) !== b.lines[0].length ||
+                groups[1].indexOf(display[1] + "\n\n  " + display[2]) !== 0)
+              acFail("stale reflection display at " + sid + "[" + j + "]");
+          }
           if (b.lines.indexOf("") < 0) acFail("COMPACT " + sid + "[" + j + "] holds no blank line");
           if (!labeled(b) && !sibling(b) && !leadLabeled(b)) acFail("COMPACT " + sid + "[" + j + "] is neither a labeled diagram, a simulation sibling nor a lead-labeled diagram");
         });
@@ -494,7 +536,16 @@
         if (!Array.isArray(runs[sid])) acFail("PASSAGE_ROLE names " + sid + ", which is not in the payload");
         Object.keys(table[sid]).forEach(function (j) {
           var e = table[sid][j], b = runs[sid][j], i = Number(j);
-          var expectedType = sid === "ask-simulation-opening" ? "hypothesis" : e[3] ? "paragraph" : "quote";
+          if (sid === "ask-simulation-4") {
+            var reply = i % 2 === 1;
+            if (i < 4 || i > 9 || e[0] !== (reply ? "callout" : "voice") ||
+                e[3] !== (reply ? "ASK" : "Reader") || e[4] !== i + 5)
+              acFail("unexpected speaker or turn at " + sid + "[" + j + "]");
+          }
+          var question = sid === "ask-conclusion-2";
+          var expectedType = sid === "ask-simulation-opening" ? "hypothesis" : (e[3] || question) ? "paragraph" : "quote";
+          if (question && (!b || !b.spans || !b.spans[0] || b.spans[0].t !== "strong" || b.spans[0].v !== e[1]))
+            acFail("missing opening question at " + sid + "[" + j + "]");
           if (!b || b.type !== expectedType) acFail("PASSAGE_ROLE " + sid + "[" + j + "] requires a " + expectedType);
           if (!acOpens(b, e[1])) acFail("PASSAGE_ROLE " + sid + "[" + j + "] no longer opens with its words");
           if (e[2] === null ? i !== 0 : !acOpens(runs[sid][i - 1], e[2]))
@@ -653,24 +704,43 @@
           return typeof value !== "string" || !value || fields[i].textContent !== value;
         })) acFail("the four-question figure differs at " + selector);
       }
-      if (fig.type !== "figure" || fig.id !== "fig-four-questions-about-consciousness" ||
+      function checkSpans(selector, runs) {
+        var fields = node.querySelectorAll(selector);
+        if (fields.length !== runs.length || runs.some(function (spans, i) {
+          return !fields[i].isEqualNode(acSpans(fields[i].cloneNode(false), spans));
+        })) acFail("the four-question figure differs at " + selector);
+      }
+      if (!acKeys(fig, "branchTitle,branches,caption,heading,id,intro,pivot,questionTitle,questions,type") ||
+          fig.questionTitle !== "From substrate to constitution" || fig.branchTitle !== "The feeling and the conviction" ||
+          !Array.isArray(fig.intro) || fig.intro.length !== 2 ||
+          fig.type !== "figure" || fig.id !== "fig-four-questions-about-consciousness" ||
           node.id !== fig.id || !node.matches("figure.cfw-four") ||
+          node.getAttribute("aria-describedby") !== "desc-four-questions" || !node.querySelector("#desc-four-questions") ||
+          !node.querySelector('.four-list[aria-labelledby="from-substrate-to-constitution"]') ||
+          !node.querySelector('.four-branches[aria-labelledby="the-feeling-and-the-conviction"]') ||
           !Array.isArray(fig.questions) || fig.questions.length !== 4 ||
           !Array.isArray(fig.pivot) || fig.pivot.length !== 2 ||
           !Array.isArray(fig.branches) || fig.branches.length !== 2)
         acFail("malformed four-question figure");
+      if (fig.questions.some(function (q) { return !acKeys(q, "prompt,term"); }) ||
+          fig.branches.some(function (b) { return !acKeys(b, "label,prompt,target,title"); }))
+        acFail("unexpected fields in the four-question figure");
       check("h3", [fig.heading]);
+      checkSpans(".four-intro p", fig.intro);
+      check("h4#from-substrate-to-constitution", [fig.questionTitle]);
+      check("h4#the-feeling-and-the-conviction", [fig.branchTitle]);
       check("ol li .four-term", fig.questions.map(function (row) { return row.term; }));
       check("ol li .four-prompt", fig.questions.map(function (row) { return row.prompt; }));
-      check(".four-pivot p", fig.pivot);
+      checkSpans(".four-pivot p", fig.pivot);
       check(".four-option .doc-label", fig.branches.map(function (b) { return b.label; }));
       check(".four-option a", fig.branches.map(function (b) { return b.title; }));
       check(".four-option p", fig.branches.map(function (b) { return b.prompt; }));
-      check(".cfwfig-foot p", [fig.caption]);
+      checkSpans(".cfwfig-foot p", [fig.caption]);
       var links = node.querySelectorAll(".four-option a");
       fig.branches.forEach(function (branch, i) {
-        var statement = opening[i ? 21 : 4];
+        var statement = opening[i ? 19 : 6];
         if (branch.target !== statement.id || links[i].getAttribute("href") !== "#" + statement.id ||
+            links[i].parentElement.id !== "branch-" + statement.id ||
             statement.heading !== branch.label + " // " + branch.title)
           acFail("the figure does not lead to the corresponding hypothesis");
       });
@@ -680,6 +750,7 @@
     function acHypothesis(block, branch) {
       var panel = el("section", "askc-sec askc-hypothesis surface-separate surface-material-panel surface-attach-free surface-elevation-flush doc-group");
       panel.id = block.id;
+      panel.tabIndex = -1;
       panel.setAttribute("aria-labelledby", block.id + "-title");
       var heading = panel.appendChild(el("h3", "doc-labeled"));
       heading.id = block.id + "-title";
@@ -694,16 +765,16 @@
     function acSimulationOpening(AC) {
       var nodes = acRoot.children;
       if (document.getElementById(titleId).textContent !== AC.title ||
-          !Array.isArray(AC.opening) || AC.opening.length !== 22 || nodes.length !== AC.opening.length + 1 ||
+          !Array.isArray(AC.opening) || AC.opening.length !== 20 || nodes.length !== AC.opening.length + 1 ||
           !nodes[0].isEqualNode(acSpans(el("p", "askc-intro doc-lede"), AC.introduction)))
         acFail("incomplete simulation opening");
       AC.opening.forEach(function (block, i) {
         var node = nodes[i + 1];
-        if (i === 9) return acQuestions(node, block, AC.opening);
-        if (i === 4 || i === 21) {
-          var branch = AC.opening[9].branches[i === 4 ? 0 : 1];
-          var label = i === 4 ? "Hypothesis A" : "Hypothesis B";
-          if (block.id !== (i === 4 ? "hypothesis-a" : "hypothesis-b") ||
+        if (i === 12) return acQuestions(node, block, AC.opening);
+        if (i === 6 || i === 19) {
+          var branch = AC.opening[12].branches[i === 6 ? 0 : 1];
+          var label = i === 6 ? "Hypothesis A" : "Hypothesis B";
+          if (!acKeys(block, "heading,id,spans,type") || block.id !== (i === 6 ? "hypothesis-a" : "hypothesis-b") ||
               branch.label !== label || block.heading !== label + " // " + branch.title ||
               block.spans.length !== 1 || block.spans[0].t !== "strong" ||
               !node.matches("section") || node.children.length !== 2 ||
@@ -717,41 +788,72 @@
           if (!actual.isEqualNode(expected))
             acFail("mismatched hypothesis at " + i);
         } else {
-          if (block.type !== "paragraph") acFail("unexpected opening block at " + i);
+          if (!acKeys(block, "spans,type") || block.type !== "paragraph") acFail("unexpected opening block at " + i);
           var paragraph = acSpans(el("p", "askc-p doc-body"), block.spans);
-          if (i === 13) paragraph.id = "wave-analogy";
+          if (i === 14) {
+            if (!acOpens(block, "Take a wave in the ocean.")) acFail("wave analogy has moved");
+            paragraph.id = "wave-analogy";
+            paragraph.tabIndex = -1;
+          }
           if (!node.isEqualNode(paragraph)) acFail("mismatched opening paragraph at " + i);
         }
       });
     }
 
-    // Only these two positions in the simulation section may contain tables.
-    var simulationTables = {
+    // A heading names a run through its last block (inclusive). A table
+    // carries its own title and has an independent row and column contract.
+    var headings = {
+      "ask_conclusion-distinctions[14]": ["three-readings-of-self-awareness", "Three readings of self-awareness", 17],
+      "ask-conclusion-7[8]": ["who-noticed-the-noticing", "Who noticed the noticing?", 17],
+      "ask-next-axis-3[1]": ["who-resumes-the-inquiry", "Who resumes the inquiry?", 3],
+      "ask-next-axis-3[4]": ["presence-interruption-and-identity", "Presence, interruption and identity", 8],
+      "ask-simulation-1[0]": ["two-senses-of-seems", "Two senses of seems", 8],
+      "ask-simulation-1[9]": ["what-an-explanation-would-establish", "What an explanation would establish", 17],
+      "ask-simulation-4[2]": ["wave-dialogue", "Three questions about an ocean wave", 9],
+      "ask-simulation-4[12]": ["from-the-wave-to-hunger", "From the wave to hunger", 18]
+    };
+    var tables = {
+      "ask_conclusion-distinctions[5]": {
+        id: "responsiveness-to-reflection", name: "From responsiveness to reflective self-awareness",
+        headers: ["Concept", "Question"], rows: 4
+      },
+      "ask-conclusion-7[1]": {
+        id: "three-forms-of-cognition", name: "Three forms of cognition",
+        headers: ["Capability", "Example"], rows: 3
+      },
       "ask-simulation-2[1]": {
-        name: "Separate commitments",
-        headers: ["Claim", "What it commits you to"]
+        id: "five-claims", name: "Five claims and their consequences",
+        headers: ["Suppose I grant this", "What have I granted?"], rows: 5
       },
       "ask-simulation-4[1]": {
-        name: "An ocean wave and consciousness",
-        headers: ["Question", "Wave", "Consciousness as simulation"]
+        id: "wave-comparison", name: "An ocean wave and consciousness",
+        headers: ["Question", "Wave", "Consciousness as simulation"], rows: 4
       }
     };
-    function acSimulationTable(b, spec) {
-      if (Object.keys(b).sort().join(",") !== "headers,rows,type" ||
+    function acTitled(id, spans) {
+      var group = el("div", "doc-titled");
+      var title = group.appendChild(el("h4", "doc-deep-title"));
+      title.id = id;
+      acSpans(title, spans);
+      return group;
+    }
+    function acTable(b, spec) {
+      if (!acKeys(b, "caption,headers,rows,type") || b.caption !== spec.name ||
           !Array.isArray(b.headers) || b.headers.length !== spec.headers.length ||
-          !Array.isArray(b.rows) || b.rows.length !== 4)
+          !Array.isArray(b.rows) || b.rows.length !== spec.rows)
         acFail("unexpected table shape for " + spec.name);
       b.headers.forEach(function (cell, i) {
         if (!Array.isArray(cell) || acOpening({ spans: cell }) !== spec.headers[i])
           acFail("unexpected column heading in " + spec.name);
       });
 
-      var scroll = el("div", "doc-table-scroll");
+      var group = acTitled(spec.id, [{ t: "plain", v: b.caption }]);
+      var scroll = group.appendChild(el("div", "doc-table-scroll"));
       scroll.tabIndex = 0;
       scroll.setAttribute("role", "region");
-      scroll.setAttribute("aria-label", spec.name + " / scrollable table");
+      scroll.setAttribute("aria-labelledby", spec.id);
       var table = scroll.appendChild(el("table", "doc-table"));
-      table.setAttribute("aria-label", spec.name);
+      table.setAttribute("aria-labelledby", spec.id);
 
       function appendRow(group, cells, isHeader) {
         if (!Array.isArray(cells) || cells.length !== b.headers.length)
@@ -769,21 +871,25 @@
       appendRow(table.appendChild(el("thead")), b.headers, true);
       var body = table.appendChild(el("tbody"));
       b.rows.forEach(function (cells) { appendRow(body, cells, false); });
-      return scroll;
+      return group;
     }
 
     function acBlock(b, role, compact, named, where) {
       if (!b || typeof b.type !== "string") acFail("malformed block");
-      if (b.type === "table" && key === "ask_simulation" && simulationTables[where])
-        return acSimulationTable(b, simulationTables[where]);
+      if (b.type === "table" && tables[where]) return acTable(b, tables[where]);
       if (b.type === "paragraph") {
-        var paragraph = acSpans(el("p", "askc-p doc-body"), b.spans);
-        if (where === "ask-simulation-4[2]") paragraph.id = "wave-exchange";
+        if (role === "callout") return acPassage(b.spans, role, "askc-q", "askc-p");
+        var paragraph = acSpans(el("p", "askc-p doc-body"), b.spans, where);
+        if (where === "ask-simulation-4[3]") {
+          paragraph.id = "wave-exchange";
+          paragraph.tabIndex = -1;
+        }
         return paragraph;
       }
       if (b.type === "quote") return acPassage(b.spans, role, "askc-q", "askc-p");
       if (b.type === "code") {
-        if (!Array.isArray(b.lines)) acFail("code block without lines");
+        if (!acKeys(b, "lines,type") || !Array.isArray(b.lines) || !b.lines.length || b.lines.some(function (l) { return typeof l !== "string"; }))
+          acFail("malformed code block in " + where);
         var lines = compact ? acCompact(b.lines) : b.lines;
         var groups = 0;
         if (named) groups = named[1];
@@ -794,11 +900,15 @@
         if (groups && !drawn) acFail("PEER GROUPS " + where + ": the grouped diagram cannot be drawn as structured text");
         return drawn || text(el("pre", "askc-pre doc-pre"), lines.join("\n"));
       }
-      if (b.type === "list") {
-        if (!Array.isArray(b.items)) acFail("list block without items");
-        var ul = el("ul", "askc-ul doc-body");
-        b.items.forEach(function (it) { ul.appendChild(acSpans(el("li"), it)); });
-        return ul;
+      if (b.type === "list" || b.type === "ordered") {
+        var ordered = b.type === "ordered";
+        if (!acKeys(b, "items,type") || !Array.isArray(b.items) || !b.items.length) acFail("malformed list in " + where);
+        if (ordered && (where !== "ask_conclusion-distinctions[16]" || b.items.length !== 3))
+          acFail("expected three readings of self-awareness in " + where);
+        var list = el(ordered ? "ol" : "ul", "askc-ul doc-body");
+        if (ordered) list.setAttribute("aria-labelledby", "three-readings-of-self-awareness");
+        b.items.forEach(function (item) { list.appendChild(acSpans(el("li"), item)); });
+        return list;
       }
       acFail('unknown block type "' + b.type + '"');
     }
@@ -829,7 +939,7 @@
       var passage = turn.appendChild(acPassage(spans, entry[0], "askc-q", "askc-p"));
       passage.id = id;
     }
-    function acAppend(target, blocks, sectionId) {
+    function acAppend(target, blocks, sectionId, pull) {
       if (!Array.isArray(blocks)) acFail("block run is not an array");
       var roles = (sectionId && (PASSAGE_ROLE[key] || {})[sectionId]) || {};
       var compact = (sectionId && (COMPACT[key] || {})[sectionId]) || {};
@@ -842,9 +952,28 @@
         return b.type === "code" && Array.isArray(b.lines) && b.lines.length === item.lines.length &&
           b.lines.every(function (line, n) { return line === item.lines[n]; });
       }) : [];
-      if (item && matches.length !== 1) console.warn("Diagram placement is ambiguous or missing: " + sectionId);
-      var into = target, exchange = null, pair = null;
+      if (item && matches.length !== 1) acFail("Diagram placement is ambiguous or missing: " + sectionId);
+      var into = target, exchange = null, pair = null, last = -1;
       blocks.forEach(function (b, j) {
+        if (pull && j === 2) target.appendChild(pull);
+        if (last >= 0 && j === last + 1) into = target;
+        var where = sectionId + "[" + j + "]";
+        var title = headings[where];
+        if (!b || typeof b.type !== "string") acFail("malformed block at " + where);
+        if (title) {
+          if (b.type !== "heading" || !acKeys(b, "spans,type") || acOpening(b) !== title[1] ||
+              (title[0] === "two-senses-of-seems" && (b.spans.length !== 2 || b.spans[1].t !== "em" || b.spans[1].v !== "seems")))
+            acFail("expected heading “" + title[1] + "” at " + where);
+          into = target.appendChild(acTitled(title[0], b.spans));
+          last = title[2];
+          return;
+        }
+        if (tables[where] && b.type !== "table") acFail("missing table “" + tables[where].name + "” at " + where);
+        if (where === "ask_conclusion-distinctions[16]" && b.type !== "ordered") acFail("missing ordered readings");
+        if ((article[where] || where === "ask-conclusion-1[2]" || (key === "ask_simulation" && !tables[where])) &&
+            b.type !== "paragraph") acFail("expected paragraph at " + where);
+        if ((b.type === "paragraph" || b.type === "quote") && !acKeys(b, "spans,type"))
+          acFail("malformed prose at " + where);
         if (att && j === att.from) {
           into = target.appendChild(el("div", "askc-attention doc-group surface-emphasis-rail surface-emphasis--" + att.accent));
         }
@@ -854,7 +983,7 @@
           if (!exchange) {
             exchange = into.appendChild(el("div", "doc-flow"));
             exchange.setAttribute("role", "group");
-            exchange.setAttribute("aria-label", "Three questions about an ocean wave");
+            exchange.setAttribute("aria-labelledby", "wave-dialogue");
           }
           if (entry[0] === "voice") {
             pair = exchange.appendChild(el("div", "wave-pair"));
@@ -867,7 +996,7 @@
           return;
         }
         into.appendChild(acBlock(b, entry && acOpens(b, entry[1]) ? entry[0] : null, Object.prototype.hasOwnProperty.call(compact, j),
-          Object.prototype.hasOwnProperty.call(grouped, j) ? grouped[j] : null, sectionId + "[" + j + "]"));
+          Object.prototype.hasOwnProperty.call(grouped, j) ? grouped[j] : null, where));
         if (att && j === att.to) into = target;
         if (matches.length === 1 && matches[0] === b) into.appendChild(illustrationSlot(item));
       });
@@ -887,28 +1016,36 @@
       if (hypothesis) {
         acSimulationOpening(AC);
       } else {
+        var cogito = key === "ask_conclusion";
+        if (!Array.isArray(AC.distinctions) || AC.distinctions.length !== (cogito ? 21 : 5))
+          acFail("incomplete distinctions");
+        if (cogito) {
+          if (AC.introHeading !== "What I mean by consciousness") acFail("missing opening heading");
+          var opening = frag.appendChild(text(el("h3", "askc-h doc-subsection-title"), AC.introHeading));
+          opening.id = "what-i-mean-by-consciousness";
+        }
         acSpans(frag.appendChild(el("p", "askc-intro doc-lede")), AC.introduction);
-        frag.appendChild(acPassage(AC.pull_quote, PULL_ROLE[key][0], "askc-pull", "askc-pull", PULL_ROLE[key][2]));
-        acAppend(frag, AC.distinctions, key + "-distinctions");
+        var pull = acPassage(AC.pull_quote, PULL_ROLE[key][0], "askc-pull", "askc-pull", PULL_ROLE[key][2]);
+        // The conclusion frames its three opening paragraphs together.
+        if (!cogito) frag.appendChild(pull);
+        acAppend(frag, AC.distinctions, key + "-distinctions", cogito ? pull : null);
       }
 
-      if (!Array.isArray(AC.sections) || AC.sections.length === 0) acFail("no sections");
+      var blockCounts = {
+        ask_conclusion: [14, 6, 15, 9, 8, 30, 35, 9, 8],
+        ask_next_axis: [8, 6, 18, 6, 10, 7, 10, 7, 7],
+        ask_simulation: [18, 3, 4, 19]
+      }[key];
+      if (!Array.isArray(AC.sections) || AC.sections.length !== blockCounts.length) acFail("incomplete sections");
       AC.sections.forEach(function (s, i) {
-        if (!s || typeof s.heading !== "string" || s.number !== i + 1 || !s.id)
-          acFail("malformed section at index " + i);
+        var sid = key.replace(/_/g, "-") + "-" + (i + 1);
+        if (!s || typeof s.heading !== "string" || !s.heading.trim() || s.number !== i + 1 || s.id !== sid ||
+            !Array.isArray(s.blocks) || s.blocks.length !== blockCounts[i])
+          acFail("incomplete subsection " + sid);
         var sec = el("section", "askc-sec doc-section");
         sec.id = s.id;
         var heading = sec.appendChild(text(el("h3", "askc-h doc-subsection-title"), String(s.number) + " // " + s.heading));
-        if (hypothesis) {
-          var blockCounts = [10, 3, 3, 12];
-          if (s.id !== "ask-simulation-" + s.number || !Array.isArray(s.blocks) || s.blocks.length !== blockCounts[i])
-            acFail("incomplete hypothesis subsection " + s.number);
-          s.blocks.forEach(function (block, j) {
-            var expected = simulationTables[s.id + "[" + j + "]"] ? "table" : "paragraph";
-            if (!block || block.type !== expected) acFail("expected " + expected + " in " + s.id + "[" + j + "]");
-          });
-          if (s.number === 2) heading.id = s.id + "-heading";
-        }
+        heading.id = s.id + "-heading";
         acAppend(sec, s.blocks, s.id);
         frag.appendChild(sec);
       });
