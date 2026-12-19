@@ -280,7 +280,7 @@
       "ask-conclusion-2": { 0: ["callout", "How do I know that I’m examining my own thinking?", null],
                             1: ["callout", "How could my brother know that I’m examining my own thinking?", "How do I know that I’m examining my own thinking?"] },
       "ask-conclusion-3": { 4: ["callout", "The proof remains on my side of the subject boundary. Only evidence crosses the boundary.", "The cleanest compression is:"] },
-      "ask-conclusion-6": { 23: ["callout", "\"It is simulated, therefore it cannot be conscious\"", "Therefore:"] },
+      "ask-conclusion-6": { 25: ["callout", "\"It is simulated, therefore it cannot be conscious\"", "Therefore:"] },
       "ask-conclusion-8": { 0: ["synthesis", "In the act of examining my thinking, I can recognize myself as the one doing the thinking.", null] },
       "ask-conclusion-9": { 5: ["callout", "Have we proved that this system is conscious?", "For artificial systems, the decisive issue may never be:"],
                             7: ["callout", "Has the evidence become strong enough", "It may instead be:"] }
@@ -325,9 +325,9 @@
       "ask-conclusion-3": { 1: "SUBJECT S", 8: "PRESENCE QUESTION" },
       "ask-conclusion-4": { 2: "CARTESIAN CERTAINTY" },
       "ask-conclusion-5": { 3: "ANOTHER HUMAN" },
-      "ask-conclusion-6": { 11: "a rendered world is fed to an external conscious observer",
-                            14: "a simulated environment mediates interactions",
-                            16: "agents exist as causally organized processes" },
+      "ask-conclusion-6": { 13: "a rendered world is fed to an external conscious observer",
+                            16: "a simulated environment mediates interactions",
+                            18: "agents exist as causally organized processes" },
       "ask-conclusion-8": { 2: "The act of reflection" }
     },
     ask_next_axis: {
@@ -351,7 +351,7 @@
   /* GROUPED names each diagram outside COMPACT whose source already sets its peer
      groups one blank line apart, keyed by payload, then section, then block index,
      to [opening words, number of groups]. See PEER GROUPS, below. */
-  var GROUPED = { ask_conclusion: { "ask-conclusion-6": { 20: ["substrate-bound", 3] } }, ask_next_axis: {} };
+  var GROUPED = { ask_conclusion: { "ask-conclusion-6": { 22: ["substrate-bound", 3] } }, ask_next_axis: {} };
 
   /* ---- ASK structured-text sections ------------------------------------
      One renderer builds the conclusion, prospective axis and simulation
@@ -446,11 +446,12 @@
 
     function acFail(why) { throw new Error(key + ": " + why); }
 
-    // The three article references are bound to individual paragraphs.
+    // The four article references are bound to individual paragraphs.
     // Both the title and the exact HTTPS target are part of each reference.
     var article = {
       "ask-conclusion-7[12]": ["The Method Ate Its Own Dogfood", "https://atomicspacekitten.substack.com/p/the-method-ate-its-own-dogfood", true],
-      "ask-next-axis-3[7]": ["The work can outlive the thread", "https://atomicspacekitten.substack.com/p/the-work-outlives-the-thread", false],
+      "ask-conclusion-7[16]": ["Consciousness as Simulation", "https://atomicspacekitten.substack.com/p/consciousness-as-simulation", true],
+      "ask-next-axis-3[7]": ["the work can outlive the thread", "https://atomicspacekitten.substack.com/p/the-work-outlives-the-thread", false],
       "ask-simulation-3[1]": ["The Hall of Mirrors Converges", "https://atomicspacekitten.substack.com/p/the-hall-of-mirrors-converges", true]
     };
     function acKeys(value, keys) {
@@ -464,8 +465,11 @@
       var nested = where === "ask-conclusion-1[2]";
       if (nested && spans.map(function (s) { return s && s.t; }).join(",") !== "plain,strong,strong-em,strong")
         acFail("missing nested emphasis in " + where);
-      spans.forEach(function (s) {
-        if (!s || typeof s.v !== "string" || !s.v.trim() || s.v.indexOf("<") !== -1 ||
+      spans.forEach(function (s, i) {
+        // The two italic questions retain their intervening plain space.
+        var separator = where === "ask-conclusion-7[22]" && i === 2 && s && s.t === "plain" && s.v === " " &&
+          spans.length === 4 && spans[1].t === "em" && spans[3] && spans[3].t === "em";
+        if (!s || typeof s.v !== "string" || (!s.v.trim() && !separator) || s.v.indexOf("<") !== -1 ||
             !acKeys(s, s.t === "link" ? "em,href,t,v" : "t,v")) acFail("malformed span in " + (where || "reading"));
         // Match the source above and in acOpening. Typeset only the
         // authored runs at display time. Links and code keep their bytes.
@@ -820,7 +824,12 @@
       checkSpans(".four-pivot p", fig.pivot);
       check(".four-option .doc-label", fig.branches.map(function (b) { return b.label; }));
       check(".four-option a", fig.branches.map(function (b) { return b.title; }));
-      check(".four-option p", fig.branches.map(function (b) { return b.prompt; }));
+      fig.branches.forEach(function (branch, i) {
+        var runs = branch.prompt;
+        if (!Array.isArray(runs) || runs.length !== 3 || runs[0].t !== "plain" || runs[2].t !== "plain" ||
+            runs[1].t !== "em" || runs[1].v !== (i ? "convince" : "be")) acFail("incorrect branch emphasis");
+      });
+      checkSpans(".four-option p", fig.branches.map(function (b) { return b.prompt; }));
       checkSpans(".cfwfig-foot p", [fig.caption]);
       var links = node.querySelectorAll(".four-option a");
       fig.branches.forEach(function (branch, i) {
@@ -890,7 +899,8 @@
     // carries its own title and has an independent row and column contract.
     var headings = {
       "ask_conclusion-distinctions[14]": ["three-readings-of-self-awareness", "Three readings of self-awareness", 17],
-      "ask-conclusion-7[8]": ["who-noticed-the-noticing", "Who noticed the noticing?", 17],
+      "ask-conclusion-6[6]": ["three-questions-about-machine-consciousness", "Three questions about machine consciousness", 8],
+      "ask-conclusion-7[8]": ["who-noticed-the-noticing", "Who noticed the noticing?", 23],
       "ask-next-axis-3[1]": ["who-resumes-the-inquiry", "Who resumes the inquiry?", 3],
       "ask-next-axis-3[4]": ["presence-interruption-and-identity", "Presence, interruption and identity", 8],
       "ask-simulation-1[0]": ["two-senses-of-seems", "Two senses of seems", 8],
@@ -915,6 +925,10 @@
         id: "wave-comparison", name: "An ocean wave and consciousness",
         headers: ["Question", "Wave", "Consciousness as simulation"], rows: 4
       }
+    };
+    var orderedLabels = {
+      "ask_conclusion-distinctions[16]": "three-readings-of-self-awareness",
+      "ask-conclusion-6[7]": "three-questions-about-machine-consciousness"
     };
     function acTitled(id, spans) {
       var group = el("div", "doc-titled");
@@ -989,10 +1003,10 @@
       if (b.type === "list" || b.type === "ordered") {
         var ordered = b.type === "ordered";
         if (!acKeys(b, "items,type") || !Array.isArray(b.items) || !b.items.length) acFail("malformed list in " + where);
-        if (ordered && (where !== "ask_conclusion-distinctions[16]" || b.items.length !== 3))
-          acFail("expected three readings of self-awareness in " + where);
+        if (ordered && (!orderedLabels[where] || b.items.length !== 3))
+          acFail("expected a named list of three items in " + where);
         var list = el(ordered ? "ol" : "ul", "askc-ul doc-body");
-        if (ordered) list.setAttribute("aria-labelledby", "three-readings-of-self-awareness");
+        if (ordered) list.setAttribute("aria-labelledby", orderedLabels[where]);
         b.items.forEach(function (item) { list.appendChild(acSpans(el("li"), item)); });
         if (!ordered) return list;
         var rail = el("div", "doc-group surface-emphasis-rail surface-emphasis--magenta");
@@ -1058,7 +1072,7 @@
           return;
         }
         if (tables[where] && b.type !== "table") acFail("missing table “" + tables[where].name + "” at " + where);
-        if (where === "ask_conclusion-distinctions[16]" && b.type !== "ordered") acFail("missing ordered readings");
+        if (orderedLabels[where] && b.type !== "ordered") acFail("missing ordered readings");
         if ((article[where] || where === "ask-conclusion-1[2]" || (key === "ask_simulation" && !tables[where])) &&
             b.type !== "paragraph") acFail("expected paragraph at " + where);
         if ((b.type === "paragraph" || b.type === "quote") && !acKeys(b, "spans,type"))
@@ -1121,9 +1135,9 @@
       }
 
       var blockCounts = {
-        ask_conclusion: [14, 6, 15, 9, 8, 30, 35, 9, 8],
+        ask_conclusion: [14, 6, 15, 9, 8, 32, 41, 9, 8],
         ask_next_axis: [8, 6, 18, 6, 10, 7, 10, 7, 7],
-        ask_simulation: [18, 3, 4, 19]
+        ask_simulation: [18, 3, 5, 19]
       }[key];
       if (!Array.isArray(AC.sections) || AC.sections.length !== blockCounts.length) acFail("incomplete sections");
       AC.sections.forEach(function (s, i) {
