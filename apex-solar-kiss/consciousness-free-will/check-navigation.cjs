@@ -74,21 +74,24 @@ async function checkPage(page, width, reducedMotion) {
   assert.deepEqual(await entries(children), await entries(inline));
   assert.equal(await page.locator('.askc-error').count(), 0);
   for (const id of sections) assert.equal(await page.locator('#' + id).count(), 1);
-  const list = page.locator('ol[aria-labelledby="three-readings-of-self-awareness"]');
-  assert.deepEqual(await list.evaluate(ol => {
-    const rail = ol.parentElement, style = getComputedStyle(rail);
-    return [ol.children.length, rail.children.length, rail.matches('.surface-emphasis-rail.surface-emphasis--magenta'),
-      style.borderLeftWidth, style.paddingLeft, rail.previousElementSibling.tagName, rail.nextElementSibling.tagName];
-  }), [3, 1, true, '2px', '16px', 'P', 'P']);
+  for (const [id, previous] of [['three-readings-of-self-awareness', 'P'], ['three-questions-about-machine-consciousness', 'H4']]) {
+    const list = page.locator('ol[aria-labelledby="' + id + '"]');
+    assert.equal(await page.locator('#' + id).count(), 1);
+    assert.deepEqual(await list.evaluate(ol => {
+      const rail = ol.parentElement, style = getComputedStyle(rail);
+      return [ol.children.length, rail.children.length, rail.matches('.surface-emphasis-rail.surface-emphasis--magenta'),
+        style.borderLeftWidth, style.paddingLeft, rail.previousElementSibling.tagName, rail.nextElementSibling.tagName];
+    }), [3, 1, true, '2px', '16px', previous, 'P']);
 
-  await list.evaluate(ol => {
-    const previous = ol.style.fontSize;
-    ol.style.fontSize = 2 * parseFloat(getComputedStyle(ol).fontSize) + 'px';
-    const style = getComputedStyle(ol);
-    const fits = parseFloat(style.paddingLeft) >= 1.3 * parseFloat(style.fontSize);
-    ol.style.fontSize = previous;
-    if (!fits) throw new Error('Enlarged numerals need room inside the rail');
-  });
+    await list.evaluate(ol => {
+      const previous = ol.style.fontSize;
+      ol.style.fontSize = 2 * parseFloat(getComputedStyle(ol).fontSize) + 'px';
+      const style = getComputedStyle(ol);
+      const fits = parseFloat(style.paddingLeft) >= 1.3 * parseFloat(style.fontSize);
+      ol.style.fontSize = previous;
+      if (!fits) throw new Error('Enlarged numerals need room inside the rail');
+    });
+  }
 
   const trigger = page.locator('button.surface-mark:not([disabled])').first();
   async function open(keyboard) {
