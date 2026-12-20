@@ -1,85 +1,62 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/apex-solar-kiss/consciousness-free-will/guides",
+      "destination": "/apex-solar-kiss/consciousness-free-will/figures",
+      "permanent": true
+    },
+    {
+      "source": "/apex-solar-kiss/consciousness-free-will/diagrams",
+      "destination": "/apex-solar-kiss/consciousness-free-will/figures",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "geolocation=(), microphone=(), camera=()"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
   "buildCommand": "python3 -B build.py",
   "outputDirectory": "dist",
   "installCommand": "",
-  "routes": [
+  "rewrites": [
     {
-      "src": "^/apex-solar-kiss/consciousness-free-will/(?:guides|diagrams)/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/apex-solar-kiss/consciousness-free-will/figures"
-      },
-      "transforms": [
-        {
-          "type": "response.headers",
-          "op": "set",
-          "target": {
-            "key": "X-Robots-Tag"
-          },
-          "args": "noindex"
-        }
-      ]
-    },
-    {
-      "src": "^/index(?:\\.html)?/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/"
-      },
-      "transforms": [
-        {
-          "type": "response.headers",
-          "op": "set",
-          "target": {
-            "key": "X-Robots-Tag"
-          },
-          "args": "noindex"
-        }
-      ]
-    },
-    {
-      "src": "^/(apex-solar-kiss/consciousness-free-will(?:/(?:figures|map|relationships))?)/(?:index(?:\\.html)?)?$",
-      "status": 308,
-      "headers": {
-        "Location": "/$1"
-      },
-      "transforms": [
-        {
-          "type": "response.headers",
-          "op": "set",
-          "target": {
-            "key": "X-Robots-Tag"
-          },
-          "args": "noindex"
-        }
-      ]
-    },
-    {
-      "src": "/(.*)",
-      "headers": {
-        "X-Content-Type-Options": "nosniff",
-        "X-Frame-Options": "SAMEORIGIN",
-        "Referrer-Policy": "strict-origin-when-cross-origin",
-        "Permissions-Policy": "geolocation=(), microphone=(), camera=()",
-        "X-Robots-Tag": "noindex"
-      },
-      "continue": true
-    },
-    {
-      "src": "/fonts/(.*)",
-      "headers": {
-        "Cache-Control": "public, max-age=31536000, immutable"
-      },
-      "continue": true
-    },
-    {
-      "src": "^/apex-solar-kiss/consciousness-free-will$",
-      "dest": "/index.html"
-    },
-    {
-      "src": "^/(apex-solar-kiss/consciousness-free-will/(?:figures|map|relationships))$",
-      "dest": "/$1/index.html"
+      "source": "/apex-solar-kiss/consciousness-free-will",
+      "destination": "/"
     }
   ]
 }

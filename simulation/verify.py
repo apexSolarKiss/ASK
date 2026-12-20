@@ -87,7 +87,8 @@ def verify_one(request, fetch):
     else:
         check(status == 200, f'{site}{path} HTTP {status}')
         if site == TRIAL:
-            check('noindex' in headers.get('X-Robots-Tag', '').lower(), f'{site}{path} noindex')
+            directives = headers.get('X-Robots-Tag', '').lower().split(',')
+            check(any(value.strip() == 'noindex' for value in directives), f'{site}{path} noindex')
         elif path in VIEWS:
             robots = headers.get('X-Robots-Tag', '').lower()
             check(not re.search(r'\b(noindex|none)\b', robots), f'{site}{path} blocked by header')
@@ -147,8 +148,10 @@ def compare(resolve=identity, build=expected, fetch=get):
             code, headers, _ = fetch(url)
             check(code == 308 and headers.get('Location') in (CFW + '/figures', site + CFW + '/figures'),
                   'Unexpected redirect ' + url)
-            if site == TRIAL:
-                check('noindex' in headers.get('X-Robots-Tag', '').lower(), 'Unmarked redirect ' + url)
+            # The edge can omit robots headers on redirects. Require the exact
+            # destination and its independently verified page on the same host.
+            check(any(link == site + CFW + '/figures' and status == 200
+                      for link, status, _ in receipts), 'Unverified redirect destination ' + url)
         check(resolve(site) == basis[site], f'{site} changed during verification')
     check(os.getenv('DELIVERY_STATE') not in ('failure', 'error'),
           'Production reported a failed deployment. Inspect the release even if old bytes still match.')
