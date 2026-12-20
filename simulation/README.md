@@ -2,7 +2,7 @@
 
 The trial has four views and one source, ASK’s published Consciousness + Free Will release. Edit those files in their ordinary locations. Run `node apex-solar-kiss/consciousness-free-will/relationships/build.cjs --check` from the repository root, then `python3 -B simulation/build.py`. The disposable site is in `simulation/dist`. The last line of the log contains the input inventory, release, reading digest, output hashes and route map.
 
-Only the reading gets the new opening. The companion pages retain their original titles, maps and attribution. Both the root and the original reading path resolve to the same document. Relative reading links from the other three pages land below the opening. The original public site owns the social preview and the research citations.
+Only the reading gets the new opening. The companion pages retain their original titles, maps and attribution. Both the root and the original reading path resolve to the same document. Relative reading links from the other three pages land below the opening. All four trial views use one light social card. The reading shares the trial root and each companion shares its own URL. The original CFW publication keeps its own preview and research citations.
 
 ## Files
 
@@ -22,4 +22,4 @@ Every run checks both publications against the current main checkout. An authori
 
 ## Artwork
 
-Copyright 2026 Andrew S Klug // ASK. The Apache License, Version 2.0 in the repository root covers ASK’s rights in the four PNGs under `identity/`. The artwork adapts ASK’s mark with Nano Banana and uses Orbitron Regular for the lettering. Third-party material retains its own terms. No separate permission to use names or marks is added.
+Copyright 2026 Andrew S Klug // ASK. The Apache License, Version 2.0 in the repository root covers ASK’s rights in the four original PNG layers under `identity/`. The 1200 × 630 social card in `identity/share.png` places the two light layers on the ASK light gradient. The artwork adapts ASK’s mark with Nano Banana and uses Orbitron Regular for the lettering. Third-party material retains its own terms. No separate permission to use names or marks is added.
