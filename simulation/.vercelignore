@@ -1,0 +1,3 @@
+# Override the ordinary site exclusions for this project.
+dist/**
+__pycache__/**
