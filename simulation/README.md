@@ -1,0 +1,21 @@
+# Simulation
+
+The trial has four views and one source, ASK’s published Consciousness + Free Will release. Edit those files in their ordinary locations. Run `node apex-solar-kiss/consciousness-free-will/relationships/build.cjs --check` from the repository root, then `python3 -B simulation/build.py`. The disposable site is in `simulation/dist`. The last line of the log contains the input inventory, release, reading digest, output hashes and route map.
+
+Only the reading gets the new opening. The companion pages retain their original titles, maps and attribution. Both the root and the original reading path resolve to the same document. Relative reading links from the other three pages land below the opening. The original public site owns the social preview and the research citations.
+
+## Files
+
+- `inputs.txt` lists the ordinary site's approved public inputs. Review this list when adding a dependency. Test both map exports and follow links from the Figures page after structural changes.
+- `identity/` contains the light and dark layers for Andrew S Klug’s second frosted mark and its Orbitron Regular lettering. The opening styles adapt [pipeline’s entrance](https://github.com/apexSolarKiss/pipeline/blob/ece80c52cf39bb93ff038259a94a3d2e264e4a9a/docs/assets/pipeline/pipeline.css). Shared styles, font notices and map scripts come from ASK unchanged.
+- `vercel.json` applies to this project only. Set its root to `simulation`, include files outside that root and build on every connected revision. The root site's exclusions keep these sources out of the ordinary deployment.
+
+## Delivery
+
+The separate CFW delivery workflow reads both production aliases and verifies each release against Git. It requires the trial project ID, read-only hosting access and the activation variable. A missing deployment, changed input, missing file or unexpected response must be investigated before relying on the trial. See the workflow summary and logs for the active deployment IDs and failing path. Run the check manually after a rollback or promotion if a deployment event is absent. Repair the source or rebuild the trial against the release actually served. Keep the ordinary release independent.
+
+Every run checks both publications against the current main checkout. An authorized rollback may explicitly pin a release with the repository variable `SIMULATION_ROLLBACK`. Its value joins the current main SHA, the earlier release SHA and the activation time in Unix seconds with a colon between fields. Use full lowercase SHAs. Both sites must match the nominated release. The summary identifies a verified rollback separately. Clear the pin after recovery. A new main revision, a future timestamp or a pin aged 24 hours or more fails verification.
+
+## Artwork
+
+Copyright 2026 Andrew S Klug // ASK. The Apache License, Version 2.0 in the repository root covers ASK’s rights in the four PNGs under `identity/`. The artwork adapts ASK’s mark with Nano Banana and uses Orbitron Regular for the lettering. Third-party material retains its own terms. No separate permission to use names or marks is added.

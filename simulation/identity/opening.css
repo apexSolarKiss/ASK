@@ -1,0 +1,62 @@
+.surface[data-simulation-home] {
+  padding-block-start: 0;
+  --simulation-stage-height: 100vh;
+  --simulation-cover-size: min(100vw, var(--simulation-stage-height));
+  --surface-identity-ratio: 1 / 1;
+  /* Source-pixel bounds within the 2752 px square. The wrapper spans the CFW
+     content rail, but each part is placed relative to the centered square. */
+  --surface-identity-symbol-x: calc(50% + var(--simulation-cover-size) * (457 / 2752 - .5));
+  --surface-identity-symbol-y: calc(var(--simulation-cover-size) * 818 / 2752);
+  --surface-identity-symbol-w: calc(var(--simulation-cover-size) * 1840 / 2752);
+  --surface-identity-symbol-h: calc(var(--simulation-cover-size) * 825 / 2752);
+  --surface-identity-wordmark-x: calc(50% + var(--simulation-cover-size) * (493 / 2752 - .5));
+  --surface-identity-wordmark-y: calc(var(--simulation-cover-size) * 1804 / 2752);
+  --surface-identity-wordmark-w: calc(var(--simulation-cover-size) * 1766 / 2752);
+  --surface-identity-wordmark-h: calc(var(--simulation-cover-size) * 112 / 2752);
+  --surface-identity-compact-height: 52px;
+}
+@supports (height: 100svh) {
+  .surface[data-simulation-home] { --simulation-stage-height: 100svh; }
+}
+.surface[data-simulation-home] > .surface-head { display: block; }
+.simulation-stage {
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  min-block-size: var(--simulation-stage-height);
+}
+.surface[data-simulation-home] .surface-identity,
+.surface[data-simulation-home] .simulation-identity-mark {
+  width: 100%;
+  height: var(--simulation-cover-size);
+  margin: 0;
+  aspect-ratio: auto;
+}
+/* The original link-bearing ancestry is visible after the art stage, and is
+   still the inherited drawer's only source for the current hierarchy. */
+.surface[data-simulation-home] .surface-breadcrumb { margin-block: var(--space-5); }
+
+.simulation-skip {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--fg-1);
+  border-radius: var(--space-2);
+  color: var(--fg-1);
+  background: var(--bg-edge, Canvas);
+  transform: translateY(calc(-100% - var(--space-3) - 1px));
+}
+.simulation-skip:focus { transform: none; }
+.surface[data-simulation-home] > .surface-rule { margin-block-start: 0; }
+
+[data-simulation-home] .simulation-title { text-wrap: balance; }
+[data-simulation-home] .simulation-lede { margin: 0 0 var(--space-5); }
+[data-simulation-home] .simulation-identity-mark { display: block; position: relative; }
+[data-simulation-home] #reading { scroll-margin-top: var(--space-4); }
+:root[data-surface-nav-mode="desktop"] [data-simulation-home] :is(#reading,#intro,.cfw-inline-diagram figure[id],.guide-q[id],details[id]) {
+  scroll-margin-top: calc(var(--surface-nav-top-depth) + var(--surface-nav-gap));
+}
+@media print { .simulation-stage, .simulation-skip { display:none } }
