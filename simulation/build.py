@@ -15,9 +15,13 @@ CFW = '/apex-solar-kiss/consciousness-free-will'
 VIEWS = [CFW + suffix for suffix in ('', '/figures', '/map', '/relationships')]
 ROUTES = {uri: uri + '/index.html' for uri in VIEWS}
 ROUTES['/'] = ROUTES[CFW] = '/index.html'
-TITLE = 'Ceci n’est pas une simulation // consciousness + free will'
+NAME = 'Ceci n’est pas une simulation'
+TITLE = NAME + ' // consciousness + free will'
+TRIAL = 'https://simulation.a-s-k.studio'
+CARD = '/identity/share.png'
+CARD_ALT = f'A frosted ASK mark above the words {NAME}.'
 ART = ['symbol-light.png', 'symbol-dark.png', 'wordmark-light.png', 'wordmark-dark.png']
-IDENTITY = ['/identity/' + name for name in ART + ['opening.css', 'arrival.js']]
+IDENTITY = ['/identity/' + name for name in ART + ['opening.css', 'arrival.js']] + [CARD]
 MARK = '''<a class="surface-mark" href="/" aria-label="Back to A-S-K.studio">
           <img class="surface-mark-light" src="/assets/logo-ASK-white.png" alt="" aria-hidden="true" width="2160" height="974">
           <img class="surface-mark-dark" src="/assets/logo-ASK-lavender-ASK.png" alt="" aria-hidden="true" width="2160" height="974">
@@ -79,7 +83,18 @@ def transform(uri, source):
         check(doc.count(marker) == 1, uri + ' ' + marker)
     check('name="robots"' not in doc and doc.count('rel="canonical"') == 1, uri)
     edit(f'<link rel="canonical" href="{ASK}{uri}">', '<meta name="robots" content="noindex">')
+    # The two reading URLs share one object. Keep each companion's own destination.
+    share_url = TRIAL + ('/' if uri == CFW else uri)
+    edit(f'<meta property="og:url" content="{ASK}{uri}">',
+         f'<meta property="og:site_name" content="{NAME}">\n  '
+         f'<meta property="og:url" content="{share_url}">')
+    edit(f'content="{ASK}{CFW}/social-preview-v4.png"', f'content="{TRIAL}{CARD}"', 2)
+    edit('<meta property="og:image:alt" content="Consciousness + Free Will mind map // structured survey + ASK conclusion">',
+         '<meta property="og:image:type" content="image/png">\n  '
+         f'<meta property="og:image:alt" content="{CARD_ALT}">\n  '
+         f'<meta name="twitter:image:alt" content="{CARD_ALT}">')
     if uri == CFW:
+        edit('content="consciousness + free will // conclusions"', f'content="{TITLE}"', 2)
         check('id="reading"' not in doc, 'Duplicate reading')
         edit('<title>consciousness + free will // conclusions // A-S-K.studio</title>',
              f'<title>{TITLE}</title>')
@@ -184,8 +199,9 @@ def render(root):
             links.feed(doc)
             links.close()
             refs = links.paths
-            for image in re.findall(r'(?:og:image|twitter:image)" content="([^"]+)"', doc):
-                check(image.startswith(ASK + '/') and image[len(ASK):] in inputs, image)
+            for key in ('og:image', 'twitter:image'):
+                check(one(key + r'" content="([^"]+)"', doc) == TRIAL + CARD, name + ' ' + key)
+            refs.append(CARD)
         elif name.endswith('.css'):
             refs = re.findall(r'''url\(['"]?([^'")]+)''', data.decode())
         else:
