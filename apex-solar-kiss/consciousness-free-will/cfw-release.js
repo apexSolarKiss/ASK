@@ -467,7 +467,7 @@
         acFail("missing nested emphasis in " + where);
       spans.forEach(function (s, i) {
         // The two italic questions retain their intervening plain space.
-        var separator = where === "ask-conclusion-7[22]" && i === 2 && s && s.t === "plain" && s.v === " " &&
+        var separator = where === "ask-conclusion-7[25]" && i === 2 && s && s.t === "plain" && s.v === " " &&
           spans.length === 4 && spans[1].t === "em" && spans[3] && spans[3].t === "em";
         if (!s || typeof s.v !== "string" || (!s.v.trim() && !separator) || s.v.indexOf("<") !== -1 ||
             !acKeys(s, s.t === "link" ? "em,href,t,v" : "t,v")) acFail("malformed span in " + (where || "reading"));
@@ -900,7 +900,7 @@
     var headings = {
       "ask_conclusion-distinctions[14]": ["three-readings-of-self-awareness", "Three readings of self-awareness", 17],
       "ask-conclusion-6[6]": ["three-questions-about-machine-consciousness", "Three questions about machine consciousness", 8],
-      "ask-conclusion-7[8]": ["who-noticed-the-noticing", "Who noticed the noticing?", 23],
+      "ask-conclusion-7[8]": ["who-noticed-the-noticing", "Who noticed the noticing?", 26],
       "ask-next-axis-3[1]": ["who-resumes-the-inquiry", "Who resumes the inquiry?", 3],
       "ask-next-axis-3[4]": ["presence-interruption-and-identity", "Presence, interruption and identity", 8],
       "ask-simulation-1[0]": ["two-senses-of-seems", "Two senses of seems", 8],
@@ -1100,6 +1100,12 @@
         }
         into.appendChild(acBlock(b, entry && acOpens(b, entry[1]) ? entry[0] : null, Object.prototype.hasOwnProperty.call(compact, j),
           Object.prototype.hasOwnProperty.call(grouped, j) ? grouped[j] : null, where));
+        if (where === "ask-simulation-2[5]") {
+          var refs = into.appendChild(el("p", "doc-meta"));
+          refs.appendChild(text(el("a", "surface-text-link"), "Bennett on modeling minds")).href = "#bennett";
+          refs.appendChild(document.createTextNode(" · "));
+          refs.appendChild(text(el("a", "surface-text-link"), "Kahneman on judgment")).href = "#kahneman";
+        }
         if (att && j === att.to) into = target;
         if (matches.length === 1 && matches[0] === b) into.appendChild(illustrationSlot(item));
       });
@@ -1135,9 +1141,9 @@
       }
 
       var blockCounts = {
-        ask_conclusion: [14, 6, 15, 9, 8, 32, 41, 9, 8],
+        ask_conclusion: [14, 6, 15, 9, 8, 32, 49, 9, 8],
         ask_next_axis: [8, 6, 18, 6, 10, 7, 10, 7, 7],
-        ask_simulation: [18, 3, 5, 19]
+        ask_simulation: [18, 6, 5, 19]
       }[key];
       if (!Array.isArray(AC.sections) || AC.sections.length !== blockCounts.length) acFail("incomplete sections");
       AC.sections.forEach(function (s, i) {
@@ -1268,6 +1274,7 @@
     var topics = o.id === "CFW-T-006" && D.ask_boundary
       ? D.ask_boundary.treatments.map(function (t) { return t.title; }).join(" ") + " Markov blanket"
       : "";
+    if (o.id === "CFW-N-459") topics = "Max Bennett simulation mentalizing";
     if (o.id === "CFW-N-099") topics = "Friston Seth aliveness self-consciousness";
     return { o: o, hay: typography.searchKey([o.id, o.label, o.work, o.author, topics, original.label].join(" ")) };
   });

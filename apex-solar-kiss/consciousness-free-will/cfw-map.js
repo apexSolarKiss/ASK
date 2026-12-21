@@ -55,11 +55,17 @@
                                 "CFW-S-510", "CFW-S-511", "CFW-S-512", "CFW-S-513"]);
   var reading = document.createElement("a");
   reading.className = "surface-text-link";
-  reading.href = "/apex-solar-kiss/consciousness-free-will/#boundary-self-maintenance-and-felt-need";
-  reading.textContent = "Read the Friston, Deane and Solms accounts";
+  function readingFor(id) {
+    if (readingTargets.has(id)) return ["boundary-self-maintenance-and-felt-need", "Read the Friston, Deane and Solms accounts"];
+    if (id === "CFW-N-459" || id === "CFW-S-514") return ["bennett", "Read Bennett on modeling minds"];
+    if (id === "CFW-S-515" || id === "CFW-S-516") return ["kahneman", "Read Kahneman on judgment"];
+  }
   function syncReadingLink() {
     var current = map.state().inspector;
-    if (current && current.expanded && readingTargets.has(current.target)) {
+    var destination = current && current.expanded && readingFor(current.target);
+    if (destination) {
+      reading.href = "/apex-solar-kiss/consciousness-free-will/#" + destination[0];
+      reading.textContent = destination[1];
       if (!reading.isConnected) inspector.appendChild(reading);
     } else {
       reading.remove();

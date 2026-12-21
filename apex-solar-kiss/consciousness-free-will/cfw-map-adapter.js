@@ -24,7 +24,7 @@
    For F-001 and F-002 the list keeps each limb, event and grade together at both ends
    of the reference. A source’s own fidelity stays in the source record.
 
-   Fourth, a recorded reference adopted after extraction (on N-121, N-099 or T-006)
+   Fourth, a scoped reference (on N-121, N-099, T-006 or N-459)
    names its read event and grades in its note, and its proposition's numeral where its edge line
    numbers its propositions. For each, the table ADOPTED below states in
    public words what it grounds, how much of the source its read covered, its quotation restriction
@@ -47,7 +47,7 @@
   if (!A || !Array.isArray(A.objects)) throw new Error('cfw-map: the published payload (atlas-data.public.js) is not loaded');
 
   /* the exported plate carries the map toolbar’s release and generation */
-  var STAMP = 'RELEASE 1.23 STRUCTURED SURVEY // FAMILY GENERATION V66';
+  var STAMP = 'RELEASE 1.24 STRUCTURED SURVEY // FAMILY GENERATION V68';
 
   /* ------------------------------------------------------------ the tables -- */
   var REGION_LABEL = {
@@ -258,6 +258,7 @@
      re-read. A reference with no entry shows its read event and says its wording is missing, and the
      console reports it. */
   var ADOPTED_FIELDS = new Set([
+    'node.EXACT SOURCE LINKAGE (adopted at admission, v68)',
     'node.EXACT SOURCE LINKAGE (adopted after extraction, v29)',
     'node.EXACT SOURCE LINKAGE (adopted after extraction, v44)',
     'card.EXACT SOURCE LINKAGE (adopted after extraction, v44)'
@@ -266,6 +267,18 @@
   var ADOPTED_ELSEWHERE = 'Nothing else CFW-N-121 states is grounded by this link, and nothing on Orch-OR’s own ' +
                           'theory card, CFW-T-020.';
   var ADOPTED = {
+    'CFW-N-459|CFW-S-514|proposition (i) · event 1 · CONTENT-VERIFIED · RE-VERIFY-BEFORE-QUOTE': {
+      grounds: 'Bennett proposes that early mammals could evaluate possible routes before moving and learn from a simulated route.',
+      read_limit: 'The proposed mechanism in Bennett’s 2021 paper, pp. 6–8, especially Figure 5.',
+      quotation: 'Verify the source wording before quoting.',
+      does_not_establish: 'That the proposed sequence occurred, or when experience began.'
+    },
+    'CFW-N-459|CFW-S-514|proposition (ii) · event 1 · CONTENT-VERIFIED · RE-VERIFY-BEFORE-QUOTE': {
+      grounds: 'Bennett proposes that early primates could use a model of their own minds to infer what others knew or intended from how they acted.',
+      read_limit: 'Bennett’s model on pp. 8–11, especially Figure 6, and the caution about interpreting behavior on p. 16.',
+      quotation: 'Verify the source wording before quoting.',
+      does_not_establish: 'That social prediction always requires a model of oneself, or that one recognizes an act of thinking as one’s own.'
+    },
     'CFW-N-121|CFW-S-052|proposition (i) · event 2 · CONTENT-VERIFIED · RE-VERIFY-BEFORE-QUOTE': {
       grounds: 'Orch-OR’s locus as the originators give it in their abstract: quantum coherence, orchestrated by ' +
                'biology, in the microtubules of neurons; and the theory’s attribution to Penrose and Hameroff.',
@@ -367,6 +380,7 @@
 
   /* ---------------------------------------------------------- the inspector -- */
   var boundarySearch = {
+    'CFW-N-459': 'Max Bennett simulation mentalizing',
     'CFW-N-099': 'Friston Seth self-consciousness possible action',
     'CFW-T-006': 'Friston Deane Solms Markov blanket boundary self-maintenance felt need'
   };

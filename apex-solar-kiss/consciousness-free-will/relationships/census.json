@@ -1,5 +1,5 @@
 {
-  "atlasSHA256": "b5ad5317a62f8ba9e7e7ebdc381f350accaf497544afe60e0bda044edb98597c",
+  "atlasSHA256": "c1642b690cb9d941e7a07e8e30f4e1be6d815f8e445de60ec5a09b0c6cebd10a",
   "bases": {
     "expanded": {
       "all": {
@@ -28,17 +28,18 @@
           2,
           2,
           2,
+          2,
           2
         ],
         "componentsMixingNonHubPrimaryRegions": 1,
-        "linkedPrimary": 378,
-        "linkedSources": 219,
-        "pairSetSHA256": "6817abadf6eb44706016e209ef2508b966a64108ea876fed9da0f935885bd652",
-        "pairs": 994,
-        "rows": 1101,
+        "linkedPrimary": 379,
+        "linkedSources": 220,
+        "pairSetSHA256": "c8710b21aca4abe88b4f8303ac52573ac032f7d745bdf10b03e357afe2c36115",
+        "pairs": 995,
+        "rows": 1103,
         "sourcesOutsidePlacementPopulation": 0,
         "unlinkedPrimary": 170,
-        "unlinkedSources": 294
+        "unlinkedSources": 296
       },
       "controls": {
         "namedDegrees": {
@@ -194,19 +195,24 @@
             "firstID": "CFW-N-410",
             "relativeDistanceRMSE": 0.0,
             "size": 2
+          },
+          {
+            "firstID": "CFW-N-459",
+            "relativeDistanceRMSE": 0.0,
+            "size": 2
           }
         ],
         "edgeLengthHopUnitsP05MedianP95": [
-          0.45715,
-          1.17928,
-          1.62465
+          0.45718,
+          1.17897,
+          1.62436
         ],
         "nodeCenterPairsBelowFiveCanvasUnits": 0,
         "nonsemanticGap": 110.0,
         "properCrossingsIfAllUniquePairsDrawn": 3064,
         "relativeDistanceRMSE": 0.27173,
         "unitsPerGraphHop": 100,
-        "withinComponentPairDistances": 134629
+        "withinComponentPairDistances": 134630
       },
       "questionsSuppressed": {
         "componentSizes": [
@@ -273,17 +279,18 @@
           2,
           2,
           2,
+          2,
           2
         ],
         "componentsMixingNonHubPrimaryRegions": 0,
-        "linkedPrimary": 370,
-        "linkedSources": 188,
-        "pairSetSHA256": "bf816a88f6d53fb3a23eb3e91ffddec300234c37faf321cd542599e1650a05c8",
-        "pairs": 751,
-        "rows": 853,
+        "linkedPrimary": 371,
+        "linkedSources": 189,
+        "pairSetSHA256": "16db1c86b5c33c8c3ae8443a3ba3c8573a4c6405928d64c9ad51c7846207073a",
+        "pairs": 752,
+        "rows": 855,
         "sourcesOutsidePlacementPopulation": 0,
         "unlinkedPrimary": 178,
-        "unlinkedSources": 325
+        "unlinkedSources": 327
       },
       "registeredOnly": {
         "componentSizes": [
@@ -297,8 +304,8 @@
         "pairs": 3,
         "rows": 3,
         "sourcesOutsidePlacementPopulation": 0,
-        "unlinkedPrimary": 543,
-        "unlinkedSources": 513
+        "unlinkedPrimary": 544,
+        "unlinkedSources": 516
       }
     },
     "primary": {
@@ -312,8 +319,8 @@
         "pairSetSHA256": "23a892aaf39f033ad2f4bd148bd7ee9e1b0ef34a4f44a8812551a5dfdbee6c59",
         "pairs": 207,
         "rows": 212,
-        "sourcesOutsidePlacementPopulation": 513,
-        "unlinkedPrimary": 424,
+        "sourcesOutsidePlacementPopulation": 516,
+        "unlinkedPrimary": 425,
         "unlinkedSources": null
       },
       "controls": {
@@ -404,8 +411,8 @@
         "pairSetSHA256": "c623e92235f9169c68fedb2ca79dc8146857dbf943e95aea6909a7006590f289",
         "pairs": 63,
         "rows": 63,
-        "sourcesOutsidePlacementPopulation": 513,
-        "unlinkedPrimary": 454,
+        "sourcesOutsidePlacementPopulation": 516,
+        "unlinkedPrimary": 455,
         "unlinkedSources": null
       },
       "registeredOnly": {
@@ -419,26 +426,26 @@
         "pairSetSHA256": "e43456443d84798a7328bce5a5fc46eba6480d828731a9979e0ce626abeeb681",
         "pairs": 3,
         "rows": 3,
-        "sourcesOutsidePlacementPopulation": 513,
-        "unlinkedPrimary": 543,
+        "sourcesOutsidePlacementPopulation": 516,
+        "unlinkedPrimary": 544,
         "unlinkedSources": null
       }
     }
   },
-  "familyGeneration": "v66",
+  "familyGeneration": "v68",
   "planes": {
     "primaryRecorded": 209,
-    "primaryToSource": 790,
-    "recorded": 1098,
+    "primaryToSource": 792,
+    "recorded": 1100,
     "registered": 3,
     "sourceToPrimary": 99,
     "sourceToSource": 0,
     "unedged": 11
   },
   "population": {
-    "primary": 548,
-    "sources": 513,
-    "total": 1061
+    "primary": 549,
+    "sources": 516,
+    "total": 1065
   },
   "withdrawn": 5
 }

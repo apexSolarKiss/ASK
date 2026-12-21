@@ -225,10 +225,10 @@ def layout(pairs):
 
 def assert_expected(census, coords, primary, sources):
     expected = {
-        "primary": [(212,207,124,0,424,None,124), (3,3,5,0,543,None,3), (63,63,94,0,454,None,11)],
-        "expanded": [(1101,994,378,219,170,294,519), (3,3,5,0,543,513,3), (853,751,370,188,178,325,327)],
+        "primary": [(212,207,124,0,425,None,124), (3,3,5,0,544,None,3), (63,63,94,0,455,None,11)],
+        "expanded": [(1103,995,379,220,170,296,519), (3,3,5,0,544,516,3), (855,752,371,189,178,327,327)],
     }
-    assert (len(primary),len(sources)) == (548,513), "different edition: recheck expected corpus"
+    assert (len(primary),len(sources)) == (549,516), "different edition: recheck expected corpus"
     for mode, cases in expected.items():
         for which,want in zip(("all","registeredOnly","questionsSuppressed"),cases):
             r = census["bases"][mode][which]
@@ -280,6 +280,11 @@ def build():
             assert {"CFW-N-099", "CFW-T-006", "CFW-S-111"} in [set(c) for c in comps if len(c) == 3]
             for record in ("CFW-N-099", "CFW-T-006"):
                 assert pairs[tuple(sorted((record, "CFW-S-111")))] == 2
+            assert {"CFW-N-459", "CFW-S-514"} in [set(c) for c in comps if len(c) == 2]
+            assert pairs[("CFW-N-459", "CFW-S-514")] == 2
+        else:
+            assert "CFW-N-459" not in neighbors
+        assert {"CFW-S-515","CFW-S-516"}.isdisjoint(neighbors)
         opening_rows = [e for e in rows if e["from"] in opening and e["to"] in opening]
         assert len(opening_rows)==10 and len({pair(e) for e in opening_rows})==9
         deg = {n:len(neighbors.get(n,[])) for n in ("CFW-Q-001","CFW-S-232","CFW-N-272","CFW-T-020","CFW-N-121")}
