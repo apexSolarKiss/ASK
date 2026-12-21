@@ -46,7 +46,7 @@ module.exports = function checkTypography(atlas) {
     if (key.startsWith('ask_') || key === 'withdrawn') inspect(atlas[key], key);
   }
   const digest = crypto.createHash('sha256').update(JSON.stringify(compiled)).digest('hex');
-  assert.equal(digest, 'd5d2b49e86a132c19eb0e03acec05d7004b7e58c4d98fdf08d4eb7c88fc68df0',
+  assert.equal(digest, '1196054b8af95fa56b2ab2dcea40ef12a4c0de53413220f0b5cbc73c0c8bfe60',
     'Review changed quotation roles, exact literals and visible results before updating this digest. Got ' + digest);
 
   assert.equal(prose('"They called it \'free won\'t\'."'), '“They called it ‘free won’t’.”');

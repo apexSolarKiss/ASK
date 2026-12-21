@@ -40,5 +40,17 @@
     "read_limit": "the entry’s unnumbered lead, §1, §2, the lead of §3 and §3.1, in its substantive revision of 2024-05-13 // nothing else in the entry",
     "does_not_establish": "That any family is correct. Where the classification places named programs among the levels, though that was read. That the families are incompatible, or routinely merged. The entry’s caution about narrative uses of quantum theory, CFW-N-121’s own gloss of the second family as formal analogy, and any decoherence, termination or regulation claim. Nothing else CFW-N-121 states is grounded by this link, and nothing on Orch-OR’s own theory card, CFW-T-020.",
     "quotation": "paraphrase, not verified against the source’s wording // no quotation permission"
+  },
+  "CFW-N-459|CFW-S-514|proposition (i) · event 1 · CONTENT-VERIFIED · RE-VERIFY-BEFORE-QUOTE": {
+    "grounds": "Bennett proposes that early mammals could evaluate possible routes before moving and learn from a simulated route.",
+    "read_limit": "The proposed mechanism in Bennett’s 2021 paper, pp. 6–8, especially Figure 5.",
+    "quotation": "Verify the source wording before quoting.",
+    "does_not_establish": "That the proposed sequence occurred, or when experience began."
+  },
+  "CFW-N-459|CFW-S-514|proposition (ii) · event 1 · CONTENT-VERIFIED · RE-VERIFY-BEFORE-QUOTE": {
+    "grounds": "Bennett proposes that early primates could use a model of their own minds to infer what others knew or intended from how they acted.",
+    "read_limit": "Bennett’s model on pp. 8–11, especially Figure 6, and the caution about interpreting behavior on p. 16.",
+    "quotation": "Verify the source wording before quoting.",
+    "does_not_establish": "That social prediction always requires a model of oneself, or that one recognizes an act of thinking as one’s own."
   }
 }

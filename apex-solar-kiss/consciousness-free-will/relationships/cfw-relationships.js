@@ -153,6 +153,7 @@
   const boundaryAccounts = new Set(['CFW-N-099', 'CFW-T-006', 'CFW-S-086', 'CFW-S-111',
                                     'CFW-S-510', 'CFW-S-511', 'CFW-S-512', 'CFW-S-513']);
   const boundarySearch = {
+    'CFW-N-459': 'Max Bennett simulation mentalizing',
     'CFW-N-099': 'Friston Seth self-consciousness possible action',
     'CFW-T-006': 'Friston Deane Solms Markov blanket boundary self-maintenance felt need',
   };
@@ -472,6 +473,12 @@
     radial.target = '_blank';
     radial.rel = 'noopener';
     actions.append(radial);
+    if (['CFW-N-459', 'CFW-S-514', 'CFW-S-515', 'CFW-S-516'].includes(id)) {
+      const bennett = id === 'CFW-N-459' || id === 'CFW-S-514';
+      const reading = elem('a', bennett ? 'Read Bennett on modeling minds' : 'Read Kahneman on judgment', 'surface-action');
+      reading.href = '/apex-solar-kiss/consciousness-free-will/#' + (bennett ? 'bennett' : 'kahneman');
+      actions.append(reading);
+    }
     if (boundaryAccounts.has(id)) {
       const reading = elem('a', 'Read the Friston, Deane and Solms accounts', 'surface-action');
       reading.href = '/apex-solar-kiss/consciousness-free-will/#boundary-self-maintenance-and-felt-need';

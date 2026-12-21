@@ -16,7 +16,7 @@ const audit = JSON.parse(read('census.json'));
 const coordinates = JSON.parse(read('coordinates.json'));
 assert.equal(sha(raw), audit.atlasSHA256, 'Regenerate the layouts for this atlas release.');
 assert.equal(atlas.meta.family_generation, audit.familyGeneration);
-assert.equal(sha(read('coordinates.json')), '0014aacb560c958b3710100914901ec4b8a1dea491b563357b59a8066a895f77', 'Unexpected layout revision. Regenerate and review the coordinate sets.');
+assert.equal(sha(read('coordinates.json')), 'f7e689f1939ad8f1579c6b48213100c464c3dfa5835f9152df7089a6d3c00edd', 'Unexpected layout revision. Regenerate and review the coordinate sets.');
 
 const records = new Map(atlas.objects.map(record => [record.id, record]));
 assert.equal(records.size, atlas.objects.length);
@@ -57,6 +57,13 @@ const readings = atlas.recorded.filter(r => r.kind === 'claim-evidence' &&
 assert.equal(readings.length, 19);
 assert.equal(sha(JSON.stringify(readings)), 'a8cc27ae6d585e1614c77275aa79dc12656d33498e17a4c0be76c0492524b46d',
   'Review each F-001 and F-002 reading, its grade and both inspectors.');
+// The two propositions share a source event and occupy one undirected pair.
+assert.deepEqual(Array.from(atlas.recorded.filter(r => r.from === 'CFW-N-459' ||
+  r.to === 'CFW-N-459' || /^CFW-S-51[456]$/.test(r.from) || /^CFW-S-51[456]$/.test(r.to)),
+  r => [r.from, r.to, r.kind, r.source_field, r.note]), ['i', 'ii'].map(p => [
+  'CFW-N-459', 'CFW-S-514', 'node-evidence', 'node.EXACT SOURCE LINKAGE (adopted at admission, v68)',
+  'proposition (' + p + ') · event 1 · CONTENT-VERIFIED · RE-VERIFY-BEFORE-QUOTE'
+]));
 const pairKey = (a, b) => JSON.stringify([a, b].sort());
 const withdrawnPairs = new Set();
 for (const row of atlas.withdrawn) {
