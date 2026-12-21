@@ -1,3 +1,5 @@
+![A frosted ASK mark above the words “Ceci n’est pas une simulation” on a lavender gradient](identity/share.png)
+
 # Simulation
 
 The trial has four views and one source, ASK’s published Consciousness + Free Will release. Edit those files in their ordinary locations. Run `node apex-solar-kiss/consciousness-free-will/relationships/build.cjs --check` from the repository root, then `python3 -B simulation/build.py`. The disposable site is in `simulation/dist`. The last line of the log contains the input inventory, release, reading digest, output hashes and route map.
