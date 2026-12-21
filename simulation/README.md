@@ -7,7 +7,7 @@ Only the reading gets the new opening. The companion pages retain their original
 ## Files
 
 - `inputs.txt` lists the ordinary site's approved public inputs. Review this list when adding a dependency. Test both map exports and follow links from the Figures page after structural changes.
-- `identity/` contains the light and dark layers for Andrew S Klug’s second frosted mark and its Orbitron Regular lettering. The opening styles adapt [pipeline’s entrance](https://github.com/apexSolarKiss/pipeline/blob/ece80c52cf39bb93ff038259a94a3d2e264e4a9a/docs/assets/pipeline/pipeline.css). Shared styles, font notices and map scripts come from ASK unchanged.
+- `identity/` contains the light and dark layers for Andrew S Klug’s frosted ASK mark and its Orbitron Regular lettering. The opening and menu use the same images. The menu fits the visible letters to the ASK control and lets the glow extend past its edges. The opening styles adapt [pipeline’s entrance](https://github.com/apexSolarKiss/pipeline/blob/ece80c52cf39bb93ff038259a94a3d2e264e4a9a/docs/assets/pipeline/pipeline.css). Shared styles, font notices and map scripts come from ASK unchanged.
 - `vercel.json` applies to this project only. Set its root to `simulation`, include files outside that root and build every update to `main` even if only CFW files outside that root changed. The root site's exclusions keep these sources out of the ordinary deployment.
 
 ## Delivery

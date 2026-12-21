@@ -5,15 +5,22 @@
   --surface-identity-ratio: 1 / 1;
   /* Source-pixel bounds within the 2752 px square. The wrapper spans the CFW
      content rail, but each part is placed relative to the centered square. */
-  --surface-identity-symbol-x: calc(50% + var(--simulation-cover-size) * (457 / 2752 - .5));
-  --surface-identity-symbol-y: calc(var(--simulation-cover-size) * 818 / 2752);
-  --surface-identity-symbol-w: calc(var(--simulation-cover-size) * 1840 / 2752);
-  --surface-identity-symbol-h: calc(var(--simulation-cover-size) * 825 / 2752);
+  --surface-identity-symbol-x: calc(50% + var(--simulation-cover-size) * (501 / 2752 - .5));
+  --surface-identity-symbol-y: calc(var(--simulation-cover-size) * 832 / 2752);
+  --surface-identity-symbol-w: calc(var(--simulation-cover-size) * 1750 / 2752);
+  --surface-identity-symbol-h: calc(var(--simulation-cover-size) * 789 / 2752);
   --surface-identity-wordmark-x: calc(50% + var(--simulation-cover-size) * (493 / 2752 - .5));
   --surface-identity-wordmark-y: calc(var(--simulation-cover-size) * 1804 / 2752);
   --surface-identity-wordmark-w: calc(var(--simulation-cover-size) * 1766 / 2752);
   --surface-identity-wordmark-h: calc(var(--simulation-cover-size) * 112 / 2752);
-  --surface-identity-compact-height: 52px;
+  --surface-identity-compact-height: 52.30px;
+}
+/* The shell measures the 1750 × 789 control. The PNG includes the glow
+   around it, with 46 px on each side and 60 px above the letters. */
+:is(.surface[data-simulation-home] .surface-identity-symbol, .surface[data-simulation-home] ~ .surface-nav-seat) img:is(.surface-mark-light, .surface-mark-dark) {
+  height: 100%;
+  transform-origin: 50% 0;
+  transform: scale(calc(1842 / 1750), calc(907 / 789)) translateY(calc(-100% * 60 / 907));
 }
 @supports (height: 100svh) {
   .surface[data-simulation-home] { --simulation-stage-height: 100svh; }
