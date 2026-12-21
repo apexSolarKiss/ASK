@@ -39,7 +39,7 @@ def layer(name, width, height):
 STAGE = f'''<div class="simulation-stage">
           <a class="surface-mark simulation-identity-mark" href="#reading"
              aria-label="Ceci n’est pas une simulation" data-surface-identity="expanded">
-            {layer('symbol', 1840, 825)}
+            {layer('symbol', 1842, 907)}
             {layer('wordmark', 1766, 112)}
           </a>
         </div>'''
